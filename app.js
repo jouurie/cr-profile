@@ -78,7 +78,7 @@ $('#npc-list').addEventListener('keydown',e=>{const i=npcs.indexOf(document.acti
 
 if($("#state-frame")){
 const frame=$('#state-frame'), feedback=$('#command-feedback');
-window.addEventListener('guide-status-platform',event=>{const platform=event.detail;if(!['elyn','nody'].includes(platform)||frame.dataset.platform===platform)return;frame.dataset.platform=platform;frame.hidden=false;frame.style.height='110px';frame.title='채린 상태창 미리보기';frame.src=(platform==='elyn'?'statepop.html':'statepop-nody.html')+'?v=20261112-6fc836dbcf9f';feedback.hidden=false;feedback.textContent='명령어 선택은 이 페이지에서만 확인됩니다.';});
+window.addEventListener('guide-status-platform',event=>{const platform=event.detail;if(!['elyn','nody'].includes(platform)||frame.dataset.platform===platform)return;frame.dataset.platform=platform;frame.hidden=false;frame.style.height='110px';frame.title='채린 상태창 미리보기';frame.src=(platform==='elyn'?'statepop.html':'statepop-nody.html')+'?v=20261201-commands';feedback.hidden=false;feedback.textContent='명령어 선택은 이 페이지에서만 확인됩니다.';});
 window.addEventListener('message',event=>{if(event.source!==frame.contentWindow||!event.data||typeof event.data!=='object')return;if(event.data.type==='cr-state-size'&&Number.isFinite(event.data.height)){frame.style.height=Math.max(1,Math.ceil(event.data.height))+'px'}if(event.data.type==='cr-state-command'&&typeof event.data.command==='string'){$('#command-feedback').textContent=event.data.command+' 명령어를 선택했습니다. 로컬 미리보기에서만 확인됩니다.'}});
 
 }
