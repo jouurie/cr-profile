@@ -20,7 +20,8 @@
 .guide-note,.muted,.guide-card .guide-note{color:var(--muted)}
 
 @media(min-width:701px){
-  .page-masthead h1{font-size:42px}
+  .page-masthead h1{font-size:clamp(30px, calc(13.2px + 2.4vw), 42px)}
+  .hero h1{font-size:clamp(30px, calc(10.4px + 2.8vw), 44px)}
   .section-heading{padding-block:10px}
   .section-heading h2{font-size:22px}
   .npc .section-heading h2{font-size:22px}
@@ -62,6 +63,8 @@
 /* Original world label boxes are retained; only their text weight changes. */
 .page-world .world-card h4,.page-world .world-idea-card h4{font-weight:400;background:var(--white)}
 .page-index #record-list:has(>.record-toggle[aria-expanded=true])>.record-toggle{height:auto;min-height:96px}
+@media(max-width:430px){.page-index #record-list>.record-toggle{height:auto;min-height:96px}}
+@media(min-width:701px) and (max-width:1199px){.page-index #record-list>.record-toggle{height:auto;min-height:98px}}
 @container(min-width:120px){.page-index #record-list .record-back{padding-right:32px}}
 @container(min-width:150px){.page-index #record-list .record-back{padding-right:44px}}
 
