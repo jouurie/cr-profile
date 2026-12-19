@@ -72,8 +72,8 @@
           markedText(prose, text.slice(cursor, match.index));
           const frame = element('iframe', 'cr-opening-component');
           const intro = match[0].startsWith('<ChaerinIntroGuide');
-          frame.title = intro ? '자율 도입부 안내 미리보기' : '메신저 미리보기';
-          frame.src = (intro ? 'intro' : 'component-preview/messenger') + '.html?v=20261024-preview1';
+          frame.title = intro ? '자유 도입부 안내 미리보기' : '메신저 미리보기';
+          frame.src = (intro ? 'intro' : 'component-preview/messenger') + '.html?v=' + (intro ? '20261201-motion-warm' : '20261024-preview1');
           frame.setAttribute('scrolling', 'no');
           prose.append(frame);
           cursor = pattern.lastIndex;
@@ -94,42 +94,111 @@
         if (event.source === frame.contentWindow && Number.isFinite(event.data.height)) frame.style.height = Math.max(100, Math.min(6000, event.data.height)) + 'px';
       });
     });
+    window.addEventListener('message', event => {
+      const frame = window.CRActiveContentFrame?.();
+      if (event.source !== frame?.contentWindow || (location.protocol !== 'file:' && event.origin !== location.origin)) return;
+      const data = event.data;
+      if (data?.type !== 'cr-opening-request' || !Number.isInteger(data.index) || !window.CR_CONTENT?.openings[data.index]) return;
+      const returnFocus = document.querySelector('header nav a[aria-current="page"]') || document.body;
+      open(data.index, window.CR_CONTENT.openings[data.index].name, returnFocus);
+    });
     window.CROpeningPreview = { open };
     return;
   }
 
-  const list = document.getElementById('opening-list');
-  const data = window.CR_CONTENT?.openings;
-  if (!list || data?.length !== 5 || list.children.length !== 5) return;
-  let selected = 0;
-  const cards = [...list.children].map((original, index) => {
-    const card = element('article', original.className + ' cr-opening-card');
-    card.dataset.plot = ids[index];
-    card.dataset.crOpeningSelected = String(index === selected);
-    card.setAttribute('aria-label', data[index].name);
-    while (original.firstChild) card.append(original.firstChild);
-    const photo = element('button', 'cr-opening-photo-button');
-    photo.type = 'button';
-    photo.setAttribute('aria-label', data[index].name + ' 이미지 크게 보기');
-    photo.setAttribute('aria-haspopup', 'dialog');
-    photo.addEventListener('click', event => { event.stopPropagation(); parent.CROpeningPreview?.open(index, data[index].name, photo, true); });
-    card.append(photo);
-    const preview = element('button', 'cr-opening-preview-button', '전문 보기');
-    preview.type = 'button';
-    preview.setAttribute('aria-label', data[index].name + ' 전문 보기');
-    preview.setAttribute('aria-haspopup', 'dialog');
-    card.append(preview);
-    const open = event => {
-      const box = card.getBoundingClientRect();
-      parent.CRClickHearts?.burst(event?.detail ? event.clientX : box.left + box.width / 2, event?.detail ? event.clientY : box.top + box.height / 2, true);
-      selected = selected === index ? -1 : index;
-      cards.forEach((item, i) => { item.dataset.crOpeningSelected = String(i === selected); });
-      document.getElementById('opening-name').textContent = selected < 0 ? '어디에서 시작할까요?' : data[selected].name;
-      document.getElementById('opening-copy').textContent = selected < 0 ? '도입부를 선택하면 자세한 상황을 확인할 수 있습니다.' : data[selected].description;
-      parent.CROpeningPreview?.open(index, data[index].name, preview);
+  document.documentElement.classList.add('cr-responsive-route');
+  const width = matchMedia('(min-width: 1200px)');
+  const apply = event => document.documentElement.classList.toggle('cr-wide-route', event.matches);
+  apply(width);
+  width.addEventListener('change', apply);
+  function createSceneBrowser() {
+    const film = document.querySelector('.film');
+    const openingImages = [
+      "https://cdn.imgchest.com/files/fea2e3b87c86.png",
+      "https://cdn.imgchest.com/files/35f96538ad8b.png",
+      "https://cdn.imgchest.com/files/a1203031ad8b.png",
+      "https://cdn.imgchest.com/files/42052ac7cf5a.png",
+      "https://cdn.imgchest.com/files/a326120de7a5.png"
+    ];
+    const scenes = window.CR_CONTENT?.openings?.map((item,index) => ({...item, image: openingImages[index]}));
+    if (!film || scenes?.length !== 5) return;
+    const browser = document.createElement('div');
+    browser.className = 'scene-browser';
+    browser.innerHTML = '<div class="scene-feature"><div class="scene-picture"><img class="scene-image" alt=""><button class="read-scene" type="button" aria-haspopup="dialog">전문 보기</button></div><div class="scene-caption"></div></div><div class="scene-picker" role="group" aria-label="도입부 선택"></div>';
+    const photo = browser.querySelector('.scene-image');
+    const read = browser.querySelector('.read-scene');
+    const picker = browser.querySelector('.scene-picker');
+    const caption = browser.querySelector('.scene-caption');
+    const captionLayers = scenes.map(scene => {
+      const layer = document.createElement('div');
+      layer.className = 'scene-caption-copy';
+      const title = document.createElement('h3');
+      const description = document.createElement('p');
+      title.textContent = scene.name;
+      description.textContent = scene.description;
+      layer.append(title, description);
+      caption.prepend(layer);
+      return layer;
+    });
+    let selected = 0;
+    const select = index => {
+      selected = index;
+      const scene = scenes[index];
+      captionLayers.forEach((layer, i) => {
+        const current = i === index;
+        layer.inert = !current;
+        layer.setAttribute('aria-hidden', String(!current));
+      });
+      photo.src = scene.image;
+      photo.alt = scene.name;
+      read.setAttribute('aria-label', scene.name + ' 전문 보기');
+      [...picker.querySelectorAll('.scene-choice')].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     };
-    preview.addEventListener('click', event => { event.stopPropagation(); open(event); });
-    original.replaceWith(card);
-    return card;
-  });
+    scenes.forEach((scene, index) => {
+      const tile = document.createElement('article');
+      tile.className = 'scene-tile';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'scene-choice';
+      button.style.setProperty('--scene-picker-image', 'url(' + JSON.stringify(scene.image) + ')');
+      const label = document.createElement('span');
+      label.className = 'scene-picker-label';
+      label.textContent = scene.name;
+      button.append(label);
+      button.addEventListener('mousedown', event => {
+        if (event.button === 0) event.preventDefault();
+      });
+      button.addEventListener('click', event => {
+        select(index);
+        if (event.detail === 0) button.focus({preventScroll: true});
+      });
+      tile.append(button);
+      picker.append(tile);
+    });
+    picker.addEventListener('keydown', event => {
+      const buttons = [...picker.querySelectorAll('.scene-choice')];
+      const current = buttons.indexOf(document.activeElement);
+      if (current < 0) return;
+      let next = current;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % buttons.length;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current + buttons.length - 1) % buttons.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = buttons.length - 1;
+      else return;
+      event.preventDefault();
+      select(next);
+      buttons[next].focus({preventScroll: true});
+    });
+    read.addEventListener('click', () => parent.postMessage({type:"cr-opening-request", index:selected, title:scenes[selected].name}, location.protocol==="file:"?"*":location.origin));
+    const fallback = film.querySelector('#opening-list');
+    const cards = [...(fallback?.children ?? [])];
+    select(Math.max(0, cards.findIndex(card => card.dataset.crOpeningSelected === 'true')));
+    caption.setAttribute('aria-live', 'polite');
+    film.prepend(browser);
+    // The fallback stays available if this renderer cannot mount.
+    fallback?.remove();
+    film.parentElement.querySelector(':scope > .opening-detail')?.remove();
+  }
+
+  createSceneBrowser();
 })();

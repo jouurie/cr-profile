@@ -31,7 +31,16 @@
     text.split(' → ').forEach(step => path.append(make('li', '', step)));
     return path;
   }
-  function externalLink(host, label, url) { const a = make('a', 'guide-link', label + ' ↗'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; host.append(a); }
+  function externalRow(title, url) {
+    const link = make('a', 'guide-external-row');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const arrow = make('span', 'guide-external-arrow', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    link.append(make('span', 'guide-external-title', title), arrow);
+    return link;
+  }
   function alignBookmarkHeading(){
     const expected=active,heading=panel.querySelector('.settings-platform-title')||panel.querySelector('h2,h3')||panel;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -121,36 +130,103 @@
 
   const world = $('#world-content');
   if (world) {
+    function worldHeading(id, title, caption) {
+      const bar = make('div', 'section-heading');
+      const heading = make('h2', '', '♥ ' + title);
+      heading.id = id;
+      bar.append(heading, make('span', '', caption));
+      return bar;
+    }
+    const dossier = make('section', 'world-dossier');
+    dossier.setAttribute('aria-labelledby', 'world-dossier-title');
+    dossier.append(worldHeading('world-dossier-title', 'SETTING', '채린을 둘러싼 일상'));
+    const panorama = world.previousElementSibling;
+    if (panorama?.matches('.world-panorama')) {
+      const stage = make('div', 'world-stage');
+      stage.append(panorama);
+      dossier.append(stage);
+    }
     const lead = make('div', 'world-lead'); paragraphs(lead, source('세계관'));
     const room = (window.CR_IMAGE_SLOTS || {}).worldRoom;
     if (room && room.src) {
       const intro = make('div', 'world-intro'), figure = make('figure', 'world-room-photo'), img = make('img');
       img.src = room.src; img.alt = room.alt; img.width = 1536; img.height = 1024; img.loading = 'lazy'; img.decoding = 'async';
-      figure.append(img); intro.append(lead, figure); world.append(intro);
-    } else world.append(lead);
-    const grid = make('div', 'world-grid');
+      figure.append(img); intro.append(lead, figure); dossier.append(intro);
+    } else dossier.append(lead);
+    const photo = dossier.querySelector('.world-room-photo');
+    const files = make('div', 'world-file-list');
     ['채린의 집', '유예 기간', '뜨개질', '계약 약혼', '위장 연애', '소꿉친구'].forEach((name, i) => {
-      const article = card(name, '', 'world-card'); article.prepend(make('span', 'world-number', '0' + (i + 1)));
+      const file = make('article', 'world-file'), copy = make('div', 'world-file-copy');
+      if (i === 0 && photo) copy.append(photo);
+      const heading = make('h3', '', name);
+      heading.dataset.number = String(i + 1).padStart(2, '0');
+      file.append(heading, copy);
       const blocks = source(name).split('\n\n');
-      blocks.forEach(block => { const lines = block.split('\n'); if (lines[0].length < 14 && lines.length > 1 && !/[.!?。]$/.test(lines[0])) article.append(make('h4', '', lines.shift())); paragraphs(article, lines.join('\n')); }); grid.append(article);
-    }); world.append(grid);
-    const ideas = make('section', 'world-ideas'); ideas.append(make('h3', '', '진행 소재'));
-    const ideasGrid = make('div', 'world-idea-grid'); source('진행 소재').split('\n\n').forEach(block => { const lines = block.split('\n'), item = make('article', 'world-idea-card'); item.append(make('h4', '', lines.shift())); paragraphs(item, lines.join('\n')); ideasGrid.append(item); }); ideas.append(ideasGrid); world.append(ideas);
+      blocks.forEach(block => {
+        const lines = block.split('\n');
+        if (lines[0].length < 14 && lines.length > 1 && !/[.!?。]$/.test(lines[0])) {
+          const group = make('section', 'world-file-group');
+          const body = make('div', 'world-group-body');
+          group.append(make('h4', '', lines.shift()), body);
+          paragraphs(body, lines.join('\n'));
+          copy.append(group);
+        } else paragraphs(copy, lines.join('\n'));
+      });
+      files.append(file);
+    });
+    dossier.append(files);
+    world.append(dossier);
+
+    const prompts = source('진행 소재').split('\n\n').filter(block => block.trim());
+    const ideas = make('section', 'world-ideas');
+    ideas.setAttribute('aria-labelledby', 'world-ideas-title');
+    ideas.append(worldHeading('world-ideas-title', 'STORY HOOKS', prompts.length + '가지 소재'));
+    const cues = make('div', 'world-cues');
+    const midpoint = Math.ceil(prompts.length / 2);
+    [prompts.slice(0, midpoint), prompts.slice(midpoint)].forEach((group, index) => {
+      const table = make('table', 'guide-table world-cue-table');
+      table.setAttribute('aria-label', '진행 소재 ' + (index + 1));
+      const body = make('tbody');
+      for (const block of group) {
+        const lines = block.split('\n');
+        const row = make('tr');
+        const label = make('th', '', lines.shift());
+        const copy = make('td', 'world-cue-copy');
+        label.scope = 'row';
+        paragraphs(copy, lines.join('\n'));
+        row.append(label, copy);
+        body.append(row);
+      }
+      table.append(body);
+      cues.append(table);
+    });
+    ideas.append(cues);
+    world.append(ideas);
   }
 
   const panel = $('#guide-panel'), tabBar = $('#guide-tabs');
   if (!panel || !tabBar) return;
   const platformSelections = { settings: null, recovery: null, status: null };
+  let platformControls, platformHeading;
   function platformSection(section, title) {
-    const selected = platformSelections[section], platforms = make('nav', 'settings-platforms');
-    platforms.setAttribute('aria-label', title + ' 플랫폼');
-    [['elyn', '엘린'], ['nody', '노디']].forEach(([key, label]) => {
-      const button = make('button', '', label); button.type = 'button'; button.setAttribute('aria-pressed', String(key === selected));
-      button.addEventListener('click', () => { platformSelections[section] = key; select(active); }); platforms.append(button);
-    });
-    panel.append(platforms);
-    if (!selected) { panel.append(make('h2', 'settings-platform-title', '플랫폼 미선택'), make('p', 'guide-note', '엘린 또는 노디를 선택하세요.')); return false; }
-    panel.append(make('h2', 'settings-platform-title', title));
+    const selected = platformSelections[section];
+    if (!platformControls) {
+      platformControls = make('nav', 'settings-platforms');
+      platformHeading = make('h2', 'guide-topic-heading settings-platform-title');
+      [['elyn', '엘린'], ['nody', '노디']].forEach(([key, label]) => {
+        const button = make('button', '', label);
+        button.type = 'button'; button.dataset.platform = key;
+        button.addEventListener('click', () => switchPlatform(section, key));
+        platformControls.append(button);
+      });
+      panel.append(platformHeading, platformControls);
+    }
+    platformControls.setAttribute('aria-label', title + ' 플랫폼');
+    for (const button of platformControls.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.platform === selected));
+    }
+    platformHeading.textContent = selected || active === 'memory' ? title : '플랫폼 미선택';
+    if (!selected) { panel.append(make('p', 'guide-note', '엘린 또는 노디를 선택하세요.')); return false; }
     if (selected === 'nody' && section === 'settings') { renderNody(section); return false; }
     return true;
   }
@@ -197,13 +273,60 @@
       panel.append(make('p', 'guide-note', '중요한 약속·기한·조건은 확정 사실이나 노트에도 남겨두세요.'));
     }
   }
+  const topicTitle = title => make('h2', 'guide-topic-heading', title);
+  const usePlayRows = location.pathname.endsWith('/guide.html');
+  const tipIconPaths = {
+    '질투': 'M12 21 3.8 13a4.7 4.7 0 0 1 6.7-6.6L12 8l1.5-1.6a4.7 4.7 0 0 1 6.7 6.6L12 21Z M7 12h3l1.2-2.4 1.7 4.6 1.3-2.2H17',
+    '어릴 적 말버릇': 'M4 5h16v11H9l-5 4z M8 9h8 M8 12h6',
+    '위장 연애 흔들기': 'M5 6h14v12H5z M8 10h8 M8 14h5',
+    '약혼 압박': 'M11 4a1.2 1.2 0 0 1 2 0l8 14.1a1.2 1.2 0 0 1-1 1.9H4a1.2 1.2 0 0 1-1-1.9L11 4Z M12 9v4 M12 16.2v.2',
+    '일상 보내기': 'M3 12h18a9 7 0 0 1-18 0Z M8 21h8 M9 9c-1.5-1.4 1.5-2.7 0-4.1 M14 9c-1.5-1.4 1.5-2.7 0-4.1',
+    '거리 두기': 'M12 3v18 M9 9 6 12l3 3 M15 9l3 3-3 3 M6 12H3 M18 12h3',
+  };
+  function makeTipGrid() {
+    const tips = make('div', 'play-tip-grid');
+    guide('플레이 팁').forEach(line => { const pieces = line.split(' → '); tips.append(card(pieces[0], pieces.slice(1).join(' → '))); });
+    return tips;
+  }
+  function makeTipList() {
+    const tips = make('ul', 'play-tip-list');
+    tips.setAttribute('role', 'list');
+    for (const line of guide('플레이 팁')) {
+      const [title, ...description] = line.split(' → ');
+      const row = make('li', 'play-tip-row');
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      const outline = document.createElementNS(icon.namespaceURI, 'path');
+      icon.setAttribute('class', 'play-tip-icon');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('aria-hidden', 'true');
+      outline.setAttribute('d', tipIconPaths[title] || 'M4 12h16');
+      icon.append(outline);
+      row.append(icon, make('h3', 'play-tip-title', title), make('p', 'play-tip-text', description.join(' → ')));
+      tips.append(row);
+    }
+    return tips;
+  }
   const renderers = {
-    progress() { const start = card('진행 방식'); list(start, guide('진행 안내')); panel.append(start); },
+    progress() {
+      panel.append(topicTitle('진행 안내'));
+      list(panel, guide('진행 안내'));
+    },
     tips() {
-      const tips = make('div', 'play-tip-grid'); guide('플레이 팁').forEach(line => { const pieces = line.split(' → '); tips.append(card(pieces[0], pieces.slice(1).join(' → '))); }); panel.append(tips);
+      panel.append(topicTitle('플레이 팁'), usePlayRows ? makeTipList() : makeTipGrid());
     },
     examples() {
-      const examples = card('상황 아이디어 · 14가지'), grid = make('ol', 'play-ideas'); guide('추천 플레이').forEach(line => grid.append(make('li', '', line))); examples.append(grid); panel.append(examples);
+      const grid = make('ol', usePlayRows ? 'play-ideas play-ideas-list' : 'play-ideas');
+      if (usePlayRows) grid.setAttribute('role', 'list');
+      guide('추천 플레이').forEach((line, index) => {
+        const item = make('li', '', usePlayRows ? undefined : line);
+        if (usePlayRows) {
+          const number = make('span', 'play-idea-number', (index + 1) + '.');
+          number.setAttribute('aria-hidden', 'true');
+          item.append(number, make('span', 'play-idea-text', line));
+        }
+        grid.append(item);
+      });
+      panel.append(topicTitle('상황 아이디어 · 14가지'), grid);
     },
     budget() { if (!platformSection('settings', '로어북 예산')) return; const budget = card('로어북 예산'); settingsList(budget, source('로어북 예산 안내').split('\n')); panel.append(budget); },
     recommended() {
@@ -307,7 +430,7 @@
     const group = make('div', 'guide-nav-group'), heading = make('h2', 'guide-nav-title', label), children = make('div', 'guide-nav-items');
     heading.id = 'guide-group-' + key; group.setAttribute('role', 'presentation'); group.append(heading, children);
     items.forEach(([id, text]) => {
-      const b = make('button', '', text); b.type = 'button'; b.id = 'guide-topic-' + id; b.dataset.guideItem = id; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'guide-panel'); b.addEventListener('click', () => select(id)); children.append(b); buttons.push(b);
+      const b = make('button', '', text); b.type = 'button'; b.id = 'guide-topic-' + id; b.dataset.guideItem = id; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'guide-reading'); b.addEventListener('click', () => select(id)); children.append(b); buttons.push(b);
     }); tabBar.append(group);
   });
   const mobileTables=matchMedia('(max-width:650px)');
@@ -342,11 +465,44 @@
       units.forEach((item,i)=>columns[i<split?0:1].append(item));grid.replaceChildren(...columns);
     });
   }
-  function select(key, focus) {
+  function renderActiveGuide() {
     document.getElementById('status-reference-slot')?.replaceChildren();
-    active = key; panel.style.minHeight=''; panel.replaceChildren(); buttons.forEach(b => { const selected = b.dataset.guideItem === key; b.setAttribute('aria-selected', String(selected)); b.tabIndex = selected ? 0 : -1; });
-    const selected = buttons.find(b => b.dataset.guideItem === key); panel.setAttribute('aria-labelledby', selected.id); renderers[key](); packSettingTables(); foldLongTables();
-    const state = $('#status'); if (state) state.hidden = key !== 'status' || !platformSelections.status; if (focus) selected.focus();
+    renderers[active]();
+    if (!platformHeading) {
+      const title = panel.firstElementChild?.querySelector(':scope > h3');
+      if (title) {
+        panel.prepend(make('h2', 'guide-topic-heading', title.textContent));
+        title.remove();
+      }
+    }
+    packSettingTables();
+    const state = $('#status');
+    if (state) state.hidden = active !== 'status' || !platformSelections.status;
+  }
+  function switchPlatform(section, key) {
+    if (platformSelections[section] === key) return;
+    const scroll = window.scrollY;
+    platformSelections[section] = key;
+    panel.style.minBlockSize = '';
+    while (platformControls.nextSibling) platformControls.nextSibling.remove();
+    renderActiveGuide();
+    // Keep a reachable scroll position if the newly selected guide ends sooner.
+    const viewport = document.scrollingElement;
+    if (viewport.scrollHeight - viewport.clientHeight < scroll) {
+      const guide = panel.closest('.guide-page');
+      const shell = panel.closest('.site-shell');
+      const end = shell.getBoundingClientRect().bottom + window.scrollY;
+      panel.style.minBlockSize = Math.ceil(guide.offsetHeight + viewport.clientHeight + scroll - end) + 'px';
+    }
+    if (window.scrollY !== scroll) window.scrollTo({ top: scroll, behavior: 'instant' });
+  }
+  function select(key, focus) {
+    active = key; platformControls = platformHeading = null;
+    panel.style.minBlockSize = ''; panel.replaceChildren();
+    buttons.forEach(b => { const selected = b.dataset.guideItem === key; b.setAttribute('aria-selected', String(selected)); b.tabIndex = selected ? 0 : -1; });
+    const selected = buttons.find(b => b.dataset.guideItem === key);
+    document.getElementById('guide-reading').setAttribute('aria-labelledby', selected.id); renderActiveGuide();
+    if (focus) selected.focus();
   }
   tabBar.addEventListener('keydown', e => {
     const index = choices.findIndex(choice => choice[0] === active); let next = index;

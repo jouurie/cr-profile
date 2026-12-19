@@ -35,16 +35,14 @@
     ready(() => {
       // Navigation owns one starting baseline inside the content frame.
       // The persistent header is outside this viewport: never subtract it twice.
-      function alignRouteStart() {
-        requestAnimationFrame(() => {
-          const target = document.querySelector('.page-masthead h1') || document.querySelector('main > :first-child');
-          const main = document.querySelector('main');
-          if (!target || !main) return;
-          const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--route-start-gap')) || 0;
-          main.style.minHeight = '0px';
-
-          scrollTo({ top: document.body.classList.contains('page-world') ? 0 : Math.max(0, target.getBoundingClientRect().top + scrollY - gap), behavior: 'instant' });
-        });
+      function alignRouteStart(home = false) {
+        if (home) { scrollTo({top: 0, behavior: "instant"}); return; }
+        const target = document.querySelector('.page-masthead h1') || document.querySelector('main > :first-child');
+        const main = document.querySelector('main');
+        if (!target || !main || !document.documentElement.clientHeight) return;
+        const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--route-start-gap')) || 0;
+        main.style.minHeight = '0px';
+        scrollTo({ top: document.body.classList.contains('page-world') ? 0 : Math.max(0, target.getBoundingClientRect().top + scrollY - gap), behavior: 'instant' });
       }
       document.addEventListener('click', event => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -57,12 +55,13 @@
       });
       addEventListener('message', event => {
         if (event.source !== parent || (location.protocol !== 'file:' && event.origin !== location.origin)) return;
-        if (event.data?.type === 'cr-frame-top') alignRouteStart();
+        if (event.data?.type === 'cr-frame-top') alignRouteStart(event.data.home === true);
         if (event.data?.type === 'cr-frame-replace') {
           const next = route(event.data.href);
           if (next) location.replace(embedded(next));
         }
       });
+      window.CRAlignRouteStart = alignRouteStart;
       alignRouteStart();
       parent.postMessage({ type: 'cr-frame-ready', href: route(location.href)?.href, title: document.title }, origin);
     });
@@ -190,7 +189,14 @@
       view.hidden = false;
       view.inert = false;
       view.setAttribute('aria-hidden', 'false');
-      view.contentWindow?.postMessage({ type: 'cr-frame-top' }, origin);
+      const home = view.dataset.crHome === 'true';
+      try {
+        view.contentWindow?.CRSyncLayout?.();
+        if (typeof view.contentWindow?.CRAlignRouteStart === 'function') view.contentWindow.CRAlignRouteStart(home);
+        else view.contentWindow?.postMessage({ type: 'cr-frame-top', home }, origin);
+      } catch {
+        view.contentWindow?.postMessage({ type: 'cr-frame-top', home }, origin);
+      }
       if (!previous || previous === view || typeof view.animate !== 'function') {
         if (previous !== view) retire(previous);
         return;
@@ -216,7 +222,7 @@
       view.setAttribute('aria-busy', 'false');
       present(view);
     }
-    function display(url) {
+    function display(url, home = false) {
       finishEntrance();
       if (pendingFrame) {
         if (pendingFrame !== activeFrame) retire(pendingFrame);
@@ -239,6 +245,7 @@
         return;
       }
       view.dataset.crRoute = url.href;
+      view.dataset.crHome = String(home);
       view.setAttribute('aria-busy', 'true');
       view.src = embedded(url);
       document.body.append(view);
@@ -247,19 +254,20 @@
       const visible = new URL(url);
       if (visible.pathname === base.pathname + 'index.html') { visible.pathname = base.pathname; visible.searchParams.delete('v'); }
       const target = location.protocol === 'file:' ? '#page=' + url.pathname.split('/').pop() : visible.href;
-      try { history[replace ? 'replaceState' : 'pushState']({ ...history.state, igRoute: url.href }, '', target); } catch { /* File previews still retain the frame. */ }
+      try { history[replace ? 'replaceState' : 'pushState']({ ...history.state, crRoute: url.href }, '', target); } catch { /* File previews still retain the frame. */ }
     };
-    function navigate(value, fromHistory = false) {
+    function navigate(value, fromHistory = false, home = false) {
       const next = route(value);
       if (!next) return;
+      if (home && pageMenu) pageMenu.scrollLeft = 0;
       if (next.pathname === active.pathname && next.hash === active.hash) {
-        activeFrame?.contentWindow?.postMessage({ type: 'cr-frame-top' }, origin);
+        activeFrame?.contentWindow?.postMessage({ type: 'cr-frame-top', home }, origin);
         return;
       }
       active = next;
       updateHeader(next);
       if (!fromHistory) record(next);
-      display(next);
+      display(next, home);
     }
     updateHeader(active);
     record(active, true);
@@ -279,10 +287,13 @@
       const next = route(link.href);
       if (!next) return;
       event.preventDefault();
-      navigate(next.href);
+      navigate(next.href, false, link.classList.contains('brand'));
     });
-    addEventListener('popstate', event => navigate(event.state?.igRoute || location.href, true));
-    const size = () => document.documentElement.style.setProperty('--cr-chrome-height', Math.ceil(shell.getBoundingClientRect().bottom) + 'px');
+    addEventListener('popstate', event => navigate(event.state?.crRoute || location.href, true));
+    const size = () => {
+      document.documentElement.style.setProperty('--cr-chrome-height', Math.ceil(shell.getBoundingClientRect().bottom) + 'px');
+      requestAnimationFrame(() => activeFrame?.contentWindow?.CRSyncLayout?.());
+    };
     const observer = new ResizeObserver(size);
     observer.observe(shell);
     addEventListener('resize', size, { passive: true });

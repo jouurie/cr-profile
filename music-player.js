@@ -199,7 +199,7 @@
 
 /* Function hints stay within the viewport and follow current control state. */
 (() => {
- if(window.IG_FRAME_SHELL||window.CR_FRAME_SHELL)return;
+ if(window.CR_FRAME_SHELL)return;
  const tip=document.createElement('span');tip.className='player-function-tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);
  let active;
  const selector='.player-controls button,.player-controls a,#track-mute,.sh-nav-arrow';

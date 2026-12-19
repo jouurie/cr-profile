@@ -234,15 +234,15 @@ body{background-image:linear-gradient(#75BAE630 1px,transparent 1px),linear-grad
 [data-role-feedback="prose"] {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--red,currentColor);}
 
 /* Semantic reading rhythm, shared by every content page. */
-:root{--ig-heading-gap:12px;--ig-subheading-gap:8px;--ig-subsection-gap:24px;--ig-paragraph-gap:8px}
+:root{--cr-heading-gap:12px;--cr-subheading-gap:8px;--cr-subsection-gap:24px;--cr-paragraph-gap:8px}
 main :is(.world-lead,.guide-card,.npc-intro,.prose)>p:not(.guide-note):not(.guide-subnote),#npc-detail>p{margin-block:0}
-main :is(.world-lead,.guide-card,.npc-intro,.prose)>p+p:not(.guide-note):not(.guide-subnote),#npc-detail>p+p{margin-top:var(--ig-paragraph-gap)}
-.page-world .world-card>h3{margin:0 0 var(--ig-heading-gap)}
-.page-world .world-card>h4,.page-world .world-card>h4:first-of-type{margin:var(--ig-subsection-gap) 0 var(--ig-subheading-gap)}
+main :is(.world-lead,.guide-card,.npc-intro,.prose)>p+p:not(.guide-note):not(.guide-subnote),#npc-detail>p+p{margin-top:var(--cr-paragraph-gap)}
+.page-world .world-card>h3{margin:0 0 var(--cr-heading-gap)}
+.page-world .world-card>h4,.page-world .world-card>h4:first-of-type{margin:var(--cr-subsection-gap) 0 var(--cr-subheading-gap)}
 .page-world .world-card>h3+h4:first-of-type{margin-top:0}
-.page-world .world-ideas>h3{margin:0 0 var(--ig-heading-gap)}
-.page-world .world-idea-card>h4{margin-bottom:var(--ig-subheading-gap)}
-#npc-detail>h3{margin:0 0 var(--ig-subheading-gap)}
+.page-world .world-ideas>h3{margin:0 0 var(--cr-heading-gap)}
+.page-world .world-idea-card>h4{margin-bottom:var(--cr-subheading-gap)}
+#npc-detail>h3{margin:0 0 var(--cr-subheading-gap)}
 @media(min-width:1000px){
  .page-guide #guide{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
  .page-guide #guide #guide-tabs.guide-topic-tabs{grid-column:1;grid-row:1;grid-template-columns:minmax(0,1fr);gap:18px;padding:0 16px 0 0;margin:0;border-bottom:0;border-right:2px solid var(--ink)}

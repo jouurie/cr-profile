@@ -14,13 +14,13 @@ html,body{cursor:auto;--page-cursor-art:normal}
 
 /* The full image opens above both frames and keeps the original proportions. */
 .cr-image-viewer{width:fit-content;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:42px 12px 12px;border:1px solid var(--blue);border-radius:5px;background:var(--bg);overflow:auto;color:var(--ink)}
-.cr-image-viewer::backdrop{background:rgba(11,10,13,.7)}
+.cr-image-viewer::backdrop{background:rgba(32,21,47,.7)}
 .cr-image-viewer img{display:block;max-width:calc(100vw - 58px);max-height:calc(100dvh - 100px);width:auto;height:auto;object-fit:contain;margin:auto}
 .cr-image-close{position:absolute;right:10px;top:8px;background:var(--pinkpaper);font-size:11px;min-height:26px}
 @media (hover:hover) and (pointer:fine){.cr-image-close:hover{background:var(--pink)}}@media (hover:none),(pointer:coarse),(pointer:none){.cr-image-close:active{background:var(--pink)}}
 
 /* Every scrolling surface uses the same accepted pink and blue palette. */
-:root{--cr-scroll-thumb:var(--pink,#FAD461);--cr-scroll-track:var(--bluepaper,#EEF6FC)}
+:root{--cr-scroll-thumb:var(--pink,var(--pink));--cr-scroll-track:var(--bluepaper,var(--bluepaper))}
 *{scrollbar-color:var(--cr-scroll-thumb) var(--cr-scroll-track)}
 *::-webkit-scrollbar,*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background-color:var(--cr-scroll-track)}
 *::-webkit-scrollbar-thumb{background-color:var(--cr-scroll-thumb);border-radius:8px}
@@ -36,17 +36,27 @@ html,body{cursor:auto;--page-cursor-art:normal}
 /* Keep the mobile page menu on one reachable row. */
 @media(max-width:700px){.cr-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]{flex-wrap:nowrap;overflow-x:auto;min-width:0}.cr-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]>a{flex:0 0 auto;white-space:nowrap}}
 
-/* Mobile page-menu arrows share the Rhodes triangle form and the IG palette. */
+/* The narrow menu keeps native horizontal touch scrolling and a hidden track. */
+@media(max-width:700px){.cr-frame-shell .site-shell>header>nav[aria-label]{scrollbar-width:none;touch-action:pan-x}.cr-frame-shell .site-shell>header>nav[aria-label]::-webkit-scrollbar{display:none}}
 .cr-frame-shell .site-shell>header>.cr-menu-arrow{display:none}
 @media(max-width:700px){
-  .cr-frame-shell .site-shell>header{position:relative}
-  .cr-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]{flex-basis:calc(100% - 60px);margin-inline:30px}
-  .cr-frame-shell .site-shell>header>.cr-menu-arrow{position:absolute;top:var(--cr-menu-top);display:grid;place-items:center;width:30px;min-width:30px;height:var(--cr-menu-height);min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--blue);box-shadow:none;font-size:0;line-height:1;transition:color 120ms ease;-webkit-tap-highlight-color:transparent}
+  .cr-frame-shell .site-shell>header{position:relative;--menu-left:0px;--menu-right:0px}
+  .cr-frame-shell .site-shell>header:has(>.cr-menu-arrow.is-left:not(:disabled)){--menu-left:24px}
+  .cr-frame-shell .site-shell>header:has(>.cr-menu-arrow.is-right:not(:disabled)){--menu-right:24px}
+  .cr-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]{
+    flex-basis:calc(100% - var(--menu-left) - var(--menu-right));
+    margin-inline:var(--menu-left) var(--menu-right);
+    justify-content:flex-start;
+    gap:2px;
+    mask-image:linear-gradient(to right,transparent 0,#000 min(8px,var(--menu-left)),#000 calc(100% - min(8px,var(--menu-right))),transparent 100%);
+  }
+  .cr-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]>a{padding-inline:3px}
+  .cr-frame-shell .site-shell>header>.cr-menu-arrow{position:absolute;top:var(--cr-menu-top);display:grid;place-items:center;width:24px;min-width:24px;height:var(--cr-menu-height);min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);box-shadow:none;font-size:0;line-height:1;transition:color 120ms ease;-webkit-tap-highlight-color:transparent}
   .cr-frame-shell .site-shell>header>.cr-menu-arrow.is-left{left:0}
   .cr-frame-shell .site-shell>header>.cr-menu-arrow.is-right{right:0}
-  .cr-frame-shell .site-shell>header>.cr-menu-arrow::before{content:"";display:block;width:10px;height:8px;background:currentColor;clip-path:polygon(100% 0,0 50%,100% 100%)}
-  .cr-frame-shell .site-shell>header>.cr-menu-arrow.is-right::before{clip-path:polygon(0 0,100% 50%,0 100%)}
-  .cr-frame-shell .site-shell>header>.cr-menu-arrow:disabled{opacity:.35;cursor:default;--page-cursor-art:none}
+  .cr-frame-shell .site-shell>header>.cr-menu-arrow::before{content:"";display:block;width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(-135deg)}
+  .cr-frame-shell .site-shell>header>.cr-menu-arrow.is-right::before{transform:rotate(45deg)}
+  .cr-frame-shell .site-shell>header>.cr-menu-arrow:disabled{visibility:hidden}
   .cr-frame-shell .site-shell>header>.cr-menu-arrow:not(:disabled):active{color:var(--pink)}
 }
 @media(max-width:700px) and (hover:hover) and (pointer:fine){.cr-frame-shell .site-shell>header>.cr-menu-arrow:not(:disabled):hover{color:var(--pink)}}
@@ -62,6 +72,244 @@ html.cr-frame-content{--route-start-gap:8px;scroll-padding-top:0;scroll-behavior
 
 /* Shared reading rhythm: preserve route-start alignment. */
 html.cr-frame-content .page-masthead{margin-bottom:32px}
-html.cr-frame-content #guide-tabs.guide-topic-tabs{gap:32px}
-html.cr-frame-content #guide-tabs .guide-nav-items{gap:8px}
 html.cr-frame-content .opening-detail{padding-top:16px}
+
+/* Standalone desktop edition. Let the header and its inner route frame
+   resolve the same measure, including the reserved scrollbar gutter. */
+@media (min-width: 1200px) {
+  :is(.cr-frame-shell, .cr-frame-content) .site-shell {
+    width: min(calc(100vw - 64px), 1360px);
+    --desk-gap: clamp(20px, 1.65vw, 32px);
+  }
+
+  /* The apartment door is the focal point. Width opens the hallway without
+     pushing the profile another half-screen down. */
+  .cr-frame-content .page-index .scene > img {
+    height: clamp(510px, 30vw, 554px);
+    object-fit: cover;
+    object-position: 50% 52%;
+  }
+
+  .cr-frame-content .page-index .profile-layout {
+    grid-template-columns: clamp(302px, 19vw, 350px) minmax(0, 1fr);
+    gap: var(--desk-gap);
+  }
+
+  .cr-frame-content .page-index #intro-copy > p {
+    max-inline-size: 48em;
+  }
+  .cr-frame-content .page-world .world-lead > p {
+    max-inline-size: 45em;
+  }
+
+  /* Panorama, then the smaller room that can be turned over. Keep both
+     illustrations on the same outer edges as the records beneath them. */
+  .cr-frame-content .page-world .world-panorama img {
+    height: clamp(350px, 24vw, 408px);
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .cr-frame-content .page-world .world-intro {
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 30vw, 510px);
+    gap: var(--desk-gap);
+  }
+
+  .cr-frame-content .page-world .world-grid {
+    column-gap: var(--desk-gap);
+  }
+
+  /* The original film has three frames per row and a final wide free start.
+     The first six frames keep their existing image proportions. */
+  .cr-frame-content .page-starts #opening-list {
+    column-gap: clamp(12px, 1.2vw, 22px);
+    row-gap: clamp(12px, 1vw, 18px);
+  }
+
+  .cr-frame-content .page-starts #opening-list > .opening-card {
+    --scene-inset: clamp(12px, 1vw, 18px);
+  }
+
+  .cr-frame-content .page-npc #npc-list {
+    gap: clamp(14px, 1.2vw, 22px);
+  }
+
+  .cr-frame-content .page-npc .npc-preview {
+    column-gap: var(--desk-gap);
+  }
+
+  .cr-frame-content .page-npc .npc-notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .cr-frame-content .page-npc .npc-note { margin: 0; }
+
+  .cr-frame-content .page-guide #guide {
+    grid-template-columns: 185px minmax(0, 1fr);
+    column-gap: 18px;
+  }
+
+  .cr-frame-content .page-guide #guide-panel :is(.guide-card > p, .guide-list) {
+    max-inline-size: 45em;
+  }
+
+  /* Keep the cassette and its controls together, give the records two
+     ordered columns once each can comfortably accommodate a full title. */
+  .cr-frame-content .page-music .music-layout {
+    grid-template-columns: clamp(260px, 18vw, 320px) minmax(0, 1fr);
+    column-gap: var(--desk-gap);
+  }
+
+  .cr-frame-content .page-music #track-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--desk-gap);
+    align-content: start;
+  }
+}
+
+/* A fluid desktop type scale for the host and the inner route. Scope each
+   role to the desktop viewport so that embedded and mobile text keeps its
+   original stylesheet. Isolde's 18.5px reading size is the upper measure. */
+@media (min-width: 1200px) {
+  :root {
+    --cr-wide-title: clamp(42px, calc(2px + 3.333333vw), 50px);
+    --cr-wide-section: clamp(1.5rem, calc(.875rem + .84vw), 1.875rem);
+    --cr-wide-subtitle: clamp(1.18rem, calc(.66rem + .7vw), 1.5rem);
+    --cr-wide-body: clamp(1rem, calc(.74rem + .35vw), 1.15625rem);
+    --cr-wide-control: clamp(.9375rem, calc(.625rem + .42vw), 1.125rem);
+    --cr-wide-note: clamp(.8125rem, calc(.605rem + .28vw), .9375rem);
+  }
+
+  .site-shell > header .brand { font-size: var(--cr-wide-subtitle); }
+
+  .site-shell > header .character-switcher > summary,
+  .site-shell .hero-copy button,
+  .site-shell .intro-toolbar .intro-toggle,
+  .site-shell #npc-list .npc-folder,
+  .site-shell #guide-panel :is(button, summary, .guide-link),
+  .site-shell .world-card h4,
+  .site-shell .world-idea-card h4 {
+    font-size: var(--cr-wide-control);
+    line-height: 1.5;
+  }
+
+  .cr-frame-shell .site-shell > header > nav[aria-label] > a {
+    font-size: 18px;
+    line-height: 1.5;
+    padding: 4px 8px;
+  }
+
+  .site-shell #profile-tabs button {
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 4px 7px;
+  }
+
+  .site-shell #guide-tabs .guide-nav-items button {
+    line-height: 1.45;
+    padding: 6px 8px;
+  }
+
+  .site-shell #guide-panel .settings-platforms button {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .site-shell #guide-panel .guide-model-section > h3 { font-size: 18px; }
+  .site-shell #guide-panel .guide-table :is(th,td) { line-height: 1.55; }
+  .site-shell #guide-panel .guide-table small { line-height: 1.5; }
+
+  .site-shell main .hero-copy h1,
+  .site-shell main > .page-masthead > h1 {
+    font-size: var(--cr-wide-title);
+    line-height: 1.18;
+  }
+
+  .site-shell main :is(#profile, #start, #npc, #playlist, #status) > .section-heading > h2,
+  .site-shell .world-ideas > h3 {
+    font-size: var(--cr-wide-section);
+  }
+
+  .site-shell #profile-panel h3,
+  .site-shell #npc-detail .npc-name,
+  .site-shell #opening-list .opening-card > b,
+  .site-shell #world-content .world-card > h3,
+  .site-shell #guide-panel .guide-card > h3,
+  .site-shell #guide-panel .guide-article-title,
+  .site-shell #track-title,
+  .cr-opening-preview #cr-opening-preview-title {
+    font-size: var(--cr-wide-subtitle);
+    line-height: 1.4;
+  }
+
+  .site-shell main > .page-masthead > p,
+  .site-shell #intro-copy,
+  .site-shell #intro-copy p,
+  .site-shell #tw-copy,
+  .site-shell #profile-panel :is(dd, .profile-detail-line, .profile-relation-copy),
+  .site-shell #profile-panel .profile-detail,
+  .site-shell #world-content :is(.world-lead p, .world-card p, .world-idea-card p, li),
+  .site-shell #npc-detail :is(.npc-original, .npc-note p),
+  .site-shell #opening-list .opening-card .hint,
+  .site-shell .status-reference :is(p, td, th),
+  .site-shell #track-list .track-button b,
+  .cr-opening-preview .cr-opening-preview-prose,
+  .cr-opening-preview .cr-opening-preview-prose p {
+    font-size: var(--cr-wide-body);
+    line-height: 1.65;
+  }
+
+  .site-shell #guide-panel,
+  .site-shell #guide-panel :is(.guide-card, .guide-list, .guide-list li, .guide-table, .guide-instructions, .copy-content, .play-ideas, .command-description, .command-explainer) {
+    font-size: clamp(17px, calc(9.5px + .625vw), 18.5px);
+    line-height: 1.65;
+  }
+
+  .site-shell :is(.titlebar, .tags, figcaption, .page-masthead > span, .records-heading, .record-front b, .record-back, .guide-note),
+  .site-shell #profile-panel :is(dt, .profile-group-title, .profile-relation-label),
+  .site-shell #npc-detail :is(.npc-trait, .npc-note-label),
+  .site-shell #opening-list :is(.opening-card > small, .cr-opening-preview-button),
+  .site-shell #guide-panel :is(.guide-note, .guide-subnote, .copy-card-badge, .settings-platform-badge, .command-platform-label, code),
+  .site-shell main .section-heading > span,
+  .site-shell #track-list .track-button small,
+  .site-shell #track-artist,
+  .site-shell .player .track-original,
+  .site-shell > footer {
+    font-size: var(--cr-wide-note);
+    line-height: 1.5;
+  }
+
+  .site-shell #profile-panel { height: clamp(220px, 16vw, 294px); }
+  .site-shell #opening-list .cr-opening-preview-button { min-height: 28px; }
+  .site-shell .player #track-title { max-height: none; }
+  .site-shell #track-list .track-button { min-height: 62px; padding: 7px 12px; }
+}
+
+@media (min-width: 1200px) {
+  .cr-frame-shell .site-shell > header > nav[aria-label] {
+    justify-content: flex-end;
+    column-gap: clamp(6px, .6vw, 12px);
+  }
+
+  .cr-frame-content .site-shell main > .page-masthead > span:first-child,
+  .cr-frame-content .site-shell main :is(#profile, #start, #npc, #playlist) > .section-heading > span,
+  .site-shell .platform-option span,
+  .site-shell .records-heading span,
+  .site-shell .record-toggle :is(.record-doc, .record-phrase, .record-flip),
+  .site-shell .arrival-note summary,
+  .site-shell .arrival-note dt,
+  .site-shell .world-room-caption,
+  .site-shell #guide-panel .guide-card .guide-note,
+  .site-shell .player :is(.track-timeline span, .track-volume span, p) {
+    font-size: var(--cr-wide-note);
+    line-height: 1.5;
+  }
+
+  .site-shell .opening-detail :is(b, p) {
+    font-size: var(--cr-wide-body);
+    line-height: 1.65;
+  }
+}

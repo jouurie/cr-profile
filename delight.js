@@ -163,3 +163,50 @@
  for(const type of ['pointerup','pointercancel','scroll'])document.addEventListener(type,clear,{passive:true,capture:true});
  window.addEventListener('blur',clear);
 })();
+
+(() => {
+  'use strict';
+  const interactiveSelector = 'button,a[href],summary,[role="button"],[role="tab"],input[type="range"],img[data-cr-zoom]';
+  let pressed = null, start = null, releaseTimer = 0;
+
+  function clear() {
+    clearTimeout(releaseTimer);
+    releaseTimer = 0;
+    if (pressed) pressed.removeAttribute('data-cr-press');
+    pressed = null;
+    start = null;
+  }
+
+  function findInteractive(target) {
+    if (!(target instanceof Element)) return null;
+    const node = target.closest(interactiveSelector);
+    if (!node || node.matches(':disabled,[data-cr-locked="true"]') || node.closest('[aria-disabled="true"],[hidden],[inert]')) return null;
+    return node;
+  }
+
+  document.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+    clear();
+    const node = findInteractive(event.target);
+    if (!node) return;
+    pressed = node;
+    start = { x: event.clientX, y: event.clientY };
+    pressed.setAttribute('data-cr-press', 'true');
+  }, { passive: true, capture: true });
+
+  document.addEventListener('pointermove', event => {
+    if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) clear();
+  }, { passive: true, capture: true });
+
+  document.addEventListener('pointerup', () => {
+    if (!pressed) return;
+    clearTimeout(releaseTimer);
+    releaseTimer = setTimeout(clear, 130);
+  }, { passive: true, capture: true });
+
+  document.addEventListener('pointercancel', clear, { passive: true, capture: true });
+  document.addEventListener('scroll', clear, { passive: true, capture: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clear(); });
+  addEventListener('blur', clear);
+  addEventListener('pagehide', clear);
+})();

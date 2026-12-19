@@ -1,0 +1,2438 @@
+/* The original navigation stays on top. Only its document area is capped.
+   Reserve equal gutters on both sides in the independently scrolling frame. */
+html.cr-frame-shell .site-shell > .cr-delight-ribbon {
+  position: fixed; z-index: 110; inset: 0 0 auto; width: auto;
+}
+html.cr-frame-shell .site-shell > .cr-delight-ribbon + header {margin-top: 8px;}
+html.cr-frame-shell .site-shell > header > nav[aria-label] > a[aria-current="page"] {
+  position: relative;
+  box-shadow: none;
+}
+html.cr-frame-shell .site-shell > header > nav[aria-label] > a[aria-current="page"]::after {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  block-size: 2px;
+  border-radius: 0 0 2px 2px;
+  background: var(--ink);
+  pointer-events: none;
+  content: "";
+}
+@media (min-width: 1200px) {
+  html.cr-frame-shell body {padding-inline: 0;}
+  html.cr-frame-shell .site-shell {
+    box-sizing: border-box;
+    width: min(calc(100vw - 64px), 1360px);
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+  html.cr-frame-shell .site-shell > header > nav[aria-label] {display:flex;flex-flow:row nowrap;}
+  html.cr-frame-shell .site-shell > header > nav[aria-label] > a {font-size:18px;}
+  html.cr-frame-shell .site-shell > header .brand {font-size:24px;}
+}
+/* This class follows the outer window, including when the user resizes
+   an open document. The narrow edition continues to use its own CSS. */
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) {
+  scrollbar-gutter: stable both-edges;
+  --reading: clamp(17px, calc(9.5px + .625vw), 18.5px);
+  --label: clamp(15px, calc(10px + .416667vw), 16px);
+  --control: clamp(16px, calc(6px + .833333vw), 18px);
+  --subtitle: clamp(22px, calc(7px + 1.25vw), 25px);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell {
+  box-sizing: border-box; width: min(calc(100vw - 64px), 1360px); max-width: none; margin-inline: auto; padding-inline: 0;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell main {min-width: 0; padding-top: 12px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell main > .page-masthead {margin: 0 0 20px; padding: 8px 0 16px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell main > .page-masthead h1,
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell .hero-copy h1 {font-size: clamp(42px,calc(2px + 3.333333vw),50px);}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell :is(.page-masthead > p,.opening-detail p,.world-card p,.world-idea-card p,.profile-detail,.profile-detail-line,.profile-relation-copy,#profile-panel dd,.npc-original p,.npc-note p) {font-size: var(--reading); line-height:1.6;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell :is(.titlebar,.section-heading > span,.tags span,.records-heading,.records-heading span,.record-doc,.record-flip,figcaption,.profile-group-title,#profile-panel dt,.arrival-note summary,.npc-trait,.npc-note-label,footer) {font-size:var(--label);line-height:1.5;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell :is(.intro-toggle,#profile-tabs button,.hero-copy button,.platform-option,.npc-folder) {font-size:var(--control);line-height:1.5;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell :is(.section-heading h2,.world-card h3,#profile-panel h3,.world-ideas h3) {font-size:var(--subtitle);}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell a, html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) button {scroll-margin-block: 16px;}
+
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .scene > img {height:clamp(335px,35vw,400px);width:100%;object-fit:cover;object-position:50% 53%;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .profile-layout {grid-template-columns:24% minmax(0,1fr);gap:20px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #profile-panel {height:clamp(220px,23vw,270px);}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #record-list > .record-toggle {padding:10px 12px;min-height:100px;height:auto;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #record-list .record-front b {font-size:var(--control);line-height:1.35;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #record-list .record-front :is(.record-phrase,.record-doc,.record-flip){font-size:var(--label);line-height:1.45;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #record-list .record-phrase {display:inline;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #record-list .record-back {position:relative;box-sizing:border-box;padding:0 0 0 34px;text-align:left;white-space:normal;word-break:normal;overflow-wrap:break-word;font-size:var(--control);line-height:1.5;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #record-list .record-art {display:block;position:absolute;left:0;right:auto;top:50%;width:24px;height:34px;transform:translateY(-50%);}
+
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-panorama {margin-bottom:0;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-panorama img {display:block;width:100%;height:clamp(230px,25vw,290px);object-fit:cover;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-intro {display:block; margin:0 0 20px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-intro .world-lead {display:block;min-height:0;height:auto;margin:0;padding:12px 16px;text-align:left;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-lead p {margin:0;font-size:var(--reading);line-height:1.55;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-lead p + p {margin-top:4px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-card:first-child {grid-column:1/-1;display:flow-root;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-card > .world-room-photo {float:right;width:33%;max-width:340px;min-height:0; margin:0 0 6px 24px;transform:none;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-card:nth-child(3) {grid-row:span 2;}
+
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .npc-browser {display:grid;grid-template-columns:142px minmax(0,1fr);gap:16px;align-items:start;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-list {display:grid;grid-template-columns:1fr;gap:7px;align-content:start;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-list .npc-folder {height:46px;min-height:46px;padding:10px 12px 4px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail {min-width:0;margin:0;padding:0;border:0;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-preview {display:grid;grid-template-columns:minmax(170px,30%) minmax(0,1fr);align-items:start;gap:18px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .npc-photo {width:100%;margin:0;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .npc-photo-slot:not(.npc-atlas-slot) {width:100%;height:auto;aspect-ratio:156/223;box-sizing:border-box;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-name {font-size:30px;line-height:1.3;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-original {padding:8px 12px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-notes {display:grid;grid-template-columns:1fr;gap:7px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-note {padding:8px 12px;margin:0;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-note p {font-size:var(--reading);line-height:1.55;}
+
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide {display:grid;grid-template-columns:185px minmax(0,1fr);gap:18px;align-items:start;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-tabs {gap:18px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-tabs .guide-nav-items {gap:5px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-tabs .guide-nav-items button {font-size:var(--control);line-height:1.45;padding:6px 8px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-tabs .guide-nav-title {font-size:var(--label);line-height:1.5;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-panel,
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell :is(#guide-panel,#status) :where(p,li,div,dd,pre,td,th,summary,button,span,b,strong,em,small,code,label,a,dt) {font-size:var(--reading);line-height:1.55;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell :is(#guide-panel,#status) :is(small,code,label,.guide-note,.guide-subnote,.settings-path,.setting-metric span,.copy-field-label,.copy-content-label,.status-value-kind,.settings-platform-badge,.guide-copy-label,.command-platform-label,#command-feedback) {font-size:var(--label);line-height:1.5;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel :is(.guide-card h3,.guide-article-title,.settings-platform-title) {font-size:var(--subtitle);line-height:1.4;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel :is(.guide-card h4,button,summary,a) {font-size:var(--control);line-height:1.5;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel a.guide-inline-link {font-size:inherit;line-height:inherit;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-panel {min-width:0;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-panel :is(pre,code,td,th) {overflow-wrap:anywhere;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-panel .guide-table {table-layout:auto;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-panel .guide-card > :is(p,ul) {max-inline-size:48em;}
+
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music .music-layout {grid-template-columns:minmax(245px,31%) minmax(0,1fr);align-items:start;gap:20px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music .player {height:auto;min-height:0;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music .player > :is(img,.site-cassette) {width:75%;max-width:235px;height:auto;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music #track-list {grid-template-columns:minmax(0,1fr);gap:0;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music #track-list .track-button {width:100%;min-height:40px;padding:7px 12px;align-items:center;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music #track-list .track-button > span {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:baseline;gap:12px;flex:1;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music #track-list .track-button b {font-size:var(--control);line-height:1.4;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music .site-shell :is(#track-artist,#track-list small,.track-timeline span,.track-volume span) {font-size:var(--label);line-height:1.45;}
+
+.scene-browser {display:none;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .scene-browser {display:grid;gap:12px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .scene-feature {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--white);color:var(--ink);padding:14px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .scene-feature img {display:block;width:100%;aspect-ratio:2/1;object-fit:cover;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .scene-feature h3 {font-size:var(--subtitle);margin:0 0 8px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .scene-feature p {font-size:var(--reading);line-height:1.55;margin:8px 0;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .scene-feature .read-scene {font-size:var(--control);padding:5px 12px;background:var(--pinkpaper);border-color:var(--pink);}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .scene-picker {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .scene-picker .scene-choice {display:block;width:100%;padding:4px;background:var(--white);color:var(--ink);font-size:var(--label);line-height:1.5;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .scene-picker .scene-choice[aria-pressed=true] {background:var(--pink);}
+
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel .guide-model-section > h3 {font-size:var(--subtitle);}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel .guide-model-notes h4 {font-size:var(--control);}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel :is(.guide-subnote,.guide-note,.copy-field-label,td small) {font-size:var(--label);}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-preview {grid-template-columns:minmax(190px,29%) minmax(0,1fr);}
+
+/* Keep the original file window and center each authored line within it. */
+.page-index .site-shell .intro-toolbar :is(#intro-copy, #tw-copy):not([hidden]) {
+  display: grid;
+  row-gap: .85em;
+  padding: clamp(14px, 1.4vw, 22px) clamp(12px, 2vw, 30px);
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: center;
+}
+.page-index .site-shell .intro-toolbar :is(#intro-copy, #tw-copy) > p {
+  width: 100%;
+  max-inline-size: 41em;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  white-space: normal;
+  text-align: center;
+}
+.page-index .intro-panel .disclosure-line {
+  display: block;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.page-index .site-shell .intro-toolbar #tw-copy:not([hidden]) {row-gap: .25em;}
+.page-index .intro-panel .warning-term {display: inline-block;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .intro-toolbar :is(#intro-copy, #tw-copy) {font-size: var(--reading);}
+
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .profile-layout {grid-template-columns:minmax(230px,26%) minmax(0,1fr);gap:20px;align-items:start;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .profile-right {min-width:0;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #profile-tabs {display:flex;flex-wrap:wrap;gap:4px;overflow:visible;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #profile-tabs button {font-size:var(--label);padding:4px 7px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #profile-panel {height:auto;max-height:380px;min-height:0;overflow:auto;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #profile-panel .profile-facts {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #profile-panel .profile-fact {padding:4px 7px;gap:6px;flex-wrap:wrap;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .profile-right > .records-heading {margin:17px 0 6px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list {display:grid;grid-template-columns:1fr;gap:5px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list > .record-toggle {
+  display:grid;grid-template-columns:minmax(9.5em,31%) minmax(0,1fr);
+  align-items:center;gap:10px;min-height:50px;padding:9px 12px;container-type:normal;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list > .record-toggle .record-front {
+  display:contents;visibility:visible;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-front b {
+  grid-area:1 / 1;display:block;line-height:1.4;border:0;padding:0;white-space:normal;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-front > .record-doc {
+  grid-area:2 / 1;line-height:1.25;margin-top:-6px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-front > span:not(.record-doc) {
+  grid-area:1 / 2;display:block;line-height:1.4;padding:0;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-flip {
+  position:static;grid-area:2 / 2;justify-self:start;margin:-6px 0 0;padding:0;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-back {grid-area:1 / 2 / span 2;display:none;margin:0;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list [aria-expanded=true] .record-back {display:block;visibility:visible;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list [aria-expanded=true] .record-front > :is(span:not(.record-doc),.record-flip) {display:none;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .arrival-note[open] {width:100%;max-width:none;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .arrival-note :is(dt,dd) {font-size:var(--control);line-height:1.55;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #guide-panel .play-tip-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;}
+.page-guide #guide-panel .command-guide-grid .guide-card > h3 + .command-explainer {
+  border-block-start: 0;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #guide-panel .command-guide-grid { display:grid;grid-template-columns:1fr;gap:12px; }
+@supports (grid-template-columns: subgrid) {
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #guide-panel .command-guide-grid {
+    grid-template-columns:max-content minmax(0,1fr);
+  }
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #guide-panel .command-guide-grid > .guide-card,
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #guide-panel .command-guide-grid .command-explainer {
+    grid-column:1 / -1;display:grid;grid-template-columns:subgrid;column-gap:12px;
+  }
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #guide-panel .command-guide-grid .guide-card > h3 {
+    grid-column:1 / -1;
+  }
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #guide-panel .command-guide-grid .command-explainer {
+    align-items:center;padding:8px 0;
+  }
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #guide-panel .command-explainer .command-description {font-size:var(--reading);line-height:1.55;margin:0;}
+
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-grid {grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-card:first-child {grid-column:auto;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-card:nth-child(3) {grid-row:auto;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-grid > .world-card:first-child {
+  display:grid;grid-template-columns:minmax(145px,.72fr) minmax(0,1.28fr);
+  grid-template-rows:auto auto auto auto;column-gap:16px;align-content:start;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-grid > .world-card:first-child > h3 {grid-column:1/-1;grid-row:1;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-grid > .world-card:first-child > p {grid-column:2;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-grid > .world-card:first-child > .world-room-photo {
+  float:none;grid-column:1;grid-row:2/span 3;width:100%;max-width:none;margin:0;align-self:start;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-grid > .world-card {min-width:0;margin:0;box-sizing:border-box;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-grid > .world-card h3 {padding-right:2.4em;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .world-card:first-child p {line-height:1.55;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music .music-layout {grid-template-columns:minmax(245px,29%) minmax(0,1fr);gap:26px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music #track-list .track-button > span {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);}
+@media(min-width:1200px) {
+  html.cr-frame-shell dialog.cr-opening-preview {width:min(960px,calc(100vw - 64px));max-width:calc(100vw - 64px);}
+  html.cr-frame-shell .cr-opening-preview .cr-opening-preview-prose {max-width:48em;margin-inline:auto;}
+}
+
+/* The native button and its expanded state carry the action. */
+#record-list > .record-toggle {position:relative;}
+#record-list > .record-toggle::after {
+  content:'';position:absolute;right:10px;top:50%;width:6px;height:6px;
+  border:solid var(--muted);border-width:0 1px 1px 0;transform:translateY(-65%) rotate(45deg);
+  pointer-events:none;
+}
+#record-list > .record-toggle[aria-expanded=true]::after {transform:translateY(-25%) rotate(225deg);}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list > .record-toggle {min-height:48px;padding-right:30px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-front > .record-doc {display:none;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-back {grid-row:1;}
+@media(max-width:1199px) {
+  #record-list > .record-toggle::after {right:5px;top:8px;width:5px;height:5px;}
+}
+
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .npc-browser {
+  grid-template-columns: clamp(124px, 12%, 156px) minmax(0, 1fr);
+  column-gap: 22px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-list {
+  align-self:start;height:var(--folder-span,auto);margin-top:var(--folder-offset,0px);
+  grid-template-rows:repeat(6,minmax(42px,1fr));align-content:stretch;gap:10px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-list .npc-folder {
+  height:100%;min-height:0;padding:12px 16px 3px;font-size:var(--control);
+}
+html .page-world .site-shell .world-panorama img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 498 / 118;
+  min-height: min(35vw, 136px);
+  object-fit: cover;
+  object-position: center 50%;
+}
+
+/* A label cell and a value cell use the same divider in every fact row. */
+.page-index .site-shell #profile-panel .profile-fact {
+  display:grid;grid-template-columns:3em minmax(0,1fr);align-items:stretch;
+  gap:0;padding:0;overflow:hidden;background:var(--white);
+}
+.page-index .site-shell #profile-panel .profile-fact dt {
+  display:flex;align-items:center;justify-content:center;margin:0;padding:4px 2px;
+  color:var(--ink);background:var(--bluepaper);border-right:1px solid var(--blue);
+}
+.page-index .site-shell #profile-panel .profile-fact:is(:nth-child(4n+1),:nth-child(4n+4)) dt {
+  background:var(--pinkpaper);border-right-color:var(--pink);
+}
+.page-index .site-shell #profile-panel .profile-fact dd {
+  align-self:center;min-width:0;padding:4px 8px;margin:0;word-break:keep-all;overflow-wrap:anywhere;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .site-shell #profile-panel .profile-fact {grid-template-columns:3.65rem minmax(0,1fr);}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .site-shell #profile-panel .profile-fact dt {font-size:var(--label);font-weight:500;padding-block:7px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .site-shell #profile-panel .profile-fact dd {font-size:var(--reading);font-weight:400;padding:7px 12px;line-height:1.4;}
+.record-icon {display:none;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list > .record-toggle {
+  display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto;
+  align-items:start;column-gap:10px;row-gap:4px;min-height:0;padding:11px 20px 11px 10px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list > .record-toggle::after {top:17px;right:9px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-icon {
+  grid-area:1 / 1 / span 2;display:block;align-self:stretch;box-sizing:border-box;width:36px;height:100%;min-height:36px;max-height:80px;
+  padding:3px 7px 3px 0;color:var(--muted);border-right:1px solid var(--blue);pointer-events:none;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-toggle:nth-child(2) .record-icon {border-right-color:var(--pink);}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-front b {grid-area:1 / 2;font-size:var(--control);line-height:1.4;font-weight:700;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list :is(.record-front > span:not(.record-doc),.record-back) {
+  grid-area:2 / 2;min-width:0;width:auto;max-width:none;margin:0;padding:0;line-height:1.5;
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-back .record-art {display:none;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-back {font-size:var(--control);}
+
+.page-index .site-shell #profile-panel .profile-fact dd,
+.page-index .site-shell #intro-copy p,
+.page-index .site-shell #record-list :is(.record-phrase,.record-back),
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell :is(.world-lead p,.world-card p,.world-idea-card p,.npc-original p,.npc-note p,.scene-feature p,.profile-detail-line,.profile-relation-copy,.command-description,.guide-list li) {
+  font-weight:400;
+}
+
+/* Profile folders share the existing title, label and reading styles.
+   Values and sentences have the same weight, inset and baseline. */
+.page-index #profile-panel {
+  --folder-label:clamp(12px,1.65vw,14px);
+  --folder-text:clamp(13.5px,1.8vw,16px);
+  --folder-inset:10px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #profile-panel {
+  --folder-label:var(--label);--folder-text:var(--reading);--folder-inset:12px;
+}
+.page-index .site-shell #profile-panel .profile-detail-title {
+  display:table;margin:0 0 12px;padding:0 1px 3px;line-height:1.4;border-bottom:3px solid var(--pink);
+}
+.page-index .site-shell #profile-panel :is(.profile-fact dt,.profile-group-title,.profile-relation-label) {
+  font-size:var(--folder-label);font-weight:400;line-height:1.5;color:var(--ink);
+}
+.page-index .site-shell #profile-panel :is(.profile-fact dd,.profile-detail-line,.profile-relation-copy) {
+  font-size:var(--folder-text);font-weight:400;line-height:1.6;
+  padding:5px var(--folder-inset); margin:0;
+}
+.page-index .site-shell #profile-panel .profile-fact {background:var(--bluepaper);}
+.page-index .site-shell #profile-panel .profile-fact:is(:nth-child(4n+1),:nth-child(4n+4)) {background:var(--pinkpaper);}
+.page-index .site-shell #profile-panel :is(.profile-group-title,.profile-relation-label) {
+  display:table;margin:0 0 6px;padding:2px 8px;border:1px solid var(--blue);
+  border-radius:3px;background:var(--blue);
+}
+.page-index .site-shell #profile-panel .profile-detail-group:nth-child(even) .profile-group-title {background:var(--pink);border-color:var(--pink);}
+.page-index .site-shell #profile-panel .profile-fact dt {background:var(--blue);border-right:1px solid var(--blue);}
+.page-index .site-shell #profile-panel .profile-fact:is(:nth-child(4n+1),:nth-child(4n+4)) dt {background:var(--pink);border-right:1px solid var(--pink);}
+.page-index .site-shell #profile-panel .profile-relation {display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:stretch;padding:0;overflow:hidden;}
+.page-index .site-shell #profile-panel .profile-relation-label {
+  display:flex;align-items:center;margin:0;padding:5px 8px;border:0;border-radius:0;border-right:1px solid var(--blue);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .site-shell #profile-panel :is(.profile-fact dd,.profile-detail-line,.profile-relation-copy) {font-size:var(--folder-text);line-height:1.6;font-weight:400;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .site-shell #profile-panel :is(.profile-fact dt,.profile-group-title,.profile-relation-label) {font-size:var(--folder-label);line-height:1.5;font-weight:400;}
+
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .site-shell #profile-panel .profile-fact {padding:0;gap:0;}
+/* The film frame carries the picture. Its short caption occupies one strip. */
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature {display:block;padding:0;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature .scene-image {width:100%;height:clamp(255px,24vw,320px);aspect-ratio:auto;object-fit:cover;object-position:50% 53%;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature > .scene-caption {display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:16px;padding:12px 16px;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature h3,html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature p {margin:0;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature p {padding-left:16px;border-left:1px solid var(--blue);}
+
+
+/* Reuse the profile ink and paper tokens for text drawn over pale cards and artwork. */
+.page-index .site-shell .notebook figcaption > span,
+.page-world .site-shell .world-card > .world-number {
+  color: var(--muted);
+}
+.page-world .world-room-back-arrow {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--white);
+  background: var(--ink);
+}
+.page-guide .site-shell #guide-panel > .guide-topic-heading {
+  margin: 0;
+  padding: 0 0 .25em;
+  border-block-end: 1px solid var(--blue);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel > .guide-topic-heading {
+  font-size: var(--subtitle);
+}
+/* Titles nested under a guide topic use the existing subordinate scale. */
+html .page-guide .site-shell #guide-panel :is(.play-tip-grid, .command-guide-grid, .settings-platform-title ~ *) h3,
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel :is(.play-tip-grid, .command-guide-grid, .settings-platform-title ~ *) h3 {
+  font-size: var(--control, var(--guide-body-size));
+}
+.page-guide #guide-panel .guide-model-notes > h4 {
+  width: fit-content;
+  padding-block-end: .18em;
+  border-bottom: 2px solid var(--pink);
+}
+html:not(.cr-wide-route) .page-guide #guide-panel :is(p.guide-note,p.guide-subnote,.guide-table small,.guide-model-notes h4) {
+  font-size: var(--guide-body-size);
+}
+html:not(.cr-wide-route) .page-starts #opening-copy,
+html:not(.cr-wide-route) .page-npc #npc-detail > p.muted {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.page-guide .guide-content-column:has(> #status:not([hidden])) > #guide-panel {
+  padding-block-end: 0;
+}
+.page-guide .guide-content-column > #status.state-section:not([hidden]) {
+  margin: 16px 0 0;
+}
+@media (min-width: 561px) and (max-width: 1199px) {
+  .page-music .player > #track-title {
+    align-self: end;
+    margin-block-end: 5px;
+  }
+}
+
+.page-guide .guide-content-column {
+  min-width: 0;
+  container: cr-guide-body / inline-size;
+}
+@container cr-guide-body (min-width: 760px) {
+  .page-guide #status .status-field-table { table-layout: auto; }
+  .page-guide #status .status-field-table thead th { width: auto; }
+  .page-guide #status .status-field-table :is(thead,tbody) th:first-child {
+    width: 1%;
+    white-space: nowrap;
+  }
+  .page-guide #status .status-field-table tbody th code {
+    white-space: nowrap;
+  }
+}
+
+html:not(.cr-wide-route) .page-guide #status .status-reference-body > .guide-note {
+  font-size: var(--guide-body-size, 13px);
+}
+
+/* Profile-only peers use the basic information insets at every tab. */
+.page-index .site-shell #profile-panel .profile-detail-title { margin: 0; }
+.page-index .site-shell #profile-panel .profile-detail .profile-facts { gap: var(--profile-row-gap); }
+.page-index .site-shell #profile-panel .profile-detail .profile-facts--expanded { grid-template-columns: minmax(0,1fr); }
+.page-index .site-shell #profile-panel .profile-detail .profile-fact.profile-fact--expanded {
+  grid-template-columns: 5.25em minmax(0,1fr);
+  border-color: var(--blue);
+  background: var(--white);
+}
+.page-index .site-shell #profile-panel .profile-detail .profile-fact--expanded dt {
+  padding-inline: 4px; text-align: center; background: var(--bluepaper); border-color: var(--blue);
+}
+.page-index .site-shell #profile-panel .profile-detail-group:has(> .profile-group-title) {
+  --profile-group-edge: var(--blue);
+  --profile-group-header: var(--bluepaper);
+  gap: 0;
+  border: 1px solid var(--profile-group-edge);
+  border-radius: 4px;
+  background: var(--white);
+}
+.page-index .site-shell #profile-panel .profile-detail-group:nth-child(even):has(> .profile-group-title) {
+  --profile-group-edge: var(--pink);
+  --profile-group-header: var(--pinkpaper);
+}
+.page-index .site-shell #profile-panel .profile-detail .profile-detail-group > .profile-group-title {
+  display: block;
+  margin: 0;
+  padding: .35em var(--folder-inset);
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--profile-group-header);
+  font-size: max(var(--folder-label), var(--folder-text));
+  font-weight: 700;
+}
+.page-index .site-shell #profile-panel .profile-detail-group:not(:has(> .profile-group-title)) .profile-detail-line:not(:last-child) {
+  box-shadow: inset 0 -1px var(--blue);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index .site-shell #profile-panel .profile-detail-line { padding-block: 7px; }
+.page-index #profile .profile-right :is(.records-heading,.arrival-note summary,.arrival-note dt) {
+  font-weight: 400;
+}
+.page-index #profile #record-list .record-front b {
+  font-weight: 700;
+  color: var(--ink);
+}
+@media (max-width: 700px) {
+  .page-index #profile #record-list .record-front b { font-size: 12.5px; }
+}
+.page-index #profile #record-list .record-front :is(.record-doc,.record-phrase) {
+  font-weight: 400;
+  color: var(--muted);
+}
+.page-index #profile #record-list {
+  --record-summary-size: 12.5px;
+  --record-summary-line-height: 1.7;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #profile #record-list {
+  --record-summary-size: var(--label);
+  --record-summary-line-height: 1.45;
+}
+@media (max-width: 700px) {
+  .page-index #profile #record-list {
+    --record-summary-size: 11.5px;
+    --record-summary-line-height: 1.6;
+  }
+}
+html .page-index #profile #record-list :is(.record-front .record-phrase,.record-back) {
+  font-family: inherit;
+  font-size: var(--record-summary-size);
+  font-weight: 400;
+  line-height: var(--record-summary-line-height);
+  color: var(--muted);
+}
+
+/* The playlist defines the common chapter title and section bar. */
+.site-shell main > .page-masthead > h1 {
+  display: table; color: var(--ink);
+  background: linear-gradient(transparent 62%, var(--pink) 62% 92%, transparent 92%);
+}
+.site-shell main > .page-masthead > span:first-child {
+  display: block; width: fit-content; line-height: 16px;
+}
+.site-shell main > .page-masthead > p { color: var(--ink); max-width: 46em; word-break: keep-all; }
+.site-shell main > :is(#profile,#start,#npc,#playlist) > .section-heading,
+.page-world #world-content > :is(.world-dossier,.world-ideas) > .section-heading {
+  min-height: 51.6px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: var(--pinkpaper);
+  border: 2px solid var(--edge);
+}
+.site-shell main > :is(#profile,#start,#npc,#playlist) > .section-heading > span:not([data-chapter-accent-line]),
+.page-world #world-content > :is(.world-dossier,.world-ideas) > .section-heading > span:not([data-chapter-accent-line]) {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+@media (min-width: 1200px) {
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell main > :is(#profile,#start,#npc,#playlist) > .section-heading > span:not([data-chapter-accent-line]),
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content > :is(.world-dossier,.world-ideas) > .section-heading > span:not([data-chapter-accent-line]) {
+    font-size: var(--cr-wide-note);
+    line-height: 1.5;
+  }
+}
+.page-npc .site-shell main > #npc { padding: 0; }
+.page-index .site-shell #door-open {
+  height: auto;
+  min-height: 0;
+  padding-block: 7px;
+}
+.page-index .site-shell :is(#intro.window, #profile .profile-window) { border-width: 2px; }
+.page-index .site-shell #profile .notebook { border: 2px solid var(--pink); }
+.page-music .site-shell .music-layout { border: 2px solid var(--blue); }
+/* Match the painted edges of the cassette and volume controls. */
+.page-music .site-shell .player { padding-block: 70px 62px; }
+@media (max-width: 560px) {
+  .page-music .site-shell .player { padding-block: 52px 45px; }
+}
+.page-index .site-shell :is(#intro.window, .profile-window) > .titlebar {
+  border-radius: 3px 3px 0 0;
+  border-block-end: 1px solid var(--edge);
+}
+.page-npc .site-shell .npc-browser {
+  background: var(--bluepaper);
+  border: 2px solid var(--blue);
+  border-radius: 4px;
+  padding: 16px;
+  box-shadow: 3px 3px 0 var(--blue);
+}
+@media (max-width: 700px) {
+  .page-npc .site-shell .npc-browser { padding: 12px; }
+  .site-shell main > :is(#profile,#start,#npc,#playlist) > .section-heading,
+  .page-world #world-content > :is(.world-dossier,.world-ideas) > .section-heading {
+    min-height: 42.4px;
+    padding: 8px 10px;
+  }
+  .site-shell main > :is(#profile,#start,#npc,#playlist) > .section-heading > span:not([data-chapter-accent-line]),
+  .page-world #world-content > :is(.world-dossier,.world-ideas) > .section-heading > span:not([data-chapter-accent-line]) {
+    font-size: 11.5px;
+    line-height: 1.6;
+  }
+}
+
+/* A setting path is supporting information beneath the section title. */
+.page-guide .site-shell #guide-panel .settings-path {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  row-gap: 4px;
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+.page-guide .site-shell #guide-panel .settings-path > .site-settings-label {
+  flex: 0 0 auto;
+  margin-inline-end: .65em;
+  padding: 1px .45em 1px 1.7em;
+  border: 1px solid var(--blue);
+  border-radius: 3px;
+  background: var(--bluepaper) .42em center / 1em 1em no-repeat
+    none;
+}
+.page-guide .site-shell #guide-panel .settings-path li {
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  word-break: keep-all;
+}
+html .page-guide .site-shell #guide-panel .settings-path > .site-settings-label,
+html .page-guide .site-shell #guide-panel .settings-path li,
+html .page-guide .site-shell #guide-panel .settings-path li + li::before {
+  font-size: var(--label, var(--guide-note-size));
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Subordinate headings keep the scale of their role in every route. */
+.site-shell { --detail-title: 19px; }
+@media (max-width: 700px) {
+  .site-shell { --detail-title: 16px; }
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell { --detail-title: 22px; }
+html .page-npc .site-shell #npc-detail :is(.npc-original, .npc-note) p {
+  font-size: var(--reading, 14px);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+html .page-starts .site-shell :is(.scene-feature h3, #opening-name),
+html .page-index .site-shell #profile-panel .profile-detail-title,
+html .page-music .site-shell #track-title {
+  font-size: var(--detail-title);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+html .page-npc .site-shell #npc-detail .npc-name {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+@media (min-width: 701px) {
+  html .page-npc .site-shell #npc-detail .npc-name { font-size: 32px; }
+}
+html .page-starts .site-shell :is(.scene-feature p, #opening-copy) {
+  font-size: var(--reading, 14px);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #status > .section-heading > h2 {
+  font-size: var(--control);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel .guide-model-notes > h4 {
+  font-size: var(--label);
+}
+html:not(.cr-wide-route) .page-guide .site-shell #guide-panel .guide-model-notes > h4 {
+  font-size: var(--guide-note-size);
+}
+
+/* Primary groups, subordinate cards, and their internal dividers use distinct weights. */
+.page-npc .site-shell .npc-note { border-width: 1.5px; }
+.page-world .site-shell :is(.world-panorama, .world-room-photo),
+.page-world .site-shell :is(.world-panorama, .world-room-photo) :is(img, .world-room-face) {
+  border: 0;
+  box-shadow: none;
+}
+.page-world .site-shell #world-content .world-lead { border-inline-start-width: 2px; }
+.page-world #world-content .world-dossier { margin-block-start: 14px; }
+.page-world #world-content .world-ideas { border-block-start: 0; padding-block-start: 0; }
+.page-world .site-shell #world-content :is(.world-file-group, .world-cue-table) {
+  box-shadow: 0 0 0 .5px var(--blue);
+}
+.page-guide .site-shell :is(#guide-panel, #status) :is(.guide-card, .guide-model-section, .status-reference) {
+  box-shadow: 0 0 0 .5px var(--guide-card-edge, var(--blue));
+}
+.page-guide .site-shell #guide-panel .copy-card.is-optional { --guide-card-edge: var(--pink); }
+
+/* Copy and full-text actions share the secondary label scale, with their own hit areas. */
+.site-shell {
+  --secondary-action-size: 10px;
+  --secondary-action-line-height: 15px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell {
+  --secondary-action-size: 14px;
+  --secondary-action-line-height: 21px;
+}
+.site-shell #guide-panel .copy-card .copy-button,
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel .copy-card .copy-button,
+.page-starts .site-shell #opening-list .cr-opening-preview-button,
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell .scene-feature .read-scene {
+  font-family: inherit;
+  font-size: var(--secondary-action-size);
+  font-weight: 500;
+  line-height: var(--secondary-action-line-height);
+  letter-spacing: normal;
+}
+.site-shell #guide-panel .copy-card .copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 68px;
+  min-block-size: 34px;
+}
+.page-guide .site-shell #guide-panel .copy-card-name .copy-card-title-phrase { font: inherit; white-space: nowrap; }
+.page-guide .site-shell #guide-panel .copy-card-name h3 { word-break: keep-all; }
+@media (max-width: 350px) {
+  .page-guide .site-shell #guide-panel .copy-card-header { min-block-size: 55px; }
+}
+.page-guide .site-shell #guide-panel .copy-card-header .copy-card-badge { font-size: 12px; line-height: 1; }
+.page-guide .site-shell #guide-panel .copy-card-header .copy-card-badge.is-optional { font-size: 11px; }
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel .copy-card-header .copy-card-badge { font-size: 13px; }
+.page-starts .site-shell #opening-list .cr-opening-preview-button { min-inline-size: 54px; }
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell #guide-panel .copy-card .copy-button { min-inline-size: 96px; min-block-size: 39px; }
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell .scene-feature .read-scene { min-inline-size: 98px; min-block-size: 41px; }
+.page-guide .site-shell #guide-panel a.guide-external-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--guide-heading-gap);
+  min-block-size: 44px;
+  margin-block-start: var(--guide-content-gap);
+  padding: var(--guide-heading-gap) var(--guide-content-gap);
+  border: 1px solid var(--blue);
+  border-radius: 5px;
+  background: var(--bluepaper);
+  color: var(--ink);
+  font-size: var(--control, var(--guide-body-size));
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.page-guide .site-shell #guide-panel .guide-external-row > span { font: inherit; }
+.page-guide .site-shell #guide-panel .guide-external-title {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page-guide .site-shell #guide-panel .guide-external-arrow {
+  flex: none;
+  color: #536fa8;
+}
+.page-guide .site-shell #guide-panel .guide-external-row:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.page-guide .site-shell #guide-panel .guide-external-row:is(:focus-visible, :active) .guide-external-title {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .page-guide .site-shell #guide-panel .guide-external-row:hover .guide-external-title {
+    text-decoration: underline;
+    text-underline-offset: .16em;
+  }
+}
+.page-guide .site-shell #status:not([data-status-heading-peers]) > .section-heading > span:not([data-chapter-accent-line]) {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #status:not([data-status-heading-peers]) > .section-heading > span:not([data-chapter-accent-line]) { font-size: var(--label); }
+
+/* Keep the ink-colored frames on the titled windows and section bars. */
+:where(body:not(.page-guide), body:has(#status[data-status-heading-peers])) button {
+  border-color: var(--blue);
+}
+:where(body:not(.page-guide), body:has(#status[data-status-heading-peers])) .site-shell .page-masthead {
+  border-block-start-color: var(--blue);
+}
+.page-index .site-shell #door-open {
+  border-color: var(--pink);
+  box-shadow: 2px 2px 0 var(--blue);
+}
+.page-index #platform-choices .platform-option,
+.page-index .site-shell .window-close:is(:hover,:active,:focus-visible) {
+  border-color: var(--blue);
+}
+.page-index #profile-tabs button[aria-selected="true"],
+.page-index .site-shell .arrival-note {
+  border-color: var(--pink);
+}
+.page-world .site-shell #world-content .world-idea-card,
+.page-world .site-shell .image-slot {
+  border-color: var(--blue);
+}
+.page-npc .site-shell .npc-folder,
+.page-npc .site-shell .npc-folder > .site-folder-art {
+  border-color: var(--blue);
+}
+.page-guide:where(:has(#status[data-status-heading-peers])) #guide #guide-tabs.guide-topic-tabs,
+.page-guide .site-shell #status[data-status-heading-peers] > .section-heading,
+.page-guide:where(:has(#status[data-status-heading-peers])) .site-shell :is(.guide-link,.setting-metric),
+.page-guide:where(:has(#status[data-status-heading-peers])) .site-shell .copy-card .copy-button:is(:hover,:active) {
+  border-color: var(--blue);
+}
+.page-guide:where(:has(#status[data-status-heading-peers])) .site-shell .setting-metric:nth-child(2) {
+  border-top-color: var(--pink);
+}
+.page-guide:where(:has(#status[data-status-heading-peers])) #guide-tabs .guide-nav-items button[aria-selected="true"],
+.page-guide:where(:has(#status[data-status-heading-peers])) .site-shell .settings-platforms button[aria-pressed="true"] {
+  border-color: var(--pink);
+}
+.page-music .site-shell .player,
+.page-music .player-function-tip,
+:where(body:not(.page-guide), body:has(#status[data-status-heading-peers])) .cr-image-close {
+  border-color: var(--blue);
+}
+.page-music input[type="range"]::-webkit-slider-runnable-track { border-color: var(--blue); }
+.page-music input[type="range"]::-moz-range-track { border-color: var(--blue); }
+.page-music input[type="range"]::-webkit-slider-thumb { border-color: var(--pink); }
+.page-music input[type="range"]::-moz-range-thumb { border-color: var(--pink); }
+@media (max-width: 700px) {
+  :where(body:not(.page-guide), body:has(#status[data-status-heading-peers])) .cr-opening-preview-close::before {
+    border-color: var(--pink);
+  }
+}
+
+/* ==========================================================================
+   Wide Copy Layout Polish (World, Starts Film Browser, NPC Dossier)
+   Preserves existing pastel palette, artwork, copy, and keyboard arrows.
+   ========================================================================== */
+
+/* 1. World page: framed panoramic stage + illustrated spread + balanced 3-file grid */
+.page-world .world-stage {
+  margin: 0 0 18px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell .world-stage {
+  margin: 0 0 24px;
+  padding: 8px;
+  background: var(--white);
+  border: 2px solid var(--blue);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--pink);
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell .world-stage > .world-panorama {
+  margin: 0;
+  border: 1px solid var(--blue);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--bluepaper);
+  box-shadow: none;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell .world-panorama img {
+  width: 100%;
+  height: clamp(310px, 28vw, 420px);
+  aspect-ratio: auto;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 50% 52%;
+  transition: filter 140ms ease;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-dossier {
+  margin-block-start: 0;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-intro {
+  display: block;
+  margin: 0 0 22px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell #world-content .world-lead {
+  display: block;
+  margin: 0;
+  padding: 16px 22px;
+  background: linear-gradient(90deg, var(--pinkpaper) 0%, var(--white) 100%);
+  border: 1.5px solid var(--pink);
+  border-inline-start: 5px solid var(--pink);
+  border-radius: 5px;
+  box-shadow: 3px 3px 0 var(--bluepaper);
+  text-align: left;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell #world-content .world-lead p {
+  margin: 0;
+  font-size: var(--reading);
+  line-height: 1.65;
+  color: var(--ink);
+  word-break: keep-all;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell #world-content .world-lead p + p {
+  margin-top: 6px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: stretch;
+  counter-reset: world-file;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--white);
+  border: 1.5px solid var(--blue);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 var(--bluepaper);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:is(:nth-child(2), :nth-child(3)) {
+  border-color: var(--pink);
+  box-shadow: 3px 3px 0 var(--pinkpaper);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file > h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 20px;
+  background: var(--bluepaper);
+  border-bottom: 1.5px solid var(--blue);
+  font-size: var(--detail-title);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:is(:nth-child(2), :nth-child(3)) > h3 {
+  background: var(--pinkpaper);
+  border-bottom-color: var(--pink);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file > h3::before {
+  counter-increment: world-file;
+  content: "0" counter(world-file);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--blue);
+  border-radius: 3px;
+  background: var(--white);
+  color: #536fa8;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:is(:nth-child(2), :nth-child(3)) > h3::before {
+  border-color: var(--pink);
+  color: var(--ink);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:first-child {
+  grid-column: 1 / -1;
+  border-color: var(--blue);
+  box-shadow: 4px 4px 0 var(--pinkpaper);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:first-child > .world-file-copy {
+  display: grid;
+  grid-template-columns: minmax(360px, 44%) minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  column-gap: 28px;
+  row-gap: 0;
+  align-content: center;
+  padding: 22px 26px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell #world-content .world-file:first-child > .world-file-copy > .world-room-photo {
+  float: none;
+  grid-column: 1;
+  grid-row: 1 / span 8;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 7px;
+  background: var(--bg);
+  border: 1.5px solid var(--blue);
+  border-radius: 5px;
+  box-shadow: 4px 4px 0 var(--pink);
+  align-self: center;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:first-child > .world-file-copy > p {
+  grid-column: 2;
+  margin: 0;
+  padding: 4px 0 4px 22px;
+  border-inline-start: 2px solid var(--blue);
+  font-size: var(--reading);
+  line-height: 1.72;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:first-child > .world-file-copy > p + p {
+  margin-top: 0;
+  padding-top: 12px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:nth-child(2) {
+  grid-column: 1;
+  grid-row: 2;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:nth-child(4) {
+  grid-column: 1;
+  grid-row: 3;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:not(:first-child) > .world-file-copy {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 18px 22px 20px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:not(:first-child) > .world-file-copy > p {
+  line-height: 1.7;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:not(:first-child) > .world-file-copy > p + p {
+  margin-top: 10px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell #world-content .world-file-group {
+  box-shadow: none;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-group-body {
+  padding: 12px 16px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-group-body p {
+  line-height: 1.68;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-group-body p + p {
+  margin-top: 8px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-ideas {
+  margin-top: 32px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-cues {
+  gap: 20px;
+  align-items: stretch;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell #world-content .world-cue-table {
+  border: 1.5px solid var(--blue);
+  box-shadow: 3px 3px 0 var(--bluepaper);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-cue-table :is(th, td) {
+  padding: 12px 16px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-cue-table th {
+  min-width: 6.8em;
+}
+
+/* 2. Starts page: split cinema stage + numbered vertical film-reel scene list */
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts #start > .film {
+  border-radius: 6px;
+  padding-inline: 14px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-browser {
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(308px, 376px);
+  gap: 14px;
+  align-items: stretch;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  background: var(--white);
+  border: 1.5px solid var(--blue);
+  border-radius: 4px;
+  overflow: hidden;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature .scene-image {
+  display: block;
+  width: 100%;
+  height: clamp(370px, 34vw, 500px);
+  aspect-ratio: auto;
+  flex: 1 1 auto;
+  object-fit: cover;
+  object-position: 50% 48%;
+  background: var(--bg);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature > .scene-caption {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  /* Keep the original two-line caption track while short descriptions center inside it. */
+  grid-template-rows: minmax(calc(1.4 * var(--detail-title) + 3.3 * var(--reading) + 15px), auto);
+  align-items: center;
+  column-gap: 20px;
+  align-self: stretch;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-block: 18px;
+  padding-inline: 20px;
+  background: var(--white);
+  border: 0;
+  border-block-start: 1px solid var(--blue);
+}
+.scene-caption-copy {
+  grid-area: 1 / 1;
+  display: grid;
+  row-gap: 8px;
+}
+.scene-caption-copy[aria-hidden="true"] { visibility: hidden; }
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature h3 {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--pink);
+  width: fit-content;
+  max-width: 100%;
+  font-size: var(--detail-title);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature p {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--reading);
+  line-height: 1.62;
+  color: var(--ink);
+  word-break: keep-all;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-feature .read-scene {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  min-inline-size: 108px;
+  min-block-size: 42px;
+  padding: 8px 18px;
+  border: 1.5px solid #FAD461;
+  border-radius: 4px;
+  background: var(--pinkpaper);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: 2px 2px 0 var(--pink);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  counter-reset: scene-reel;
+  min-width: 0;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-choice {
+  counter-increment: scene-reel;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 68px;
+  padding: 6px 12px 6px 8px;
+  border: 1.5px solid var(--blue);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: left;
+  font-size: var(--label);
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: none;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-choice::before {
+  content: "0" counter(scene-reel);
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  height: 24px;
+  border: 1px solid var(--blue);
+  border-radius: 3px;
+  background: var(--bluepaper);
+  color: #536fa8;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-tile:last-child .scene-choice::before {
+  content: "FREE";
+  font-size: 10px;
+  letter-spacing: .02em;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-choice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: linear-gradient(90deg, rgba(11, 10, 13, .92) 0%, rgba(11, 10, 13, .78) 70%, rgba(11, 10, 13, .28) 100%), var(--scene-picker-image);
+  background-position: center, center 52%;
+  background-size: cover;
+  box-shadow: inherit;
+  pointer-events: none;
+  transition: filter 120ms ease;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-picker-label {
+  position: relative;
+  z-index: 2;
+  display: block;
+  min-width: 0;
+  color: var(--white);
+  font-size: 20px;
+  font-weight: 700;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-choice[aria-pressed="true"] {
+  background: var(--pinkpaper);
+  border-color: #FAD461;
+  box-shadow: inset 4px 0 0 #FAD461;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-choice[aria-pressed="true"]::before {
+  background: var(--pink);
+  border-color: #FAD461;
+  color: var(--ink);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-choice[aria-pressed="true"]::after {
+  filter: brightness(1.06) saturate(1.06);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-choice[aria-pressed="true"] .scene-picker-label {
+  font-weight: 700;
+}
+
+/* 3. NPC page: full-height folder rail + elevated character dossier sheet */
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell .npc-browser {
+  display: grid;
+  grid-template-columns: clamp(164px, 15%, 196px) minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: stretch;
+  padding: 18px;
+  background: var(--bluepaper);
+  border: 2px solid var(--blue);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--blue);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-list {
+  align-self: stretch;
+  height: auto;
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(6, minmax(56px, 1fr));
+  align-content: stretch;
+  gap: 10px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-list .npc-folder {
+  height: 100%;
+  min-height: 56px;
+  padding: 16px 14px 10px;
+  font-size: var(--control);
+}
+/* Use the tallest real description as the shared layout height. */
+.page-npc #npc-detail.npc-stable-panel { display: grid; }
+.page-npc #npc-detail.npc-stable-panel > .npc-preview {
+  grid-area: 1 / 1;
+  align-content: start;
+}
+.page-npc #npc-detail.npc-stable-panel > .npc-preview[aria-hidden="true"] {
+  visibility: hidden;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail {
+  min-width: 0;
+  margin: 0;
+  padding: 24px 26px;
+  background: var(--white);
+  border: 1.5px solid var(--blue);
+  border-top: 4px solid var(--pink);
+  border-radius: 5px;
+  box-shadow: 3px 3px 0 var(--pinkpaper);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-preview {
+  display: grid;
+  /* Preserve the original portrait measure inside the inset dossier. */
+  grid-template-columns: minmax(236px, calc(30% + 17px)) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+  padding-top: 0;
+  border-top: 0;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .npc-photo {
+  width: 100%;
+  margin: 0;
+  padding: 5px;
+  background: var(--bg);
+  border: 1.5px solid var(--blue);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--pink);
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .npc-photo-slot:not(.npc-atlas-slot) {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 156 / 223;
+  box-sizing: border-box;
+  border: 1px solid var(--blue);
+  border-radius: 2px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail .npc-name {
+  justify-self: start;
+  margin: 0;
+  padding: 0 4px 4px 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  border-bottom: 4px solid var(--pink);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--blue);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-trait {
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: var(--label);
+  line-height: 1.45;
+  font-weight: 400;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-original {
+  padding: 13px 12px;
+  background: var(--bluepaper);
+  border: 1px solid var(--blue);
+  border-left: 4px solid #75BAE6;
+  border-radius: 4px;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-original p {
+  margin: 0;
+  font-size: var(--reading);
+  line-height: 1.65;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-original p + p {
+  margin-top: 6px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-notes {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: 14px;
+  margin-top: 0;
+  align-items: stretch;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail .npc-note {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid var(--pink);
+  border-radius: 5px;
+  background: var(--white);
+  overflow: hidden;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail .npc-note:nth-child(even) {
+  border-color: var(--blue);
+  background: var(--white);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-note-label {
+  display: block;
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--pink);
+  background: var(--pinkpaper);
+  color: var(--ink);
+  font-size: var(--label);
+  font-weight: 400;
+  line-height: 1.4;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-note:nth-child(even) .npc-note-label {
+  border-bottom-color: var(--blue);
+  background: var(--bluepaper);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail .npc-note p {
+  margin: 0;
+  padding: 12px 14px 14px;
+  font-size: var(--reading);
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Role-Differentiated Hover & Pressed States (Buttons, Tabs, Lists, Links)
+   Hover is scoped to fine-pointer hover devices; active/press works on both
+   mouse click-down and touch/pen [data-cr-press="true"] across all routes.
+   ========================================================================== */
+
+/* Shared crisp transition cadence across interactive roles */
+.site-shell :is(
+  header > .brand,
+  header > nav[aria-label] > a,
+  footer > a,
+  .character-switcher > summary,
+  .character-switch-row[href],
+  .cr-sound-toggle,
+  #door-open,
+  .platform-option,
+  .intro-toggle,
+  #profile-tabs button,
+  #record-list > .record-toggle,
+  .arrival-note > summary,
+  .scene-feature .read-scene,
+  .scene-picker .scene-choice,
+  .cr-opening-preview-button,
+  #guide-tabs .guide-nav-items button,
+  .settings-platforms button,
+  .copy-card .copy-button,
+  a.guide-external-row,
+  a.guide-inline-link,
+  a.guide-link,
+  .status-reference > summary,
+  .guide-disclosure > summary,
+  .guide-table-disclosure > summary,
+  .player-controls button,
+  .player-controls a#track-link,
+  #track-mute,
+  #track-list .track-button
+),
+.cr-opening-preview-close,
+.cr-image-close {
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease, transform 100ms ease, text-decoration-color 120ms ease;
+}
+.site-shell header > nav[aria-label] > a {
+  border-radius: 4px;
+}
+@media (min-width: 1200px) {
+  .site-shell header > nav[aria-label] > a {
+    padding: 4px 8px;
+  }
+}
+.page-index .site-shell .intro-toolbar .intro-toggle {
+  padding: 2px 6px;
+  margin-inline: -6px;
+  border-radius: 3px;
+}
+.page-guide .site-shell #guide-panel .guide-external-arrow {
+  display: inline-block;
+  transition: transform 120ms ease, color 120ms ease;
+}
+.world-room-question {
+  transition: transform 140ms ease;
+}
+.world-room-back-arrow {
+  transition: background-color 120ms ease, color 120ms ease, transform 100ms ease;
+}
+
+/* ---------- ROLE A: Primary Action Buttons (CTA keycap lift -> press-in) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .page-index .site-shell #door-open:not(:disabled):hover {
+    background: var(--pinkpaper);
+    border-color: #FAD461;
+    color: var(--ink);
+    box-shadow: 3px 3px 0 #75BAE6;
+    transform: translate(-1px, -1px);
+  }
+  .page-music .site-shell .player-controls #track-play:not(:disabled):hover {
+    background: var(--pinkpaper);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px #FAD461;
+  }
+}
+.page-index .site-shell #door-open:not(:disabled):is(:active, [data-cr-press="true"]) {
+  animation: none;
+  background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22), 0 0 0 var(--blue);
+  transform: translate(1px, 1px);
+}
+.page-music .site-shell .player-controls #track-play:not(:disabled):is(:active, [data-cr-press="true"], .is-pressed) {
+  background: color-mix(in srgb, var(--pink) 80%, var(--ink) 16%);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .24), inset 0 0 0 1.5px var(--ink);
+}
+
+/* ---------- ROLE B: Secondary / Utility Action Buttons (surface fill -> recessed inset) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .site-shell .scene-feature .read-scene:not(:disabled):hover,
+  .page-starts .site-shell #opening-list .cr-opening-preview-button:not(:disabled):hover {
+    background: var(--pink);
+    border-color: #FAD461;
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--blue);
+    transform: translate(-1px, -1px);
+  }
+  .page-guide .site-shell #guide-panel .copy-card .copy-button:not(:disabled):hover {
+    background: var(--bluepaper);
+    border-color: #536fa8;
+    color: var(--ink);
+    box-shadow: 2px 2px 0 var(--blue);
+    transform: translate(-1px, -1px);
+  }
+  .page-index .site-shell .window-close:not(:disabled):hover {
+    background: var(--pinkpaper);
+    border-color: #FAD461;
+    color: var(--ink);
+    box-shadow: 1px 1px 0 var(--pink);
+  }
+  .cr-opening-preview-close:not(:disabled):hover,
+  .cr-image-close:not(:disabled):hover {
+    --opening-close-fill: var(--pink);
+    background: var(--pink);
+    border-color: #FAD461;
+    color: var(--ink);
+  }
+  .page-music .site-shell .player-controls button:not(#track-play):not(:disabled):hover,
+  .page-music .site-shell #track-mute:not(:disabled):hover {
+    background: var(--bluepaper);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px #75BAE6;
+  }
+  .page-music .site-shell .player-controls #track-repeat[aria-pressed="true"]:not(:disabled):hover {
+    background: var(--pinkpaper);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px #FAD461;
+  }
+  .site-shell > header .cr-sound-toggle:not(:disabled):hover {
+    background: var(--blue);
+    border-color: #75BAE6;
+    color: var(--ink);
+  }
+  .page-world .site-shell .world-room-photo:has(> .world-room-investigate:hover) {
+    border-color: #FAD461;
+    box-shadow: 5px 5px 0 var(--pink);
+  }
+  .page-world .site-shell .world-room-investigate:hover .world-room-question {
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  .page-world .site-shell .world-room-investigate:hover .world-room-back-arrow {
+    background: var(--pink);
+    color: var(--ink);
+  }
+}
+.site-shell .scene-feature .read-scene:not(:disabled):is(:active, [data-cr-press="true"]),
+.page-starts .site-shell #opening-list .cr-opening-preview-button:not(:disabled):is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22);
+  transform: translate(1px, 1px);
+}
+.page-guide .site-shell #guide-panel .copy-card .copy-button:not(:disabled):is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--blue) 80%, var(--ink) 14%);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22);
+  transform: translate(1px, 1px);
+}
+.page-index .site-shell .window-close:not(:disabled):is(:active, [data-cr-press="true"]) {
+  background: var(--pink);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 1px 1px 0 rgba(11, 10, 13, .22);
+}
+.cr-opening-preview-close:not(:disabled):is(:active, [data-cr-press="true"]),
+.cr-image-close:not(:disabled):is(:active, [data-cr-press="true"], .is-pressed) {
+  --opening-close-fill: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
+  background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .24);
+}
+.page-music .site-shell .player-controls button:not(#track-play):not(:disabled):is(:active, [data-cr-press="true"], .is-pressed),
+.page-music .site-shell #track-mute:not(:disabled):is(:active, [data-cr-press="true"], .is-pressed) {
+  background: var(--blue);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .22), inset 0 0 0 1.5px var(--ink);
+}
+.page-music .site-shell .player-controls #track-repeat[aria-pressed="true"]:not(:disabled):is(:active, [data-cr-press="true"], .is-pressed) {
+  background: color-mix(in srgb, var(--pink) 80%, var(--ink) 16%);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .22), inset 0 0 0 1.5px var(--ink);
+}
+.site-shell > header .cr-sound-toggle:not(:disabled):is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--blue) 80%, var(--ink) 14%);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 1px 1px 0 rgba(11, 10, 13, .22);
+}
+.page-world .site-shell .world-room-photo:has(> .world-room-investigate:is(:active, [data-cr-press="true"])) {
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--blue);
+  transform: translate(1px, 1px);
+}
+.page-world .site-shell .world-room-investigate:is(:active, [data-cr-press="true"]) .world-room-back-arrow {
+  background: color-mix(in srgb, var(--pink) 80%, var(--ink) 16%);
+  color: var(--ink);
+  transform: scale(.92);
+}
+
+/* ---------- ROLE C: Disclosure & Card-Flip Toggles (drawer pull -> pressed detent) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .page-index .site-shell .intro-toolbar .intro-toggle:hover {
+    background: var(--pinkpaper);
+    color: var(--ink);
+    box-shadow: inset 0 -2px 0 var(--pink);
+  }
+  .page-index .site-shell #record-list > .record-toggle:hover {
+    background: var(--white);
+    border-color: #75BAE6;
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--blue);
+  }
+  .page-index .site-shell #record-list > .record-toggle:nth-child(2):hover {
+    border-color: #FAD461;
+    box-shadow: 3px 3px 0 var(--pink);
+  }
+  .page-index .site-shell #record-list > .record-toggle:hover::after {
+    border-color: var(--ink);
+  }
+  .page-index .site-shell .arrival-note > summary:hover {
+    background: var(--pink);
+    color: var(--ink);
+  }
+  .page-guide .site-shell .status-reference > summary:hover,
+  .page-guide .site-shell .guide-disclosure > summary:hover,
+  .page-guide .site-shell .guide-table-disclosure > summary:not([data-cr-locked="true"]):hover {
+    background: var(--pinkpaper);
+    color: var(--ink);
+  }
+  .site-shell > header .character-switcher > summary:hover {
+    background: var(--pinkpaper);
+    border-color: #FAD461;
+    color: var(--ink);
+  }
+}
+.page-index .site-shell .intro-toolbar .intro-toggle:is(:active, [data-cr-press="true"]) {
+  background: var(--pink);
+  color: var(--ink);
+  box-shadow: inset 0 1.5px 0 rgba(11, 10, 13, .2);
+}
+.page-index .site-shell #record-list > .record-toggle:is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--bluepaper) 70%, var(--blue) 30%);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 2px 2px 0 rgba(11, 10, 13, .14);
+}
+.page-index .site-shell #record-list > .record-toggle:nth-child(2):is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--pinkpaper) 70%, var(--pink) 30%);
+}
+.page-index .site-shell .arrival-note > summary:is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .18);
+}
+.page-guide .site-shell .status-reference > summary:is(:active, [data-cr-press="true"]),
+.page-guide .site-shell .guide-disclosure > summary:is(:active, [data-cr-press="true"]),
+.page-guide .site-shell .guide-table-disclosure > summary:not([data-cr-locked="true"]):is(:active, [data-cr-press="true"]) {
+  background: var(--pink);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .16);
+}
+.site-shell > header .character-switcher > summary:is(:active, [data-cr-press="true"]) {
+  background: var(--pink);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 1px 1.5px 0 rgba(11, 10, 13, .2);
+}
+
+/* ---------- ROLE D: Tabs & Segmented Selectors (tab rail preview -> seated detent) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .page-index .site-shell #profile-tabs button:not([aria-selected="true"]):hover {
+    background: var(--pinkpaper);
+    border-color: #FAD461;
+    color: var(--ink);
+    box-shadow: inset 0 2px 0 #FAD461;
+  }
+  .page-index .site-shell #profile-tabs button[aria-selected="true"]:hover {
+    background: color-mix(in srgb, var(--pink) 88%, var(--white) 12%);
+    border-color: #FAD461;
+    color: var(--ink);
+  }
+  .page-guide .site-shell #guide-tabs .guide-nav-items button:not([aria-selected="true"]):hover {
+    background: var(--pinkpaper);
+    border-color: #FAD461;
+    color: var(--ink);
+    box-shadow: inset 3px 0 0 #FAD461;
+  }
+  .page-guide .site-shell #guide-tabs .guide-nav-items button[aria-selected="true"]:hover {
+    background: color-mix(in srgb, var(--pink) 88%, var(--white) 12%);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .page-guide .site-shell .settings-platforms button:not([aria-pressed="true"]):hover {
+    background: var(--pinkpaper);
+    border-color: #FAD461;
+    color: var(--ink);
+    box-shadow: inset 0 -2px 0 #FAD461;
+  }
+  .page-guide .site-shell .settings-platforms button[aria-pressed="true"]:hover {
+    background: color-mix(in srgb, var(--pink) 88%, var(--white) 12%);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+}
+.page-index .site-shell #profile-tabs button:is(:active, [data-cr-press="true"]),
+.page-guide .site-shell #guide-tabs .guide-nav-items button:is(:active, [data-cr-press="true"]),
+.page-guide .site-shell .settings-platforms button:is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .22);
+}
+
+/* ---------- ROLE E: Item-Selection Lists & Folders (index rail -> crisp press lock) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice:not([aria-pressed="true"]):hover {
+    background: var(--bluepaper);
+    border-color: #75BAE6;
+    color: var(--ink);
+    box-shadow: inset 3px 0 0 #75BAE6;
+  }
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice:not([aria-pressed="true"]):hover::before {
+    background: var(--blue);
+    border-color: #75BAE6;
+    color: var(--ink);
+  }
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice:not([aria-pressed="true"]):hover::after {
+    filter: brightness(1.06) saturate(1.06);
+  }
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice[aria-pressed="true"]:hover {
+    background: color-mix(in srgb, var(--pinkpaper) 62%, var(--pink) 38%);
+    border-color: #FAD461;
+    color: var(--ink);
+    box-shadow: inset 4px 0 0 var(--ink);
+  }
+  .page-npc .site-shell #npc-list .npc-folder:not([aria-pressed="true"]):hover {
+    color: var(--ink);
+  }
+  .page-npc .site-shell #npc-list .npc-folder:not([aria-pressed="true"]):hover > .site-folder-art {
+    filter: brightness(1.06) drop-shadow(0 2px 0 #75BAE6);
+  }
+  .page-npc .site-shell #npc-list .npc-folder:not([aria-pressed="true"]):hover::after {
+    background: #536fa8;
+  }
+  .page-npc .site-shell #npc-list .npc-folder[aria-pressed="true"]:hover > .site-folder-art {
+    filter: brightness(1.05) drop-shadow(0 2px 0 #FAD461);
+  }
+  .page-npc .site-shell #npc-list .npc-folder[aria-pressed="true"]:hover::after {
+    background: var(--ink);
+  }
+  .page-music .site-shell #track-list .track-button:not([aria-pressed="true"]):hover {
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: inset 3px 0 0 #75BAE6;
+  }
+  .page-music .site-shell #track-list .track-button[aria-pressed="true"]:hover {
+    background: color-mix(in srgb, var(--pinkpaper) 64%, var(--pink) 36%);
+    color: var(--ink);
+    box-shadow: inset 3px 0 0 #FAD461;
+  }
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice:is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--blue) 74%, var(--white) 26%);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 4px 0 0 var(--ink), inset 0 1.5px 0 rgba(11, 10, 13, .18);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice[aria-pressed="true"]:is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--pink) 80%, var(--ink) 12%);
+  border-color: var(--ink);
+  box-shadow: inset 4px 0 0 var(--ink), inset 0 1.5px 0 rgba(11, 10, 13, .2);
+}
+.page-npc .site-shell #npc-list .npc-folder:is(:active, [data-cr-press="true"]) {
+  color: var(--ink);
+}
+.page-npc .site-shell #npc-list .npc-folder:is(:active, [data-cr-press="true"]) > .site-folder-art {
+  filter: brightness(.91) saturate(1.16);
+}
+.page-npc .site-shell #npc-list .npc-folder:is(:active, [data-cr-press="true"])::after {
+  background: var(--ink);
+}
+.page-music .site-shell #track-list .track-button:is(:active, [data-cr-press="true"]) {
+  background: var(--blue);
+  color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--ink), inset 0 1.5px 0 rgba(11, 10, 13, .18);
+}
+.page-music .site-shell #track-list .track-button[aria-pressed="true"]:is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--pink) 82%, var(--ink) 12%);
+  color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--ink), inset 0 1.5px 0 rgba(11, 10, 13, .2);
+}
+
+/* ---------- ROLE F: Links (Route Nav / Brand & Footer / Destination Cards / Inline) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  /* F1. Top route navigation links */
+  .site-shell > header > nav[aria-label] > a:not([aria-current="page"]):hover {
+    background: var(--bluepaper);
+    color: var(--ink);
+    box-shadow: inset 0 -2px 0 #75BAE6;
+  }
+  .site-shell > header > nav[aria-label] > a[aria-current="page"]:hover {
+    background: color-mix(in srgb, var(--pink) 88%, var(--white) 12%);
+    color: var(--ink);
+  }
+  /* F2. Brand & footer home links */
+  .site-shell > header > .brand:hover,
+  .site-shell > footer > a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: #FAD461;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  /* F3. Destination cards & external action links */
+  .page-index .site-shell #platform-choices .platform-option:hover {
+    background: var(--blue);
+    border-color: #536fa8;
+    color: var(--ink);
+    box-shadow: 3px 3px 0 #75BAE6;
+    transform: translate(-1px, -1px);
+  }
+  .page-index .site-shell #platform-choices .platform-option:nth-child(2):hover {
+    background: var(--pink);
+    border-color: #FAD461;
+    color: var(--ink);
+    box-shadow: 3px 3px 0 #FAD461;
+  }
+  .page-guide .site-shell #guide-panel a.guide-external-row:hover {
+    background: var(--blue);
+    border-color: #536fa8;
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--bluepaper);
+    transform: translate(-1px, -1px);
+  }
+  .page-guide .site-shell #guide-panel a.guide-external-row:hover .guide-external-arrow {
+    color: var(--ink);
+    transform: translate(2px, -2px);
+  }
+  .site-shell > header .character-switch-row[href]:hover {
+    background: var(--bluepaper);
+    color: var(--ink);
+    box-shadow: inset 3px 0 0 #75BAE6;
+  }
+  .page-music .site-shell .player-controls a#track-link:hover {
+    background: var(--bluepaper);
+    color: #4A9BCF;
+    box-shadow: inset 0 0 0 1.5px #75BAE6;
+  }
+  .page-guide .site-shell a.guide-link:hover {
+    background: var(--bluepaper);
+    border-color: #536fa8;
+    color: var(--ink);
+    box-shadow: 2px 2px 0 var(--blue);
+  }
+  /* F4. Inline prose reference links */
+  .page-guide .site-shell #guide-panel a.guide-inline-link:hover {
+    color: var(--ink);
+    background: var(--bluepaper);
+    border-radius: 2px;
+    text-decoration-color: #4A9BCF;
+    text-decoration-thickness: 2px;
+  }
+  /* Zoomable image figures (world panorama + NPC portrait) */
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell .world-stage:has(img[data-cr-zoom]:hover) {
+    border-color: #FAD461;
+    box-shadow: 5px 5px 0 var(--pink);
+  }
+  html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell .npc-photo:has(img[data-cr-zoom]:hover) {
+    border-color: #FAD461;
+    box-shadow: 5px 5px 0 var(--pink);
+  }
+}
+
+/* Pressed states for all 4 link roles + zoomable figures */
+.site-shell > header > nav[aria-label] > a:not([aria-current="page"]):is(:active, [data-cr-press="true"]) {
+  background: var(--blue);
+  color: var(--ink);
+  box-shadow: inset 0 1.5px 0 rgba(11, 10, 13, .2), inset 0 -2px 0 var(--ink);
+}
+.site-shell > header > nav[aria-label] > a[aria-current="page"]:is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
+  color: var(--ink);
+  box-shadow: inset 0 1.5px 0 rgba(11, 10, 13, .22);
+}
+.site-shell > header > .brand:is(:active, [data-cr-press="true"]),
+.site-shell > footer > a:is(:active, [data-cr-press="true"]) {
+  color: var(--ink);
+  background: var(--pinkpaper);
+  border-radius: 3px;
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.page-index .site-shell #platform-choices .platform-option:is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--blue) 80%, var(--ink) 14%);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22);
+  transform: translate(1px, 1px);
+}
+.page-index .site-shell #platform-choices .platform-option:nth-child(2):is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--pink) 80%, var(--ink) 14%);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22);
+}
+.page-guide .site-shell #guide-panel a.guide-external-row:is(:active, [data-cr-press="true"]) {
+  background: color-mix(in srgb, var(--blue) 80%, var(--ink) 14%);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22);
+  transform: translate(1px, 1px);
+}
+.page-guide .site-shell #guide-panel a.guide-external-row:is(:active, [data-cr-press="true"]) .guide-external-arrow {
+  color: var(--ink);
+  transform: translate(1px, -1px);
+}
+.site-shell > header .character-switch-row[href]:is(:active, [data-cr-press="true"]) {
+  background: var(--blue);
+  color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--ink), inset 0 1.5px 0 rgba(11, 10, 13, .16);
+}
+.page-music .site-shell .player-controls a#track-link:is(:active, [data-cr-press="true"], .is-pressed) {
+  background: var(--blue);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .22), inset 0 0 0 1.5px var(--ink);
+}
+.page-guide .site-shell a.guide-link:is(:active, [data-cr-press="true"]) {
+  background: var(--blue);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22);
+}
+.page-guide .site-shell #guide-panel a.guide-inline-link:is(:active, [data-cr-press="true"]) {
+  color: var(--ink);
+  background: var(--pink);
+  border-radius: 2px;
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell .world-stage:has(img[data-cr-zoom]:is(:active, [data-cr-press="true"])),
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell .npc-photo:has(img[data-cr-zoom]:is(:active, [data-cr-press="true"])) {
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--blue);
+  transform: translate(1px, 1px);
+}
+
+
+/* Responsive roles share generated markup across viewport widths. */
+.scene-tile { position: relative; min-width: 0; }
+.scene-tile > .scene-choice { height: 100%; }
+.scene-picture { display: contents; }
+
+@media (width < 1200px) {
+  .cr-responsive-route .page-world #world-content .world-stage { padding: 0; border: 0; border-radius: 4px; background: none; }
+  .cr-responsive-route .page-world .world-stage > .world-panorama { margin: 0; }
+  .cr-responsive-route .page-world #world-content .world-lead { background: linear-gradient(90deg,var(--pinkpaper),var(--white)); border: 1px solid var(--pink); border-inline-start: 4px solid var(--pink); }
+  .cr-responsive-route .page-world #world-content .world-file > h3 { display:flex; align-items:center; gap:10px; }
+  .cr-responsive-route .page-world #world-content .world-file > h3::before {
+    content: attr(data-number); flex: none; min-width: 24px; padding: 1px 4px; text-align: center;
+    border: 1px solid var(--blue); border-radius: 3px; background: var(--white); color: #536fa8;
+    font-size: 11px; line-height: 1.2; font-weight: 700;
+  }
+  .cr-responsive-route .page-world #world-content .world-file:is(:nth-child(2),:nth-child(3)) > h3::before { border-color: var(--pink); color: var(--ink); }
+
+  .cr-responsive-route .page-starts #start .film { position: relative; padding-block: 14px; }
+  .cr-responsive-route .page-starts #start .film::before,
+  .cr-responsive-route .page-starts #start .film::after {
+    content: ""; position: absolute; inset-inline: 17px; height: 3px;
+    background: repeating-linear-gradient(90deg,transparent 0 9px,var(--white) 9px 14px); pointer-events: none;
+  }
+  .cr-responsive-route .page-starts #start .film::before { top: 5px; }
+  .cr-responsive-route .page-starts #start .film::after { bottom: 5px; }
+  html.cr-responsive-route .page-starts .scene-browser { display: flex; flex-direction: column; gap: 9px; }
+  html.cr-responsive-route .page-starts .scene-picture { display: block; position: relative; }
+  html.cr-responsive-route .page-starts .scene-feature .scene-image { height: auto; aspect-ratio: 2.25; flex: none; }
+  html.cr-responsive-route .page-starts .site-shell .scene-feature .read-scene {
+    position: absolute; inset: auto 8px 8px auto; z-index: 3;
+    min-inline-size: 0; min-block-size: 32px; padding: 4px 9px; font-size: 11px;
+  }
+  html.cr-responsive-route .page-starts .scene-feature .scene-caption {
+    grid-template-columns: minmax(0,1fr); grid-template-rows: auto; padding: 10px 13px;
+  }
+  html.cr-responsive-route .page-starts #start .scene-caption-copy h3 { font-size: 17px; }
+  html.cr-responsive-route .page-starts .scene-picker .scene-choice { min-height: 40px; grid-template-columns: 34px minmax(0,1fr); }
+  html.cr-responsive-route .page-starts .scene-picker .scene-picker-label { font-size: var(--cr-mobile-menu-size, 15px); }
+
+  .cr-responsive-route .page-npc .npc-browser { padding: 12px; border: 2px solid var(--blue); border-radius: 6px; background: var(--bluepaper); box-shadow: 4px 4px var(--blue); }
+  html.cr-responsive-route .page-npc .site-shell #npc-detail { padding: 10px; --reading: 14px; }
+  html.cr-responsive-route .page-npc .site-shell #npc-detail .npc-preview { padding-top: 0; border-top: 0; }
+  html.cr-responsive-route .page-npc .site-shell #npc-detail .npc-original { padding: 8px; }
+  html.cr-responsive-route .page-npc .site-shell #npc-detail .npc-note-label { padding: 4px 8px; font-size: 11px; }
+  html.cr-responsive-route .page-npc .site-shell #npc-detail .npc-note p { padding: 8px; }
+  .cr-responsive-route .page-guide #guide #guide-panel .guide-topic-heading { border-bottom: 1px solid var(--blue); }
+  .cr-responsive-route .page-music #track-list .track-button > span { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); align-items: center; gap: 8px; }
+}
+
+/* The panorama and its setting introduction share a single vertical boundary. */
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell .world-stage { margin-block-end: 0; padding-block-end: 0; border-block-end: 0; }
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell .world-stage > .world-panorama { margin-block-end: 0; border-block-end: 0; }
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-intro { margin-block-start: 0; }
+
+/* Join the panorama to its caption without an extra artwork card. */
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell .world-stage {
+  padding: 0; border: 0; box-shadow: none; background: none;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell .world-stage > .world-panorama {
+  border: 0; box-shadow: none;
+}
+
+/* Keep the theatre shallow and attach the reader to the image. */
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature {
+  position: relative;
+  --scene-image-height: clamp(260px, 28vw, 390px);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature .scene-image {
+  flex: 0 0 auto; height: var(--scene-image-height);
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-choice {
+  min-height: 54px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature > .scene-caption {
+  flex: 1 0 auto; grid-template-columns: minmax(0,1fr); grid-template-rows: auto;
+  padding: 13px 17px;
+}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-feature .read-scene {
+  position: absolute; left: 12px; top: calc(var(--scene-image-height) - 12px);
+  transform: translateY(-100%); z-index: 3;
+  min-block-size: 34px; padding: 5px 10px;
+}
+
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice[aria-pressed=true] {
+  border-color: var(--pink); box-shadow: inset 4px 0 var(--pink);
+}
+
+@media (max-width:700px) {
+  .page-index .site-shell #profile .notebook { width: min(210px,100%); margin-inline: auto; }
+  .cr-responsive-route .page-index #record-list { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .cr-responsive-route .page-index #record-list > .record-toggle {
+    display: grid; grid-template-columns: 25px minmax(0,1fr); grid-template-rows: auto auto;
+    align-items: start; gap: 2px 9px; min-height: 0; padding: 9px 19px 9px 9px;
+  }
+  .cr-responsive-route .page-index #record-list .record-icon {
+    display: block; grid-area: 1/1/3; width: 100%; height: 100%; min-height: 28px; max-height: 62px;
+    padding: 2px 5px 2px 0; border-right: 1px solid var(--blue); color: var(--muted);
+  }
+  .cr-responsive-route .page-index #record-list .record-toggle:nth-child(2) .record-icon { border-color: var(--pink); }
+  .cr-responsive-route .page-index #record-list .record-front { display: contents; visibility: visible; }
+  .cr-responsive-route .page-index #record-list .record-front b { grid-area: 1/2; line-height: 1.4; }
+  .cr-responsive-route .page-index #record-list :is(.record-front > span:not(.record-doc), .record-back) {
+    grid-area: 2/2; padding: 0; margin: 0; min-width: 0; white-space: normal;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .cr-responsive-route .page-index #record-list :is(.record-doc, .record-art, .record-back),
+  .cr-responsive-route .page-index #record-list [aria-expanded=true] .record-front > span { display: none; }
+  .cr-responsive-route .page-index #record-list [aria-expanded=true] .record-back { display: block; visibility: visible; }
+
+  .cr-responsive-route .page-music #track-list { grid-template-columns: minmax(0,1fr); }
+  .cr-responsive-route .page-music #track-list .track-button > span {
+    grid-template-columns: minmax(0,1fr); gap: 2px;
+  }
+}
+
+/* Keep the pictured folder tabs and guide choices compact on handheld screens. */
+@media (max-width: 700px) {
+  .cr-responsive-route .page-npc .site-shell #npc-list { gap: 5px 8px; }
+  .cr-responsive-route .page-npc .site-shell #npc-list .npc-folder {
+    height: 40px; min-height: 40px; padding: 7px 7px 3px;
+  }
+  .cr-responsive-route .page-npc .site-shell #npc-list .npc-folder > .site-folder-art {
+    inset-block: 3px; height: auto;
+  }
+  .cr-responsive-route .page-npc .site-shell #npc-list .npc-folder::after { bottom: 6px; }
+
+  .cr-responsive-route .page-guide #guide #guide-tabs.guide-topic-tabs {
+    grid-template-columns: minmax(0,1fr); gap: 6px; padding: 0 0 8px; margin: 0 0 12px; border-bottom: 1px solid var(--blue);
+  }
+  .cr-responsive-route .page-guide #guide-tabs .guide-nav-group {
+    display: grid; grid-template-columns: 66px minmax(0,1fr); gap: 6px; align-items: start;
+  }
+  .cr-responsive-route .page-guide #guide-tabs .guide-nav-title {
+    margin: 0; padding: 6px 0; font-size: 11px; line-height: 1.35; word-break: keep-all;
+  }
+  .cr-responsive-route .page-guide #guide-tabs .guide-nav-items { gap: 4px; }
+  .cr-responsive-route .page-guide #guide-tabs .guide-nav-items button {
+    padding: 4px 6px; min-height: 32px; font-size: 11px; line-height: 1.35;
+    white-space: nowrap;
+  }
+  html.cr-responsive-route .page-guide #guide-tabs .guide-nav-items [aria-selected=true] {
+    border-color: var(--pink); box-shadow: 0 2px var(--ink);
+  }
+}
+
+/* NPC reader: the roster opens from its label, with page turns on the paper's outside edges. */
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell .npc-reader-browser {
+  display: grid;
+  grid-template-columns: 126px 44px minmax(0,1fr) 44px;
+  gap: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  align-items: start;
+}
+html .page-npc .site-shell #npc-list.npc-reader-navigation {
+  display: block;
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  z-index: 5;
+}
+.npc-reader-browser #npc-detail {grid-column:3;grid-row:1;min-width:0;}
+.page-npc .npc-reader-browser :is(.npc-step,.npc-directory-toggle,.npc-directory-choice) {
+  min-height: 44px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.npc-reader-browser .npc-step {
+  display: grid;
+  grid-row: 1;
+  align-self: center;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+}
+.npc-reader-browser .npc-step-previous {grid-column:2;}
+.npc-reader-browser .npc-step-next {grid-column:4;}
+.npc-step::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(-45deg);
+}
+.npc-step-previous::after {transform:rotate(135deg);}
+.page-npc .npc-reader-browser .npc-directory-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 0 5px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: start;
+}
+.npc-directory-toggle::before {
+  content: "";
+  flex: 0 0 6px;
+  height: 8px;
+  background: currentColor;
+  clip-path: polygon(0 0,100% 50%,0 100%);
+}
+.npc-directory-toggle[aria-expanded="true"]::before {transform:rotate(90deg);}
+.npc-tree-icon {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  color: var(--ink);
+  border: 1px solid currentColor;
+  border-radius: 1px;
+}
+.npc-tree-folder {width:14px;height:10px;}
+.npc-tree-folder::before {
+  content: "";
+  position: absolute;
+  inset: -4px auto auto -1px;
+  width: 7px;
+  height: 3px;
+  border: 1px solid currentColor;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+}
+.npc-directory-toggle[aria-expanded="true"] .npc-tree-folder::after {
+  content: "";
+  position: absolute;
+  inset: 2px -2px -1px -1px;
+  transform: skew(-17deg);
+  border: 1px solid currentColor;
+  border-radius: 1px;
+  background: var(--bg);
+}
+.npc-tree-document {
+  width: 10px;
+  height: 13px;
+  background: linear-gradient(currentColor,currentColor) center 4px/4px 1px no-repeat,
+    linear-gradient(currentColor,currentColor) center 7px/4px 1px no-repeat;
+}
+.npc-directory:not([hidden]) {display:grid;padding-inline-start:11px;}
+.page-npc .npc-reader-browser .npc-directory-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 0 0 19px;
+  text-align: start;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.npc-directory-choice::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-left: 1px solid var(--blue);
+}
+.npc-directory-choice:last-child::before {bottom:50%;}
+.npc-directory-choice::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 0;
+  width: 13px;
+  border-top: 1px solid var(--blue);
+}
+.npc-tree-name {padding:1px 4px;}
+.npc-directory-choice[aria-pressed="true"] .npc-tree-name {
+  background: var(--pinkpaper);
+  font-weight: 700;
+  text-decoration: underline 2px var(--pink);
+  text-underline-offset: 3px;
+}
+@media (hover:hover) {
+  .page-npc .npc-reader-browser :is(.npc-step,.npc-directory-toggle):hover,
+  .npc-directory-choice:hover .npc-tree-name {background:var(--bluepaper);}
+}
+.page-npc .npc-reader-browser :is(.npc-step,.npc-directory-toggle,.npc-directory-choice):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier {
+  position: relative;
+  isolation: isolate;
+  cursor: grab;--page-cursor-art:none;
+  touch-action: pan-y pinch-zoom;
+  padding: 22px;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  box-shadow: 4px 4px var(--bluepaper), 5px 5px var(--blue);
+}
+#npc-detail.npc-dossier::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 15px;
+  height: 15px;
+  background: linear-gradient(45deg,var(--bluepaper) 48%,var(--blue) 51%,var(--bg) 55%);
+  pointer-events: none;
+}
+#npc-detail.npc-dossier.npc-paper-dragging {cursor: grabbing;--page-cursor-art:none;user-select: none;}
+#npc-detail.npc-dossier :is(h3,p,.npc-trait,.npc-note-label) {cursor: text;--page-cursor-art:none;}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-preview {
+  grid-template-columns: minmax(118px, min(19%, 210px)) minmax(0,1fr);
+  align-items: start;
+  gap: 18px;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-photo {
+  position: relative;
+  align-self: start;
+  margin: 0;
+  width: 100%;
+  background: var(--bluepaper);
+  box-shadow: 3px 3px var(--bluepaper), 4px 4px var(--blue);
+}
+#npc-detail.npc-dossier .npc-photo::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 8px;
+  width: 8px;
+  height: 19px;
+  transform: rotate(13deg);
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  pointer-events: none;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-photo-slot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 832 / 1216;
+}
+#npc-detail.npc-dossier .npc-photo-slot img { object-fit: contain; }
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-intro {
+  display: block;
+  min-width: 0;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-name {
+  display: table;
+  margin: 0 0 10px;
+  padding: 0 3px 1px 0;
+  border-bottom: 0;
+  background: linear-gradient(transparent 72%,var(--pink) 72% 93%,transparent 93%);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-traits {
+  gap: 4px 6px;
+  padding: 0 0 7px;
+  margin: 0 0 7px;
+  border-bottom: 1px solid var(--blue);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-original {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-notes {
+  margin-top: 12px;
+  align-items: start;
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-note {
+  border: 0;
+  padding: 8px 9px;
+  border-radius: 2px 5px 5px 2px;
+  background: var(--bluepaper);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-note:nth-child(even) {
+  background: transparent;
+  box-shadow: inset 2px 0 var(--blue);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-note-label {
+  align-self: flex-start;
+  border: 0;
+  padding: 3px 6px;
+  margin: 0 0 5px;
+  background: var(--white);
+  box-shadow: 1px 1px var(--blue);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-note p {padding: 0;}
+@media (max-width: 700px) {
+  html.cr-responsive-route .page-npc .site-shell .npc-reader-browser {
+    grid-template-columns: 36px minmax(0,1fr) 36px;
+    row-gap: 9px;
+    margin-inline: -12px;
+  }
+  html .page-npc .site-shell #npc-list.npc-reader-navigation {
+    grid-column: 2;
+    width: 100%;
+  }
+  .npc-directory:not([hidden]) {
+    position: relative;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline-start: 13px;
+  }
+  .npc-directory:not([hidden])::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 25% 0;
+    border-inline-start: 1px solid var(--blue);
+  }
+  .page-npc .npc-reader-browser .npc-directory-choice {
+    min-width: 0;
+    padding: 0 2px;
+    gap: 3px;
+    font-size: var(--cr-mobile-menu-size, 15px);
+  }
+  .npc-directory-choice::before, .npc-directory-choice::after {content: none;}
+  .npc-directory-choice:nth-child(3n + 1)::after {
+    content: "";
+    inset-inline-start: -13px;
+    width: 10px;
+  }
+  .npc-directory-choice .npc-tree-name {padding-inline: 2px;}
+  .npc-reader-browser #npc-detail {grid-column:2;grid-row:2;}
+  .npc-reader-browser .npc-step {grid-row:2;}
+  .npc-reader-browser .npc-step-previous {grid-column:1;}
+  .npc-reader-browser .npc-step-next {grid-column:3;}
+  html.cr-responsive-route .page-npc .site-shell #npc-detail.npc-dossier {padding:12px;}
+  html.cr-responsive-route .page-npc .site-shell #npc-detail.npc-dossier .npc-preview {
+    display: block;
+    width: 100%;
+  }
+  html.cr-responsive-route .page-npc .site-shell #npc-detail.npc-dossier .npc-photo {
+    float: left;
+    width: 90px;
+    margin: 0 12px 5px 0;
+  }
+  html.cr-responsive-route .page-npc .site-shell #npc-detail.npc-dossier .npc-name {font-size: 22px;}
+  html.cr-responsive-route .page-npc .site-shell #npc-detail.npc-dossier .npc-notes {clear:both;}
+}
+
+/* Drag follows the viewport; the side buttons turn sheets inside the paper. */
+#npc-detail .npc-swipe-stage {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 3;
+}
+#npc-detail .npc-swipe-stage[data-boundary="paper"] {
+  position: absolute;
+  border-radius: inherit;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--white);
+}
+#npc-detail .npc-swipe-stage[data-boundary="paper"] .npc-swipe-sheet {
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.npc-swipe-sheet {
+  position: absolute;
+  box-sizing: border-box;
+  left: var(--npc-swipe-x);
+  top: var(--npc-swipe-y);
+  width: var(--npc-swipe-w);
+  height: var(--npc-swipe-h);
+  padding: 22px;
+  background: var(--white);
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  box-shadow: 4px 4px var(--bluepaper), 5px 5px var(--blue);
+}
+.npc-swipe-outgoing {will-change: transform;}
+#npc-detail.npc-dossier .npc-swipe-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 15px;
+  height: 15px;
+  background: linear-gradient(45deg,var(--bluepaper) 48%,var(--blue) 51%,var(--bg) 55%);
+}
+html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-swipe-copy {
+  position: static;
+  margin: 0;
+}
+@media (max-width:700px) {
+  .npc-swipe-sheet {padding:12px;}
+}
+
+.page-guide .site-shell #guide-panel .settings-path > .site-settings-label{position:relative}
+.site-settings-label > .site-settings-folder-icon{position:absolute;left:.42em;top:50%;width:1em;height:1em;transform:translateY(-50%);pointer-events:none}

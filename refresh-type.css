@@ -133,7 +133,6 @@ figcaption{font-size:12.5px}
 .record-toggle{font-size:11.5px}
 .record-front b{font-size:12.5px}
 .record-flip{font-size:11.5px}
-.record-back{font-size:12.5px}
 .opening-card small{font-size:10.5px}
 .opening-card b{font-size:12.5px}
 .opening-card .hint{font-size:10.5px}
@@ -229,7 +228,7 @@ footer{font-size:11.5px}
 @media(max-width:430px){.notebook p{font-size:12.5px}}
 @media(max-width:430px){.notebook small{font-size:11.5px}}
 @media(max-width:430px){#profile-panel{font-size:13.5px}}
-@media(max-width:430px){.tabs button{font-size:12.5px}}
+@media(max-width:430px){.tabs:not(:where(#profile-tabs)) button{font-size:12.5px}}
 @media(max-width:430px){.player small{font-size:10.5px}}
 @media(max-width:430px){.player h3{font-size:13.5px}}
 @media(max-width:430px){.track-button b{font-size:11.5px}}

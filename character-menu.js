@@ -12,11 +12,11 @@
   trigger.append(mark);
   const list = document.createElement('ul'); list.className = 'character-switch-list';
   const characters = [
-    { id: 'home', name: '소개 페이지', href: 'https://jouurie.github.io/' },
-    { id: 'ww', name: '와이어트, 웨이드', href: 'https://jouurie.github.io/ww-profile/' },
-    { id: 'ig', name: '이결', href: 'https://jouurie.github.io/ig-profile/' },
-    { id: 'cr', name: '채린', href: 'index.html' },
-    { id: 'sh', name: '세혁', href: 'https://jouurie.github.io/sh-profile/' }
+    { id: 'home', name: '소개 페이지', href: 'https://web.rie.nz/' },
+    { id: 'ww', name: '와이어트, 웨이드', href: 'https://web.rie.nz/ww-profile/' },
+    { id: 'ig', name: '이결', href: 'https://web.rie.nz/ig-profile/' },
+    { id: 'cr', name: '채린', href: 'https://web.rie.nz/cr-profile/' },
+    { id: 'sh', name: '세혁', href: 'https://web.rie.nz/sh-profile/' }
   ];
   characters.forEach(character => {
     const item = document.createElement('li');
