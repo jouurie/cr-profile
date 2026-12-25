@@ -78,7 +78,7 @@
       <path class="st-yarn" pathLength="1"/><circle class="st-knot" r="7"/>`, 'st-chart');
     const heads = document.createElement('div');
     heads.className = 'st-heads'; heads.setAttribute('aria-hidden', 'true');
-    heads.innerHTML = `<span class="st-seat st-self"><i><img src="${face()}" alt=""></i><b>윤채린</b></span><span class="st-seat st-you"><i></i><b>당신</b></span>`;
+    heads.innerHTML = `<span class="st-seat st-self"><i><svg viewBox="190 60 520 520"><image href="${face()}" width="832" height="1216"/></svg></i><b>윤채린</b></span><span class="st-seat st-you"><i></i><b>당신</b></span>`;
     list.prepend(chart, heads);
     choices.forEach(button => {
       const name = button.textContent.trim(), at = SEATS[name], who = people.find(p => p.name === name);
@@ -136,6 +136,26 @@
     new ResizeObserver(wind).observe(layout); wind();
   }
 
-  const start = () => { host(); receipt(); tape(); seating(); shelf(); };
+  /* 세계관: 집안 앞의 약혼, 또래 앞의 연애, 둘만 아는 자리를 사진으로 나눠 보여 준다. */
+  function bonds() {
+    const files = $$('.page-world .world-file');
+    if (!files.length) return;
+    const people = window.CR_CONTENT?.npcs || [], pic = name => `<svg viewBox="0 0 832 1000" preserveAspectRatio="xMidYMin slice"><image href="${name ? people.find(p => p.name === name)?.image : face()}" width="832" height="1216"/></svg>`;
+    const scene = {
+      '유예 기간': ['st-lease', () => `<svg viewBox="0 0 200 150"><path class="st-sheet" d="M22 26h156v112H22z"/><path class="st-head" d="M22 26h156v26H22z"/><path class="st-ring" d="M56 14v22M100 14v22M144 14v22"/>${range(18, i => `<rect class="st-day${i > 12 ? ' is-free' : ''}" style="--i:${i}" x="${33 + i % 6 * 23.5}" y="${62 + Math.floor(i / 6) * 24}" width="17" height="17" rx="3"/>`)}</svg>`],
+      '계약 약혼': ['st-contract', () => `<span>${pic()}</span><span>${pic('한이결')}</span><svg viewBox="0 0 90 60"><circle cx="33" cy="34" r="20"/><circle cx="57" cy="34" r="20"/><path d="M33 14l-8-9h16zM57 14l-8-9h16z"/></svg>`],
+      '위장 연애': ['st-strip', () => `<span>${pic()}</span><span>${pic('문도겸')}</span><span>${pic()}</span>`],
+      '소꿉친구': ['st-pals', () => `<span>${pic()}</span><span></span><svg viewBox="0 0 200 40"><path pathLength="1" d="M46 21C72-8 128-8 154 21"/></svg>`]
+    };
+    files.forEach(file => {
+      const found = scene[$('h3', file)?.textContent.trim()];
+      if (!found) return;
+      const art = document.createElement('div');
+      art.className = 'st-bondart ' + found[0]; art.setAttribute('aria-hidden', 'true'); art.innerHTML = found[1]();
+      file.classList.add('st-story'); file.prepend(art);
+    });
+  }
+
+  const start = () => { host(); receipt(); tape(); seating(); shelf(); bonds(); };
   if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 })();

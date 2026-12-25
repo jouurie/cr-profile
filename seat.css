@@ -200,3 +200,85 @@
   .st-line { display: none; }
 }
 @media (min-width: 701px) { .page-index .exe-scene-pin:nth-child(1):not(#_#_#_) { left: 73%; top: 67%; } .page-index .exe-scene-pin:nth-child(2):not(#_#_#_) { left: 48%; top: 71%; } }
+/* 세계관: 유예 달력, 약혼 서류, 커플 사진 띠, 비워 둔 액자. 글은 옆에 그대로 둔다. */
+.page-world .world-file.st-story:not(#_#_#_) { display: grid; grid-column: 1/-1; grid-template-columns: 300px minmax(0,1fr); grid-template-rows: auto 1fr; column-gap: 48px; align-items: start; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; clip-path: none; mask: none; overflow: visible; }
+.page-world .world-file.st-story.is-away:not(#_#_#_) { display: none; }
+.page-world .world-file.st-story:not(#_#_#_)::before { content: none; }
+.page-world .world-file.st-story > .st-bondart:not(#_#_#_) { grid-area: 1/1/3/2; align-self: center; }
+.page-world .world-file.st-story > h3:not(#_#_#_) { grid-area: 1/2; margin: 0; padding: 0; font-size: 24px; }
+.page-world .world-file.st-story > .world-file-copy:not(#_#_#_) { grid-area: 2/2; display: block; margin: 0; padding: 14px 0 0; border: 0; background: none; }
+.page-world .world-file.st-story .world-file-copy > p:not(#_#_#_) { padding: 0; border: 0; }
+.st-bondart { position: relative; } .st-bondart > span > svg { display: block; width: 100%; height: 100%; }
+.page-world .world-file.st-story .world-file-group + .world-file-group:not(#_#_#_) { margin-top: 18px; }
+.st-lease > svg { display: block; width: 100%; height: auto; overflow: visible; rotate: -2.03deg; }
+.st-lease .st-sheet { fill: var(--st-paper); stroke: var(--st-navy); stroke-width: 2.5; } .st-lease .st-head { fill: var(--ga-a); stroke: var(--st-navy); stroke-width: 2.5; }
+.st-lease .st-ring { fill: none; stroke: var(--st-navy); stroke-width: 4; stroke-linecap: round; }
+.st-lease .st-day { fill: var(--ga-b); transform-box: fill-box; transform-origin: center; animation: st-stick 317ms cubic-bezier(.303,1.502,.503,1) calc(var(--i) * 37ms) both; }
+.st-lease .st-day.is-free { fill: none; stroke: var(--ga-lo-b); stroke-width: 1.6; stroke-dasharray: 3 3; }
+@keyframes st-stick { from { scale: 0; } }
+/* 약혼 서류: 사진 두 장을 집어 둔 한 장 */
+.page-world .world-file.st-story:has(> .st-contract):not(#_#_#_) { grid-template-columns: minmax(0,1fr) 270px; padding: 34px 38px 36px; background: linear-gradient(var(--ga-a) 0 0) 0 0/100% 7px no-repeat,var(--st-paper); filter: drop-shadow(0 3px 9px rgba(34,48,92,.143)); }
+.page-world .world-file.st-story:has(> .st-contract) > .st-bondart:not(#_#_#_) { grid-area: 1/2/3/3; }
+.page-world .world-file.st-story:has(> .st-contract) > h3:not(#_#_#_), .page-world .world-file.st-story:has(> .st-contract) > .world-file-copy:not(#_#_#_) { grid-column: 1; }
+.st-contract { height: 250px; }
+.st-contract > span { position: absolute; width: 128px; height: 160px; padding: 7px; box-sizing: border-box; background: #fff; box-shadow: 0 2px 7px rgba(34,48,92,.263); }
+.st-contract > span:nth-of-type(1) { left: 2px; top: 6px; rotate: -5.03deg; } .st-contract > span:nth-of-type(2) { right: 2px; top: 30px; rotate: 6.02deg; }
+.st-contract > svg { position: absolute; left: 50%; bottom: 0; width: 112px; translate: -50% 0; overflow: visible; }
+.st-contract circle { fill: none; stroke: var(--ga-lo-b); stroke-width: 5; } .st-contract path { fill: var(--ga-a); stroke: var(--st-navy); stroke-width: 2; stroke-linejoin: round; }
+.st-contract svg { animation: st-ring 1794ms ease-in-out infinite; transform-origin: 50% 0; } @keyframes st-ring { 0%,100% { transform: rotate(-4.03deg); } 50% { transform: rotate(4.03deg); } }
+/* 위장 연애: 즉석 사진 띠 */
+.page-world .world-file.st-story:has(> .st-strip):not(#_#_#_) { grid-template-columns: 196px minmax(0,1fr); }
+.st-strip { display: grid; gap: 8px; width: 164px; margin-inline: auto; padding: 12px 12px 30px; box-sizing: border-box; background: #22305c; rotate: -3.02deg; }
+.st-strip > span { height: 112px; overflow: hidden; background: #fff; } .st-strip > span:last-of-type > svg { scale: 1.42; translate: 0 14%; }
+/* 소꿉친구: 옆 액자는 비워 두었다 */
+.page-world .world-file.st-story:has(> .st-pals):not(#_#_#_) { grid-template-columns: minmax(0,1fr) 330px; padding-top: 40px; border-top: 3px dashed var(--ga-lo-b); }
+.page-world .world-file.st-story:has(> .st-pals) > .st-bondart:not(#_#_#_) { grid-area: 1/2/3/3; }
+.page-world .world-file.st-story:has(> .st-pals) > h3:not(#_#_#_), .page-world .world-file.st-story:has(> .st-pals) > .world-file-copy:not(#_#_#_) { grid-column: 1; }
+.st-pals { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding-top: 30px; }
+.st-pals > span { aspect-ratio: 4/5; box-sizing: border-box; border: 8px solid var(--ga-b); border-radius: 50%; overflow: hidden; background: var(--st-paper); }
+.st-pals > span:nth-of-type(2) { border: 4px dashed var(--ga-pt); background: var(--ga-soft-a); animation: st-empty 2394ms ease-in-out infinite; }
+@keyframes st-empty { 50% { background: var(--ga-soft-b); } }
+.st-pals > svg { position: absolute; left: 0; top: -2px; width: 100%; overflow: visible; } .st-pals > svg path { fill: none; stroke: var(--ga-pt); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; animation: st-pull 1196ms cubic-bezier(.301,.203,.301,1) both; }
+/* 추천 플레이: 실 한 가닥에 꿴 실뭉치 */
+.page-guide #guide-panel .play-ideas-list:not(#_#_#_) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(7,auto); grid-auto-flow: column; gap: 0 46px; margin: 22px 0 0; padding: 0; }
+.page-guide #guide-panel .play-ideas-list > li:not(#_#_#_) { position: relative; display: grid; grid-template-columns: 46px minmax(0,1fr); gap: 18px; align-items: center; min-height: 82px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; clip-path: none; mask: none; rotate: none; }
+.page-guide #guide-panel .play-ideas-list > li:not(:nth-child(7n)):not(#_#_#_)::before { content: ""; position: absolute; left: 13px; top: 50%; width: 20px; height: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 82' preserveAspectRatio='none'%3E%3Cpath d='M10 0C26 26-6 56 10 82' fill='none' stroke='%2375bae6' stroke-width='3'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+.page-guide #guide-panel .play-ideas-list > li:not(#_#_#_)::after { content: none; }
+.page-guide #guide-panel .play-idea-number:not(#_#_#_) { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: radial-gradient(circle,var(--ball,#fad461) 13px,transparent 13.5px),repeating-linear-gradient(54deg,var(--ball,#fad461) 0 4px,color-mix(in srgb,var(--ball,#fad461) 72%,#22305c) 4px 5px); color: #0b0a0d; font-size: 16px; font-weight: 700; transition: rotate 417ms cubic-bezier(.303,1.402,.402,1); }
+.page-guide #guide-panel .play-ideas-list > li:nth-child(even):not(#_#_#_) { --ball: #75bae6; }
+.page-guide #guide-panel .play-idea-text:not(#_#_#_) { margin: 0; padding: 0; background: none; line-height: 1.6; word-break: keep-all; }
+@media (hover:hover) and (pointer:fine) { .page-guide #guide-panel .play-ideas-list > li:hover > .play-idea-number:not(#_#_#_) { rotate: 40.02deg; } }
+/* 명령어: 두께 없이 납작한 실 라벨 */
+.page-guide #guide-panel .command-explainer > code:not(#_#_#_) { position: relative; padding: 5px 12px 6px 25px; border: 0; border-radius: 0; background: var(--ga-soft-a); box-shadow: none; clip-path: polygon(11px 0,100% 0,100% 100%,11px 100%,0 50%); transition: background-color 137ms ease; }
+.page-guide #guide-panel .command-explainer > code:not(#_#_#_)::before { content: ""; position: absolute; left: 12px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--ga-pt); }
+.page-guide #guide-panel .guide-card:nth-child(even) .command-explainer > code:not(#_#_#_) { background: var(--ga-soft-b); }
+.page-guide #guide-panel .command-explainer:is(:active,.is-pop) > code:not(#_#_#_) { translate: none; background: var(--ga-b); box-shadow: none; }
+@media (hover:hover) and (pointer:fine) { .page-guide #guide-panel .command-explainer:hover > code:not(#_#_#_) { translate: none; background: var(--ga-b); } }
+/* 플랫폼을 고르기 전: 의자 두 개 중 앉을 자리를 고른다 */
+.page-guide #guide-panel:has(> .settings-platforms + .guide-note:last-child) > .settings-platforms:not(#_#_#_) { display: grid; grid-template-columns: repeat(2,minmax(0,230px)); justify-content: center; gap: 0 54px; width: 100%; margin: 26px 0 0; padding: 0 0 20px; border-radius: 0; background: linear-gradient(var(--ga-lo-b) 0 0) 50% 100%/min(100%,640px) 3px no-repeat; }
+.page-guide #guide-panel:has(> .settings-platforms + .guide-note:last-child) > .settings-platforms > button:not(#_#_#_) { display: grid; grid-template-rows: 1fr auto; gap: 0; height: 270px; padding: 0; border-radius: 0; background: none; font-size: 22px; font-weight: 700; transition: translate 247ms cubic-bezier(.303,1.402,.402,1); }
+.page-guide #guide-panel:has(> .settings-platforms + .guide-note:last-child) > .settings-platforms > button:not(#_#_#_)::before { content: ""; order: 2; width: 100%; height: 214px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 180' fill='none' stroke='%2322305c' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23e9c48d' d='M34 112h10v66H34zM116 112h10v66h-10z'/%3E%3Cpath fill='%2375bae6' d='M38 8h84a10 10 0 0 1 10 10v76H28V18A10 10 0 0 1 38 8z'/%3E%3Cpath stroke='%23fff' stroke-dasharray='6 6' d='M42 22h76v64H42z'/%3E%3Cpath fill='%23dceefb' d='M20 94h120a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H20a7 7 0 0 1-7-7v-12a7 7 0 0 1 7-7z'/%3E%3C/svg%3E") 50% 100%/contain no-repeat; }
+.page-guide #guide-panel:has(> .settings-platforms + .guide-note:last-child) > .settings-platforms > button:last-child:not(#_#_#_)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 180' fill='none' stroke='%2322305c' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23e9c48d' d='M34 112h10v66H34zM116 112h10v66h-10z'/%3E%3Cpath fill='%23fad461' d='M28 94V54a52 46 0 0 1 104 0v40z'/%3E%3Cpath stroke='%23fff' stroke-dasharray='6 6' d='M42 86V56a38 34 0 0 1 76 0v30'/%3E%3Cpath fill='%23fff1c4' d='M20 94h120a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H20a7 7 0 0 1-7-7v-12a7 7 0 0 1 7-7z'/%3E%3C/svg%3E"); }
+.page-guide #guide-panel:has(> .settings-platforms + .guide-note:last-child) > .guide-note:not(#_#_#_) { margin: 16px 0 0; padding: 0; border: 0; background: none; text-align: center; }
+@media (hover:hover) and (pointer:fine) { .page-guide #guide-panel:has(> .settings-platforms + .guide-note:last-child) > .settings-platforms > button:hover:not(#_#_#_) { background: none; translate: 0 -9px; } }
+@media (max-width: 999px) {
+  .page-world .world-file.st-story:not(#_#_#_), .page-world .world-file.st-story:is(:has(> .st-contract),:has(> .st-strip),:has(> .st-pals)):not(#_#_#_) { grid-template-columns: minmax(0,1fr); grid-template-rows: none; row-gap: 14px; }
+  .page-world .world-file.st-story:is(.st-story,:has(> *)) > .st-bondart:not(#_#_#_) { grid-area: 1/1; justify-self: center; }
+  .page-world .world-file.st-story:is(.st-story,:has(> *)) > h3:not(#_#_#_) { grid-area: 2/1; } .page-world .world-file.st-story:is(.st-story,:has(> *)) > .world-file-copy:not(#_#_#_) { grid-area: 3/1; padding-top: 0; }
+  .page-world .world-file.st-story:has(> .st-contract):not(#_#_#_) { padding: 28px 20px; }
+  .st-lease { width: 220px; } .st-contract, .st-pals { width: 270px; }
+  .st-strip { display: flex; width: 290px; padding: 10px 10px 22px; } .st-strip > span { flex: 1; height: 104px; }
+}
+@media (max-width: 700px) {
+  .page-guide #guide-panel .play-ideas-list:not(#_#_#_) { grid-template-columns: minmax(0,1fr); grid-template-rows: none; grid-auto-flow: row; } .page-guide #guide-panel .play-ideas-list > li:not(#_#_#_) { gap: 14px; }
+  .page-guide #guide-panel .play-ideas-list > li:nth-child(7):not(#_#_#_)::before { content: ""; position: absolute; left: 13px; top: 50%; width: 20px; height: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 82' preserveAspectRatio='none'%3E%3Cpath d='M10 0C26 26-6 56 10 82' fill='none' stroke='%2375bae6' stroke-width='3'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+  .page-guide #guide-panel:has(> .settings-platforms + .guide-note:last-child) > .settings-platforms:not(#_#_#_) { gap: 0 20px; } .page-guide #guide-panel:has(> .settings-platforms + .guide-note:last-child) > .settings-platforms > button:not(#_#_#_) { min-width: 0; height: 200px; } .page-guide #guide-panel:has(> .settings-platforms + .guide-note:last-child) > .settings-platforms > button:not(#_#_#_)::before { height: 150px; }
+}
+@media (max-width: 999px) { .page-world .world-file.st-story ~ .st-story:not(#_#_#_) { margin-top: 30px; } .page-world .world-file.st-story:has(> .st-pals):not(#_#_#_) { padding-top: 26px; } }
+.st-self > i > svg { display: block; width: 100%; height: 100%; }
+.page-guide #guide-panel .play-ideas-list.play-ideas-list > li:nth-child(n):not(#_#_#_) { margin: 0; padding: 0; translate: none; transform: none; left: auto; }
+.page-guide #guide-panel:has(> .settings-platforms + .guide-note:last-child) > .settings-platforms > button:not(#_#_#_) { color: var(--ga-ink); }
+@media (max-width: 700px) {
+  .page-guide #guide-panel .play-ideas-list.play-ideas-list > li:nth-child(odd):not(#_#_#_)::before { left: 21px; width: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 82' preserveAspectRatio='none'%3E%3Cpath d='M2 0C2 46 30 36 30 82' fill='none' stroke='%2375bae6' stroke-width='3'/%3E%3C/svg%3E"); }
+  .page-guide #guide-panel .play-ideas-list.play-ideas-list > li:nth-child(even):not(:last-child):not(#_#_#_)::before { left: -7px; width: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 82' preserveAspectRatio='none'%3E%3Cpath d='M30 0C30 46 2 36 2 82' fill='none' stroke='%2375bae6' stroke-width='3'/%3E%3C/svg%3E"); }
+}
