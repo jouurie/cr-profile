@@ -92,11 +92,10 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-tabs {gap:18px;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-tabs .guide-nav-items {gap:5px;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-tabs .guide-nav-items button {font-size:var(--control);line-height:1.45;padding:6px 8px;}
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-tabs .guide-nav-title {font-size:var(--label);line-height:1.5;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-tabs .guide-nav-title {font-size:var(--label);line-height:1.4;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-panel,
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell :is(#guide-panel,#status) :where(p,li,div,dd,pre,td,th,summary,button,span,b,strong,em,small,code,label,a,dt) {font-size:var(--reading);line-height:1.55;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell :is(#guide-panel,#status) :is(small,code,label,.guide-note,.guide-subnote,.settings-path,.setting-metric span,.copy-field-label,.copy-content-label,.status-value-kind,.settings-platform-badge,.guide-copy-label,.command-platform-label,#command-feedback) {font-size:var(--label);line-height:1.5;}
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel :is(.guide-card h3,.guide-article-title,.settings-platform-title) {font-size:var(--subtitle);line-height:1.4;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel :is(.guide-card h4,button,summary,a) {font-size:var(--control);line-height:1.5;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel a.guide-inline-link {font-size:inherit;line-height:inherit;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide #guide-panel {min-width:0;}
@@ -106,7 +105,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music .music-layout {grid-template-columns:minmax(245px,31%) minmax(0,1fr);align-items:start;gap:20px;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music .player {height:auto;min-height:0;}
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music .player > :is(img,.site-cassette) {width:75%;max-width:235px;height:auto;}
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music .player > img {width:75%;max-width:235px;height:auto;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music #track-list {grid-template-columns:minmax(0,1fr);gap:0;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music #track-list .track-button {width:100%;min-height:40px;padding:7px 12px;align-items:center;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-music #track-list .track-button > span {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:baseline;gap:12px;flex:1;}
@@ -124,8 +123,6 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .scen
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .scene-picker .scene-choice {display:block;width:100%;padding:4px;background:var(--white);color:var(--ink);font-size:var(--label);line-height:1.5;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .scene-picker .scene-choice[aria-pressed=true] {background:var(--pink);}
 
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel .guide-model-section > h3 {font-size:var(--subtitle);}
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel .guide-model-notes h4 {font-size:var(--control);}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel :is(.guide-subnote,.guide-note,.copy-field-label,td small) {font-size:var(--label);}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-preview {grid-template-columns:minmax(190px,29%) minmax(0,1fr);}
 
@@ -195,7 +192,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #guid
 .page-guide #guide-panel .command-guide-grid .guide-card > h3 + .command-explainer {
   border-block-start: 0;
 }
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #guide-panel .command-guide-grid { display:grid;grid-template-columns:1fr;gap:12px; }
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #guide-panel .command-guide-grid { display:grid;grid-template-columns:1fr; }
 @supports (grid-template-columns: subgrid) {
   html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) #guide-panel .command-guide-grid {
     grid-template-columns:max-content minmax(0,1fr);
@@ -239,10 +236,10 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 #record-list > .record-toggle {position:relative;}
 #record-list > .record-toggle::after {
   content:'';position:absolute;right:10px;top:50%;width:6px;height:6px;
-  border:solid var(--muted);border-width:0 1px 1px 0;transform:translateY(-65%) rotate(45deg);
+  border:solid var(--muted);border-width:0 1px 1px 0;transform:translateY(-65%) rotate(45.06deg);
   pointer-events:none;
 }
-#record-list > .record-toggle[aria-expanded=true]::after {transform:translateY(-25%) rotate(225deg);}
+#record-list > .record-toggle[aria-expanded=true]::after {transform:translateY(-25%) rotate(225.03deg);}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list > .record-toggle {min-height:48px;padding-right:30px;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-front > .record-doc {display:none;}
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #record-list .record-back {grid-row:1;}
@@ -277,8 +274,7 @@ html .page-world .site-shell .world-panorama img {
 }
 .page-index .site-shell #profile-panel .profile-fact dt {
   display:flex;align-items:center;justify-content:center;margin:0;padding:4px 2px;
-  color:var(--ink);background:var(--bluepaper);border-right:1px solid var(--blue);
-}
+  color:var(--ink);background:var(--bluepaper);}
 .page-index .site-shell #profile-panel .profile-fact:is(:nth-child(4n+1),:nth-child(4n+4)) dt {
   background:var(--pinkpaper);border-right-color:var(--pink);
 }
@@ -312,14 +308,14 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 .page-index .site-shell #intro-copy p,
 .page-index .site-shell #record-list :is(.record-phrase,.record-back),
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell :is(.world-lead p,.world-card p,.world-idea-card p,.npc-original p,.npc-note p,.scene-feature p,.profile-detail-line,.profile-relation-copy,.command-description,.guide-list li) {
-  font-weight:400;
+  font-weight:400;word-break:keep-all;overflow-wrap:anywhere;
 }
 
 /* Profile folders share the existing title, label and reading styles.
    Values and sentences have the same weight, inset and baseline. */
 .page-index #profile-panel {
   --folder-label:clamp(12px,1.65vw,14px);
-  --folder-text:clamp(13.5px,1.8vw,16px);
+  --folder-text:clamp(14px,1.8vw,16px);
   --folder-inset:10px;
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-index #profile-panel {
@@ -335,15 +331,15 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   font-size:var(--folder-text);font-weight:400;line-height:1.6;
   padding:5px var(--folder-inset); margin:0;
 }
-.page-index .site-shell #profile-panel .profile-fact {background:var(--bluepaper);}
-.page-index .site-shell #profile-panel .profile-fact:is(:nth-child(4n+1),:nth-child(4n+4)) {background:var(--pinkpaper);}
+.page-index .site-shell #profile-panel .profile-fact {background:none;border:0;border-bottom:1px dashed var(--blue);border-radius:0;}
+.page-index .site-shell #profile-panel .profile-fact:is(:nth-child(4n+1),:nth-child(4n+4)) {border-bottom-color:var(--pink);}
 .page-index .site-shell #profile-panel :is(.profile-group-title,.profile-relation-label) {
   display:table;margin:0 0 6px;padding:2px 8px;border:1px solid var(--blue);
   border-radius:3px;background:var(--blue);
 }
 .page-index .site-shell #profile-panel .profile-detail-group:nth-child(even) .profile-group-title {background:var(--pink);border-color:var(--pink);}
-.page-index .site-shell #profile-panel .profile-fact dt {background:var(--blue);border-right:1px solid var(--blue);}
-.page-index .site-shell #profile-panel .profile-fact:is(:nth-child(4n+1),:nth-child(4n+4)) dt {background:var(--pink);border-right:1px solid var(--pink);}
+.page-index .site-shell #profile-panel .profile-fact dt {background:var(--blue);border:0;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%);padding-inline-end:9px;margin-block-end:4px;}
+.page-index .site-shell #profile-panel .profile-fact:is(:nth-child(4n+1),:nth-child(4n+4)) dt {background:var(--pink);}
 .page-index .site-shell #profile-panel .profile-relation {display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:stretch;padding:0;overflow:hidden;}
 .page-index .site-shell #profile-panel .profile-relation-label {
   display:flex;align-items:center;margin:0;padding:5px 8px;border:0;border-radius:0;border-right:1px solid var(--blue);
@@ -378,25 +374,16 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   margin: 0;
   padding: 0 0 .25em;
   border-block-end: 1px solid var(--blue);
-  font-size: 16px;
   font-weight: 800;
   line-height: 1.4;
   color: var(--ink);
-}
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel > .guide-topic-heading {
-  font-size: var(--subtitle);
-}
-/* Titles nested under a guide topic use the existing subordinate scale. */
-html .page-guide .site-shell #guide-panel :is(.play-tip-grid, .command-guide-grid, .settings-platform-title ~ *) h3,
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel :is(.play-tip-grid, .command-guide-grid, .settings-platform-title ~ *) h3 {
-  font-size: var(--control, var(--guide-body-size));
 }
 .page-guide #guide-panel .guide-model-notes > h4 {
   width: fit-content;
   padding-block-end: .18em;
   border-bottom: 2px solid var(--pink);
 }
-html:not(.cr-wide-route) .page-guide #guide-panel :is(p.guide-note,p.guide-subnote,.guide-table small,.guide-model-notes h4) {
+html:not(.cr-wide-route) .page-guide #guide-panel :is(p.guide-note,p.guide-subnote,.guide-table small) {
   font-size: var(--guide-body-size);
 }
 html:not(.cr-wide-route) .page-starts #opening-copy,
@@ -409,7 +396,7 @@ html:not(.cr-wide-route) .page-npc #npc-detail > p.muted {
   padding-block-end: 0;
 }
 .page-guide .guide-content-column > #status.state-section:not([hidden]) {
-  margin: 16px 0 0;
+  margin: var(--guide-section-gap) 0 0;
 }
 @media (min-width: 561px) and (max-width: 1199px) {
   .page-music .player > #track-title {
@@ -500,7 +487,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 }
 @media (max-width: 700px) {
   .page-index #profile #record-list {
-    --record-summary-size: 11.5px;
+    --record-summary-size: 12px;
     --record-summary-line-height: 1.6;
   }
 }
@@ -525,9 +512,9 @@ html .page-index #profile #record-list :is(.record-front .record-phrase,.record-
 .page-world #world-content > :is(.world-dossier,.world-ideas) > .section-heading {
   min-height: 51.6px;
   margin-bottom: 14px;
-  padding: 10px 12px;
-  background: var(--pinkpaper);
-  border: 2px solid var(--edge);
+  padding: 10px 0;
+  background: none;
+  border: 0;
 }
 .site-shell main > :is(#profile,#start,#npc,#playlist) > .section-heading > span:not([data-chapter-accent-line]),
 .page-world #world-content > :is(.world-dossier,.world-ideas) > .section-heading > span:not([data-chapter-accent-line]) {
@@ -545,7 +532,7 @@ html .page-index #profile #record-list :is(.record-front .record-phrase,.record-
 .page-npc .site-shell main > #npc { padding: 0; }
 .page-index .site-shell #door-open {
   height: auto;
-  min-height: 0;
+  min-height: 40px;
   padding-block: 7px;
 }
 .page-index .site-shell :is(#intro.window, #profile .profile-window) { border-width: 2px; }
@@ -572,11 +559,11 @@ html .page-index #profile #record-list :is(.record-front .record-phrase,.record-
   .site-shell main > :is(#profile,#start,#npc,#playlist) > .section-heading,
   .page-world #world-content > :is(.world-dossier,.world-ideas) > .section-heading {
     min-height: 42.4px;
-    padding: 8px 10px;
+    padding: 8px 0;
   }
   .site-shell main > :is(#profile,#start,#npc,#playlist) > .section-heading > span:not([data-chapter-accent-line]),
   .page-world #world-content > :is(.world-dossier,.world-ideas) > .section-heading > span:not([data-chapter-accent-line]) {
-    font-size: 11.5px;
+    font-size: 12px;
     line-height: 1.6;
   }
 }
@@ -590,21 +577,21 @@ html .page-index #profile #record-list :is(.record-front .record-phrase,.record-
   padding-block-end: 0;
   border-block-end: 0;
 }
-.page-guide .site-shell #guide-panel .settings-path > .site-settings-label {
+.page-guide .site-shell #guide-panel .settings-path::before {
   flex: 0 0 auto;
   margin-inline-end: .65em;
   padding: 1px .45em 1px 1.7em;
   border: 1px solid var(--blue);
   border-radius: 3px;
   background: var(--bluepaper) .42em center / 1em 1em no-repeat
-    none;
+    url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27M2 12.5V4h4l1.5 1.5H14v7H2z%27 fill=%27none%27 stroke=%27%2375698c%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
 }
 .page-guide .site-shell #guide-panel .settings-path li {
   flex: 0 1 auto;
   max-inline-size: 100%;
   word-break: keep-all;
 }
-html .page-guide .site-shell #guide-panel .settings-path > .site-settings-label,
+html .page-guide .site-shell #guide-panel .settings-path::before,
 html .page-guide .site-shell #guide-panel .settings-path li,
 html .page-guide .site-shell #guide-panel .settings-path li + li::before {
   font-size: var(--label, var(--guide-note-size));
@@ -647,15 +634,6 @@ html .page-starts .site-shell :is(.scene-feature p, #opening-copy) {
   line-height: 1.65;
 }
 
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #status > .section-heading > h2 {
-  font-size: var(--control);
-}
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-guide .site-shell #guide-panel .guide-model-notes > h4 {
-  font-size: var(--label);
-}
-html:not(.cr-wide-route) .page-guide .site-shell #guide-panel .guide-model-notes > h4 {
-  font-size: var(--guide-note-size);
-}
 
 /* Primary groups, subordinate cards, and their internal dividers use distinct weights. */
 .page-npc .site-shell .npc-note { border-width: 1.5px; }
@@ -667,7 +645,7 @@ html:not(.cr-wide-route) .page-guide .site-shell #guide-panel .guide-model-notes
 .page-world .site-shell #world-content .world-lead { border-inline-start-width: 2px; }
 .page-world #world-content .world-dossier { margin-block-start: 14px; }
 .page-world #world-content .world-ideas { border-block-start: 0; padding-block-start: 0; }
-.page-world .site-shell #world-content :is(.world-file-group, .world-cue-table) {
+.page-world .site-shell #world-content .world-file-group {
   box-shadow: 0 0 0 .5px var(--blue);
 }
 .page-guide .site-shell :is(#guide-panel, #status) :is(.guide-card, .guide-model-section, .status-reference) {
@@ -734,9 +712,11 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.page-guide .site-shell #guide-panel .guide-external-arrow {
+.page-guide .site-shell #guide-panel .guide-external-row > .guide-external-action {
   flex: none;
   color: #536fa8;
+  font-size: var(--guide-fluid-label);
+  font-weight: 400;
 }
 .page-guide .site-shell #guide-panel .guide-external-row:focus-visible {
   outline: 2px solid var(--ink);
@@ -784,7 +764,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   border-color: var(--blue);
 }
 .page-npc .site-shell .npc-folder,
-.page-npc .site-shell .npc-folder > .site-folder-art {
+.page-npc .site-shell .npc-folder::before {
   border-color: var(--blue);
 }
 .page-guide:where(:has(#status[data-status-heading-peers])) #guide #guide-tabs.guide-topic-tabs,
@@ -796,7 +776,6 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 .page-guide:where(:has(#status[data-status-heading-peers])) .site-shell .setting-metric:nth-child(2) {
   border-top-color: var(--pink);
 }
-.page-guide:where(:has(#status[data-status-heading-peers])) #guide-tabs .guide-nav-items button[aria-selected="true"],
 .page-guide:where(:has(#status[data-status-heading-peers])) .site-shell .settings-platforms button[aria-pressed="true"] {
   border-color: var(--pink);
 }
@@ -831,7 +810,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   border: 2px solid var(--blue);
   border-radius: 6px;
   box-shadow: 4px 4px 0 var(--pink);
-  transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+  transition: border-color 137ms ease, box-shadow 137ms ease, transform 118ms ease;
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell .world-stage > .world-panorama {
   margin: 0;
@@ -848,7 +827,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   min-height: 0;
   object-fit: cover;
   object-position: 50% 52%;
-  transition: filter 140ms ease;
+  transition: filter 137ms ease;
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-dossier {
   margin-block-start: 0;
@@ -860,7 +839,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell #world-content .world-lead {
   display: block;
   margin: 0;
-  padding: 16px 22px;
+  padding: 21px 22px 16px;
   background: linear-gradient(90deg, var(--pinkpaper) 0%, var(--white) 100%);
   border: 1.5px solid var(--pink);
   border-inline-start: 5px solid var(--pink);
@@ -880,7 +859,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   align-items: stretch;
   counter-reset: world-file;
@@ -895,7 +874,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   overflow: hidden;
   box-shadow: 3px 3px 0 var(--bluepaper);
 }
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:is(:nth-child(2), :nth-child(3)) {
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:is(:nth-child(2), :nth-child(4)) {
   border-color: var(--pink);
   box-shadow: 3px 3px 0 var(--pinkpaper);
 }
@@ -904,7 +883,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   align-items: center;
   gap: 10px;
   margin: 0;
-  padding: 12px 20px;
+  padding: 16px 20px;
   background: var(--bluepaper);
   border-bottom: 1.5px solid var(--blue);
   font-size: var(--detail-title);
@@ -912,7 +891,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   line-height: 1.35;
   color: var(--ink);
 }
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:is(:nth-child(2), :nth-child(3)) > h3 {
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:is(:nth-child(2), :nth-child(4)) > h3 {
   background: var(--pinkpaper);
   border-bottom-color: var(--pink);
 }
@@ -934,7 +913,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:is(:nth-child(2), :nth-child(3)) > h3::before {
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:is(:nth-child(2), :nth-child(4)) > h3::before {
   border-color: var(--pink);
   color: var(--ink);
 }
@@ -965,7 +944,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   border-radius: 5px;
   box-shadow: 4px 4px 0 var(--pink);
   align-self: center;
-  transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+  transition: border-color 137ms ease, box-shadow 137ms ease, transform 118ms ease;
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:first-child > .world-file-copy > p {
   grid-column: 2;
@@ -978,18 +957,6 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:first-child > .world-file-copy > p + p {
   margin-top: 0;
   padding-top: 12px;
-}
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:nth-child(2) {
-  grid-column: 1;
-  grid-row: 2;
-}
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:nth-child(3) {
-  grid-column: 2;
-  grid-row: 2 / span 2;
-}
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:nth-child(4) {
-  grid-column: 1;
-  grid-row: 3;
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-file:not(:first-child) > .world-file-copy {
   flex: 1 1 auto;
@@ -1024,11 +991,11 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   align-items: stretch;
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell #world-content .world-cue-table {
-  border: 1.5px solid var(--blue);
-  box-shadow: 3px 3px 0 var(--bluepaper);
+  border: 0;
+  box-shadow: none;
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-cue-table :is(th, td) {
-  padding: 12px 16px;
+  padding: 20px 16px;
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world #world-content .world-cue-table th {
   min-width: 6.8em;
@@ -1120,7 +1087,7 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   min-inline-size: 108px;
   min-block-size: 42px;
   padding: 8px 18px;
-  border: 1.5px solid #FAD461;
+  border: 1.5px solid #fad461;
   border-radius: 4px;
   background: var(--pinkpaper);
   color: var(--ink);
@@ -1157,6 +1124,7 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   line-height: 1.35;
   box-shadow: none;
 }
+.page-starts .scene-picker .scene-choice:focus-visible { outline-color:#75bae6; }
 html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-choice::before {
   content: "0" counter(scene-reel);
   position: relative;
@@ -1172,7 +1140,7 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  transition: background-color 118ms ease, border-color 118ms ease, color 118ms ease;
 }
 html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-tile:last-child .scene-choice::before {
   content: "FREE";
@@ -1184,12 +1152,12 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-image: linear-gradient(90deg, rgba(11, 10, 13, .92) 0%, rgba(11, 10, 13, .78) 70%, rgba(11, 10, 13, .28) 100%), var(--scene-picker-image);
+  background-image: linear-gradient(90deg, rgba(32, 21, 47, .922) 0%, rgba(32, 21, 47, .784) 70%, rgba(32, 21, 47, .284) 100%), var(--scene-picker-image);
   background-position: center, center 52%;
   background-size: cover;
   box-shadow: inherit;
   pointer-events: none;
-  transition: filter 120ms ease;
+  transition: filter 118ms ease;
 }
 html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-picker-label {
   position: relative;
@@ -1197,6 +1165,8 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   display: block;
   min-width: 0;
   color: var(--white);
+  background: color-mix(in srgb,var(--ink) 84%,transparent);
+  width: fit-content; max-width: 100%; padding: 4px 6px;
   font-size: 20px;
   font-weight: 700;
   word-break: keep-all;
@@ -1204,12 +1174,12 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
 }
 html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-choice[aria-pressed="true"] {
   background: var(--pinkpaper);
-  border-color: #FAD461;
-  box-shadow: inset 4px 0 0 #FAD461;
+  border-color: #fad461;
+  box-shadow: inset 4px 0 0 #fad461;
 }
 html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-choice[aria-pressed="true"]::before {
   background: var(--pink);
-  border-color: #FAD461;
+  border-color: #fad461;
   color: var(--ink);
 }
 html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-picker .scene-choice[aria-pressed="true"]::after {
@@ -1283,7 +1253,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   border: 1.5px solid var(--blue);
   border-radius: 4px;
   box-shadow: 4px 4px 0 var(--pink);
-  transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+  transition: border-color 137ms ease, box-shadow 137ms ease, transform 118ms ease;
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .npc-photo-slot:not(.npc-atlas-slot) {
   width: 100%;
@@ -1328,7 +1298,7 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   padding: 13px 12px;
   background: var(--bluepaper);
   border: 1px solid var(--blue);
-  border-left: 4px solid #75BAE6;
+  border-left: 4px solid #75bae6;
   border-radius: 4px;
 }
 html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc #npc-detail .npc-original p {
@@ -1423,7 +1393,7 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
 ),
 .cr-opening-preview-close,
 .cr-image-close {
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease, transform 100ms ease, text-decoration-color 120ms ease;
+  transition: background-color 118ms ease, border-color 118ms ease, color 118ms ease, box-shadow 118ms ease, transform 98ms ease, text-decoration-color 118ms ease;
 }
 .site-shell header > nav[aria-label] > a {
   border-radius: 4px;
@@ -1434,34 +1404,35 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   }
 }
 .page-index .site-shell .intro-toolbar .intro-toggle {
-  padding: 2px 6px;
-  margin-inline: -6px;
+  padding: 4px 6px;
+  margin-inline: 0;
+  border: 1px solid var(--blue); background: var(--bluepaper);
   border-radius: 3px;
 }
+.page-index .site-shell .intro-toolbar .intro-toggle[aria-expanded="true"] { background: var(--pinkpaper); border-color: var(--pink); }
 .page-guide .site-shell #guide-panel .guide-external-arrow {
   display: inline-block;
-  transition: transform 120ms ease, color 120ms ease;
+  transition: transform 118ms ease, color 118ms ease;
 }
 .world-room-question {
-  transition: transform 140ms ease;
+  transition: transform 137ms ease;
 }
 .world-room-back-arrow {
-  transition: background-color 120ms ease, color 120ms ease, transform 100ms ease;
+  transition: background-color 118ms ease, color 118ms ease, transform 98ms ease;
 }
 
 /* ---------- ROLE A: Primary Action Buttons (CTA keycap lift -> press-in) ---------- */
 @media (hover: hover) and (pointer: fine) {
   .page-index .site-shell #door-open:not(:disabled):hover {
     background: var(--pinkpaper);
-    border-color: #FAD461;
+    border-color: #fad461;
     color: var(--ink);
-    box-shadow: 3px 3px 0 #75BAE6;
-    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #75bae6;
   }
   .page-music .site-shell .player-controls #track-play:not(:disabled):hover {
     background: var(--pinkpaper);
     color: var(--ink);
-    box-shadow: inset 0 0 0 1.5px #FAD461;
+    box-shadow: inset 0 0 0 1.5px #fad461;
   }
 }
 .page-index .site-shell #door-open:not(:disabled):is(:active, [data-cr-press="true"]) {
@@ -1469,13 +1440,12 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22), 0 0 0 var(--blue);
-  transform: translate(1px, 1px);
+  box-shadow: inset 1.5px 1.5px 0 rgba(32, 21, 47, .223), 0 0 0 var(--blue);
 }
 .page-music .site-shell .player-controls #track-play:not(:disabled):is(:active, [data-cr-press="true"], .is-pressed) {
   background: color-mix(in srgb, var(--pink) 80%, var(--ink) 16%);
   color: var(--ink);
-  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .24), inset 0 0 0 1.5px var(--ink);
+  box-shadow: inset 0 2px 0 rgba(32, 21, 47, .241), inset 0 0 0 1.5px var(--ink);
 }
 
 /* ---------- ROLE B: Secondary / Utility Action Buttons (surface fill -> recessed inset) ---------- */
@@ -1483,21 +1453,19 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   .site-shell .scene-feature .read-scene:not(:disabled):hover,
   .page-starts .site-shell #opening-list .cr-opening-preview-button:not(:disabled):hover {
     background: var(--pink);
-    border-color: #FAD461;
+    border-color: #fad461;
     color: var(--ink);
     box-shadow: 3px 3px 0 var(--blue);
-    transform: translate(-1px, -1px);
   }
   .page-guide .site-shell #guide-panel .copy-card .copy-button:not(:disabled):hover {
     background: var(--bluepaper);
     border-color: #536fa8;
     color: var(--ink);
     box-shadow: 2px 2px 0 var(--blue);
-    transform: translate(-1px, -1px);
   }
   .page-index .site-shell .window-close:not(:disabled):hover {
     background: var(--pinkpaper);
-    border-color: #FAD461;
+    border-color: #fad461;
     color: var(--ink);
     box-shadow: 1px 1px 0 var(--pink);
   }
@@ -1505,27 +1473,27 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   .cr-image-close:not(:disabled):hover {
     --opening-close-fill: var(--pink);
     background: var(--pink);
-    border-color: #FAD461;
+    border-color: #fad461;
     color: var(--ink);
   }
   .page-music .site-shell .player-controls button:not(#track-play):not(:disabled):hover,
   .page-music .site-shell #track-mute:not(:disabled):hover {
     background: var(--bluepaper);
     color: var(--ink);
-    box-shadow: inset 0 0 0 1.5px #75BAE6;
+    box-shadow: inset 0 0 0 1.5px #75bae6;
   }
   .page-music .site-shell .player-controls #track-repeat[aria-pressed="true"]:not(:disabled):hover {
     background: var(--pinkpaper);
     color: var(--ink);
-    box-shadow: inset 0 0 0 1.5px #FAD461;
+    box-shadow: inset 0 0 0 1.5px #fad461;
   }
   .site-shell > header .cr-sound-toggle:not(:disabled):hover {
     background: var(--blue);
-    border-color: #75BAE6;
+    border-color: #75bae6;
     color: var(--ink);
   }
   .page-world .site-shell .world-room-photo:has(> .world-room-investigate:hover) {
-    border-color: #FAD461;
+    border-color: #fad461;
     box-shadow: 5px 5px 0 var(--pink);
   }
   .page-world .site-shell .world-room-investigate:hover .world-room-question {
@@ -1541,21 +1509,19 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22);
-  transform: translate(1px, 1px);
+  box-shadow: inset 1.5px 1.5px 0 rgba(32, 21, 47, .223);
 }
 .page-guide .site-shell #guide-panel .copy-card .copy-button:not(:disabled):is(:active, [data-cr-press="true"]) {
   background: color-mix(in srgb, var(--blue) 80%, var(--ink) 14%);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22);
-  transform: translate(1px, 1px);
+  box-shadow: inset 1.5px 1.5px 0 rgba(32, 21, 47, .223);
 }
 .page-index .site-shell .window-close:not(:disabled):is(:active, [data-cr-press="true"]) {
   background: var(--pink);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 1px 1px 0 rgba(11, 10, 13, .22);
+  box-shadow: inset 1px 1px 0 rgba(32, 21, 47, .223);
 }
 .cr-opening-preview-close:not(:disabled):is(:active, [data-cr-press="true"]),
 .cr-image-close:not(:disabled):is(:active, [data-cr-press="true"], .is-pressed) {
@@ -1563,29 +1529,28 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .24);
+  box-shadow: inset 1.5px 1.5px 0 rgba(32, 21, 47, .241);
 }
 .page-music .site-shell .player-controls button:not(#track-play):not(:disabled):is(:active, [data-cr-press="true"], .is-pressed),
 .page-music .site-shell #track-mute:not(:disabled):is(:active, [data-cr-press="true"], .is-pressed) {
   background: var(--blue);
   color: var(--ink);
-  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .22), inset 0 0 0 1.5px var(--ink);
+  box-shadow: inset 0 2px 0 rgba(32, 21, 47, .223), inset 0 0 0 1.5px var(--ink);
 }
 .page-music .site-shell .player-controls #track-repeat[aria-pressed="true"]:not(:disabled):is(:active, [data-cr-press="true"], .is-pressed) {
   background: color-mix(in srgb, var(--pink) 80%, var(--ink) 16%);
   color: var(--ink);
-  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .22), inset 0 0 0 1.5px var(--ink);
+  box-shadow: inset 0 2px 0 rgba(32, 21, 47, .223), inset 0 0 0 1.5px var(--ink);
 }
 .site-shell > header .cr-sound-toggle:not(:disabled):is(:active, [data-cr-press="true"]) {
   background: color-mix(in srgb, var(--blue) 80%, var(--ink) 14%);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 1px 1px 0 rgba(11, 10, 13, .22);
+  box-shadow: inset 1px 1px 0 rgba(32, 21, 47, .223);
 }
 .page-world .site-shell .world-room-photo:has(> .world-room-investigate:is(:active, [data-cr-press="true"])) {
   border-color: var(--ink);
   box-shadow: 2px 2px 0 var(--blue);
-  transform: translate(1px, 1px);
 }
 .page-world .site-shell .world-room-investigate:is(:active, [data-cr-press="true"]) .world-room-back-arrow {
   background: color-mix(in srgb, var(--pink) 80%, var(--ink) 16%);
@@ -1602,12 +1567,12 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   }
   .page-index .site-shell #record-list > .record-toggle:hover {
     background: var(--white);
-    border-color: #75BAE6;
+    border-color: #75bae6;
     color: var(--ink);
     box-shadow: 3px 3px 0 var(--blue);
   }
   .page-index .site-shell #record-list > .record-toggle:nth-child(2):hover {
-    border-color: #FAD461;
+    border-color: #fad461;
     box-shadow: 3px 3px 0 var(--pink);
   }
   .page-index .site-shell #record-list > .record-toggle:hover::after {
@@ -1625,20 +1590,20 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   }
   .site-shell > header .character-switcher > summary:hover {
     background: var(--pinkpaper);
-    border-color: #FAD461;
+    border-color: #fad461;
     color: var(--ink);
   }
 }
 .page-index .site-shell .intro-toolbar .intro-toggle:is(:active, [data-cr-press="true"]) {
   background: var(--pink);
   color: var(--ink);
-  box-shadow: inset 0 1.5px 0 rgba(11, 10, 13, .2);
+  box-shadow: inset 0 1.5px 0 rgba(32, 21, 47, .202);
 }
 .page-index .site-shell #record-list > .record-toggle:is(:active, [data-cr-press="true"]) {
   background: color-mix(in srgb, var(--bluepaper) 70%, var(--blue) 30%);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 2px 2px 0 rgba(11, 10, 13, .14);
+  box-shadow: inset 2px 2px 0 rgba(32, 21, 47, .142);
 }
 .page-index .site-shell #record-list > .record-toggle:nth-child(2):is(:active, [data-cr-press="true"]) {
   background: color-mix(in srgb, var(--pinkpaper) 70%, var(--pink) 30%);
@@ -1646,51 +1611,45 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
 .page-index .site-shell .arrival-note > summary:is(:active, [data-cr-press="true"]) {
   background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
   color: var(--ink);
-  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .18);
+  box-shadow: inset 0 2px 0 rgba(32, 21, 47, .182);
 }
 .page-guide .site-shell .status-reference > summary:is(:active, [data-cr-press="true"]),
 .page-guide .site-shell .guide-disclosure > summary:is(:active, [data-cr-press="true"]),
 .page-guide .site-shell .guide-table-disclosure > summary:not([data-cr-locked="true"]):is(:active, [data-cr-press="true"]) {
   background: var(--pink);
   color: var(--ink);
-  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .16);
+  box-shadow: inset 0 2px 0 rgba(32, 21, 47, .163);
 }
 .site-shell > header .character-switcher > summary:is(:active, [data-cr-press="true"]) {
   background: var(--pink);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 1px 1.5px 0 rgba(11, 10, 13, .2);
+  box-shadow: inset 1px 1.5px 0 rgba(32, 21, 47, .202);
 }
 
 /* ---------- ROLE D: Tabs & Segmented Selectors (tab rail preview -> seated detent) ---------- */
 @media (hover: hover) and (pointer: fine) {
   .page-index .site-shell #profile-tabs button:not([aria-selected="true"]):hover {
     background: var(--pinkpaper);
-    border-color: #FAD461;
+    border-color: #fad461;
     color: var(--ink);
-    box-shadow: inset 0 2px 0 #FAD461;
+    box-shadow: inset 0 2px 0 #fad461;
   }
   .page-index .site-shell #profile-tabs button[aria-selected="true"]:hover {
     background: color-mix(in srgb, var(--pink) 88%, var(--white) 12%);
-    border-color: #FAD461;
+    border-color: #fad461;
     color: var(--ink);
   }
-  .page-guide .site-shell #guide-tabs .guide-nav-items button:not([aria-selected="true"]):hover {
-    background: var(--pinkpaper);
-    border-color: #FAD461;
-    color: var(--ink);
-    box-shadow: inset 3px 0 0 #FAD461;
-  }
-  .page-guide .site-shell #guide-tabs .guide-nav-items button[aria-selected="true"]:hover {
-    background: color-mix(in srgb, var(--pink) 88%, var(--white) 12%);
-    border-color: var(--ink);
+  .page-guide .site-shell #guide-tabs .guide-nav-items button:hover {
+    background: none;
     color: var(--ink);
   }
+  .page-guide #guide-tabs .guide-nav-items button:hover .nav-word { background-size: 100% 38%; }
   .page-guide .site-shell .settings-platforms button:not([aria-pressed="true"]):hover {
     background: var(--pinkpaper);
-    border-color: #FAD461;
+    border-color: #fad461;
     color: var(--ink);
-    box-shadow: inset 0 -2px 0 #FAD461;
+    box-shadow: inset 0 -2px 0 #fad461;
   }
   .page-guide .site-shell .settings-platforms button[aria-pressed="true"]:hover {
     background: color-mix(in srgb, var(--pink) 88%, var(--white) 12%);
@@ -1699,25 +1658,24 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   }
 }
 .page-index .site-shell #profile-tabs button:is(:active, [data-cr-press="true"]),
-.page-guide .site-shell #guide-tabs .guide-nav-items button:is(:active, [data-cr-press="true"]),
 .page-guide .site-shell .settings-platforms button:is(:active, [data-cr-press="true"]) {
   background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .22);
+  box-shadow: inset 0 2px 0 rgba(32, 21, 47, .223);
 }
 
 /* ---------- ROLE E: Item-Selection Lists & Folders (index rail -> crisp press lock) ---------- */
 @media (hover: hover) and (pointer: fine) {
   html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice:not([aria-pressed="true"]):hover {
     background: var(--bluepaper);
-    border-color: #75BAE6;
+    border-color: #75bae6;
     color: var(--ink);
-    box-shadow: inset 3px 0 0 #75BAE6;
+    box-shadow: inset 3px 0 0 #75bae6;
   }
   html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice:not([aria-pressed="true"]):hover::before {
     background: var(--blue);
-    border-color: #75BAE6;
+    border-color: #75bae6;
     color: var(--ink);
   }
   html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice:not([aria-pressed="true"]):hover::after {
@@ -1725,21 +1683,21 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   }
   html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice[aria-pressed="true"]:hover {
     background: color-mix(in srgb, var(--pinkpaper) 62%, var(--pink) 38%);
-    border-color: #FAD461;
+    border-color: #fad461;
     color: var(--ink);
     box-shadow: inset 4px 0 0 var(--ink);
   }
   .page-npc .site-shell #npc-list .npc-folder:not([aria-pressed="true"]):hover {
     color: var(--ink);
   }
-  .page-npc .site-shell #npc-list .npc-folder:not([aria-pressed="true"]):hover > .site-folder-art {
-    filter: brightness(1.06) drop-shadow(0 2px 0 #75BAE6);
+  .page-npc .site-shell #npc-list .npc-folder:not([aria-pressed="true"]):hover::before {
+    filter: brightness(1.06) drop-shadow(0 2px 0 #75bae6);
   }
   .page-npc .site-shell #npc-list .npc-folder:not([aria-pressed="true"]):hover::after {
     background: #536fa8;
   }
-  .page-npc .site-shell #npc-list .npc-folder[aria-pressed="true"]:hover > .site-folder-art {
-    filter: brightness(1.05) drop-shadow(0 2px 0 #FAD461);
+  .page-npc .site-shell #npc-list .npc-folder[aria-pressed="true"]:hover::before {
+    filter: brightness(1.05) drop-shadow(0 2px 0 #fad461);
   }
   .page-npc .site-shell #npc-list .npc-folder[aria-pressed="true"]:hover::after {
     background: var(--ink);
@@ -1747,29 +1705,29 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   .page-music .site-shell #track-list .track-button:not([aria-pressed="true"]):hover {
     background: var(--white);
     color: var(--ink);
-    box-shadow: inset 3px 0 0 #75BAE6;
+    box-shadow: inset 3px 0 0 #75bae6;
   }
   .page-music .site-shell #track-list .track-button[aria-pressed="true"]:hover {
     background: color-mix(in srgb, var(--pinkpaper) 64%, var(--pink) 36%);
     color: var(--ink);
-    box-shadow: inset 3px 0 0 #FAD461;
+    box-shadow: inset 3px 0 0 #fad461;
   }
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice:is(:active, [data-cr-press="true"]) {
   background: color-mix(in srgb, var(--blue) 74%, var(--white) 26%);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 4px 0 0 var(--ink), inset 0 1.5px 0 rgba(11, 10, 13, .18);
+  box-shadow: inset 4px 0 0 var(--ink), inset 0 1.5px 0 rgba(32, 21, 47, .182);
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice[aria-pressed="true"]:is(:active, [data-cr-press="true"]) {
   background: color-mix(in srgb, var(--pink) 80%, var(--ink) 12%);
   border-color: var(--ink);
-  box-shadow: inset 4px 0 0 var(--ink), inset 0 1.5px 0 rgba(11, 10, 13, .2);
+  box-shadow: inset 4px 0 0 var(--ink), inset 0 1.5px 0 rgba(32, 21, 47, .202);
 }
 .page-npc .site-shell #npc-list .npc-folder:is(:active, [data-cr-press="true"]) {
   color: var(--ink);
 }
-.page-npc .site-shell #npc-list .npc-folder:is(:active, [data-cr-press="true"]) > .site-folder-art {
+.page-npc .site-shell #npc-list .npc-folder:is(:active, [data-cr-press="true"])::before {
   filter: brightness(.91) saturate(1.16);
 }
 .page-npc .site-shell #npc-list .npc-folder:is(:active, [data-cr-press="true"])::after {
@@ -1778,12 +1736,12 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 .page-music .site-shell #track-list .track-button:is(:active, [data-cr-press="true"]) {
   background: var(--blue);
   color: var(--ink);
-  box-shadow: inset 3px 0 0 var(--ink), inset 0 1.5px 0 rgba(11, 10, 13, .18);
+  box-shadow: inset 3px 0 0 var(--ink), inset 0 1.5px 0 rgba(32, 21, 47, .182);
 }
 .page-music .site-shell #track-list .track-button[aria-pressed="true"]:is(:active, [data-cr-press="true"]) {
   background: color-mix(in srgb, var(--pink) 82%, var(--ink) 12%);
   color: var(--ink);
-  box-shadow: inset 3px 0 0 var(--ink), inset 0 1.5px 0 rgba(11, 10, 13, .2);
+  box-shadow: inset 3px 0 0 var(--ink), inset 0 1.5px 0 rgba(32, 21, 47, .202);
 }
 
 /* ---------- ROLE F: Links (Route Nav / Brand & Footer / Destination Cards / Inline) ---------- */
@@ -1792,7 +1750,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   .site-shell > header > nav[aria-label] > a:not([aria-current="page"]):hover {
     background: var(--bluepaper);
     color: var(--ink);
-    box-shadow: inset 0 -2px 0 #75BAE6;
+    box-shadow: inset 0 -2px 0 #75bae6;
   }
   .site-shell > header > nav[aria-label] > a[aria-current="page"]:hover {
     background: color-mix(in srgb, var(--pink) 88%, var(--white) 12%);
@@ -1803,7 +1761,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   .site-shell > footer > a:hover {
     color: var(--ink);
     text-decoration: underline;
-    text-decoration-color: #FAD461;
+    text-decoration-color: #fad461;
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
@@ -1812,21 +1770,19 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
     background: var(--blue);
     border-color: #536fa8;
     color: var(--ink);
-    box-shadow: 3px 3px 0 #75BAE6;
-    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #75bae6;
   }
   .page-index .site-shell #platform-choices .platform-option:nth-child(2):hover {
     background: var(--pink);
-    border-color: #FAD461;
+    border-color: #fad461;
     color: var(--ink);
-    box-shadow: 3px 3px 0 #FAD461;
+    box-shadow: 3px 3px 0 #fad461;
   }
   .page-guide .site-shell #guide-panel a.guide-external-row:hover {
     background: var(--blue);
     border-color: #536fa8;
     color: var(--ink);
     box-shadow: 3px 3px 0 var(--bluepaper);
-    transform: translate(-1px, -1px);
   }
   .page-guide .site-shell #guide-panel a.guide-external-row:hover .guide-external-arrow {
     color: var(--ink);
@@ -1835,12 +1791,12 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   .site-shell > header .character-switch-row[href]:hover {
     background: var(--bluepaper);
     color: var(--ink);
-    box-shadow: inset 3px 0 0 #75BAE6;
+    box-shadow: inset 3px 0 0 #75bae6;
   }
   .page-music .site-shell .player-controls a#track-link:hover {
     background: var(--bluepaper);
-    color: #4A9BCF;
-    box-shadow: inset 0 0 0 1.5px #75BAE6;
+    color: #2e729e;
+    box-shadow: inset 0 0 0 1.5px #75bae6;
   }
   .page-guide .site-shell a.guide-link:hover {
     background: var(--bluepaper);
@@ -1853,16 +1809,16 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
     color: var(--ink);
     background: var(--bluepaper);
     border-radius: 2px;
-    text-decoration-color: #4A9BCF;
+    text-decoration-color: #2e729e;
     text-decoration-thickness: 2px;
   }
   /* Zoomable image figures (world panorama + NPC portrait) */
   html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-world .site-shell .world-stage:has(img[data-cr-zoom]:hover) {
-    border-color: #FAD461;
+    border-color: #fad461;
     box-shadow: 5px 5px 0 var(--pink);
   }
   html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell .npc-photo:has(img[data-cr-zoom]:hover) {
-    border-color: #FAD461;
+    border-color: #fad461;
     box-shadow: 5px 5px 0 var(--pink);
   }
 }
@@ -1871,12 +1827,12 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 .site-shell > header > nav[aria-label] > a:not([aria-current="page"]):is(:active, [data-cr-press="true"]) {
   background: var(--blue);
   color: var(--ink);
-  box-shadow: inset 0 1.5px 0 rgba(11, 10, 13, .2), inset 0 -2px 0 var(--ink);
+  box-shadow: inset 0 1.5px 0 rgba(32, 21, 47, .202), inset 0 -2px 0 var(--ink);
 }
 .site-shell > header > nav[aria-label] > a[aria-current="page"]:is(:active, [data-cr-press="true"]) {
   background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%);
   color: var(--ink);
-  box-shadow: inset 0 1.5px 0 rgba(11, 10, 13, .22);
+  box-shadow: inset 0 1.5px 0 rgba(32, 21, 47, .223);
 }
 .site-shell > header > .brand:is(:active, [data-cr-press="true"]),
 .site-shell > footer > a:is(:active, [data-cr-press="true"]) {
@@ -1892,21 +1848,19 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   background: color-mix(in srgb, var(--blue) 80%, var(--ink) 14%);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22);
-  transform: translate(1px, 1px);
+  box-shadow: inset 1.5px 1.5px 0 rgba(32, 21, 47, .223);
 }
 .page-index .site-shell #platform-choices .platform-option:nth-child(2):is(:active, [data-cr-press="true"]) {
   background: color-mix(in srgb, var(--pink) 80%, var(--ink) 14%);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22);
+  box-shadow: inset 1.5px 1.5px 0 rgba(32, 21, 47, .223);
 }
 .page-guide .site-shell #guide-panel a.guide-external-row:is(:active, [data-cr-press="true"]) {
   background: color-mix(in srgb, var(--blue) 80%, var(--ink) 14%);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22);
-  transform: translate(1px, 1px);
+  box-shadow: inset 1.5px 1.5px 0 rgba(32, 21, 47, .223);
 }
 .page-guide .site-shell #guide-panel a.guide-external-row:is(:active, [data-cr-press="true"]) .guide-external-arrow {
   color: var(--ink);
@@ -1915,18 +1869,18 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 .site-shell > header .character-switch-row[href]:is(:active, [data-cr-press="true"]) {
   background: var(--blue);
   color: var(--ink);
-  box-shadow: inset 3px 0 0 var(--ink), inset 0 1.5px 0 rgba(11, 10, 13, .16);
+  box-shadow: inset 3px 0 0 var(--ink), inset 0 1.5px 0 rgba(32, 21, 47, .163);
 }
 .page-music .site-shell .player-controls a#track-link:is(:active, [data-cr-press="true"], .is-pressed) {
   background: var(--blue);
   color: var(--ink);
-  box-shadow: inset 0 2px 0 rgba(11, 10, 13, .22), inset 0 0 0 1.5px var(--ink);
+  box-shadow: inset 0 2px 0 rgba(32, 21, 47, .223), inset 0 0 0 1.5px var(--ink);
 }
 .page-guide .site-shell a.guide-link:is(:active, [data-cr-press="true"]) {
   background: var(--blue);
   border-color: var(--ink);
   color: var(--ink);
-  box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .22);
+  box-shadow: inset 1.5px 1.5px 0 rgba(32, 21, 47, .223);
 }
 .page-guide .site-shell #guide-panel a.guide-inline-link:is(:active, [data-cr-press="true"]) {
   color: var(--ink);
@@ -1939,7 +1893,6 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell .npc-photo:has(img[data-cr-zoom]:is(:active, [data-cr-press="true"])) {
   border-color: var(--ink);
   box-shadow: 2px 2px 0 var(--blue);
-  transform: translate(1px, 1px);
 }
 
 
@@ -1958,7 +1911,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
     border: 1px solid var(--blue); border-radius: 3px; background: var(--white); color: #536fa8;
     font-size: 11px; line-height: 1.2; font-weight: 700;
   }
-  .cr-responsive-route .page-world #world-content .world-file:is(:nth-child(2),:nth-child(3)) > h3::before { border-color: var(--pink); color: var(--ink); }
+  .cr-responsive-route .page-world #world-content .world-file:is(:nth-child(2),:nth-child(4)) > h3::before { border-color: var(--pink); color: var(--ink); }
 
   .cr-responsive-route .page-starts #start .film { position: relative; padding-block: 14px; }
   .cr-responsive-route .page-starts #start .film::before,
@@ -1973,10 +1926,10 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   html.cr-responsive-route .page-starts .scene-feature .scene-image { height: auto; aspect-ratio: 2.25; flex: none; }
   html.cr-responsive-route .page-starts .site-shell .scene-feature .read-scene {
     position: absolute; inset: auto 8px 8px auto; z-index: 3;
-    min-inline-size: 0; min-block-size: 32px; padding: 4px 9px; font-size: 11px;
+    min-inline-size: 0; min-block-size: 40px; padding: 4px 9px; font-size: 12px;
   }
   html.cr-responsive-route .page-starts .scene-feature .scene-caption {
-    grid-template-columns: minmax(0,1fr); grid-template-rows: auto; padding: 10px 13px;
+    grid-template-columns: minmax(0,1fr); grid-template-rows: auto; padding: 10px 13px 13px;
   }
   html.cr-responsive-route .page-starts #start .scene-caption-copy h3 { font-size: 17px; }
   html.cr-responsive-route .page-starts .scene-picker .scene-choice { min-height: 40px; grid-template-columns: 34px minmax(0,1fr); }
@@ -1986,10 +1939,10 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   html.cr-responsive-route .page-npc .site-shell #npc-detail { padding: 10px; --reading: 14px; }
   html.cr-responsive-route .page-npc .site-shell #npc-detail .npc-preview { padding-top: 0; border-top: 0; }
   html.cr-responsive-route .page-npc .site-shell #npc-detail .npc-original { padding: 8px; }
-  html.cr-responsive-route .page-npc .site-shell #npc-detail .npc-note-label { padding: 4px 8px; font-size: 11px; }
+  html.cr-responsive-route .page-npc .site-shell #npc-detail .npc-note-label { padding: 4px 8px; font-size: 12px; }
   html.cr-responsive-route .page-npc .site-shell #npc-detail .npc-note p { padding: 8px; }
   .cr-responsive-route .page-guide #guide #guide-panel .guide-topic-heading { border-bottom: 1px solid var(--blue); }
-  .cr-responsive-route .page-music #track-list .track-button > span { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); align-items: center; gap: 8px; }
+  .cr-responsive-route .page-music #track-list .track-button > span { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); align-items: center; gap: 8px; flex: 1 1 auto; }
 }
 
 /* The panorama and its setting introduction share a single vertical boundary. */
@@ -2018,12 +1971,12 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .scene-feature > .scene-caption {
   flex: 1 0 auto; grid-template-columns: minmax(0,1fr); grid-template-rows: auto;
-  padding: 13px 17px;
+  padding: 13px 17px 19px;
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-feature .read-scene {
   position: absolute; left: 12px; top: calc(var(--scene-image-height) - 12px);
   transform: translateY(-100%); z-index: 3;
-  min-block-size: 34px; padding: 5px 10px;
+  min-block-size: 40px; padding: 5px 10px;
 }
 
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-starts .site-shell .scene-picker .scene-choice[aria-pressed=true] {
@@ -2064,7 +2017,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   .cr-responsive-route .page-npc .site-shell #npc-list .npc-folder {
     height: 40px; min-height: 40px; padding: 7px 7px 3px;
   }
-  .cr-responsive-route .page-npc .site-shell #npc-list .npc-folder > .site-folder-art {
+  .cr-responsive-route .page-npc .site-shell #npc-list .npc-folder::before {
     inset-block: 3px; height: auto;
   }
   .cr-responsive-route .page-npc .site-shell #npc-list .npc-folder::after { bottom: 6px; }
@@ -2073,18 +2026,16 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
     grid-template-columns: minmax(0,1fr); gap: 6px; padding: 0 0 8px; margin: 0 0 12px; border-bottom: 1px solid var(--blue);
   }
   .cr-responsive-route .page-guide #guide-tabs .guide-nav-group {
-    display: grid; grid-template-columns: 66px minmax(0,1fr); gap: 6px; align-items: start;
+    display: grid; grid-template-columns: 76px minmax(0,1fr); gap: 6px; align-items: start;
   }
   .cr-responsive-route .page-guide #guide-tabs .guide-nav-title {
-    margin: 0; padding: 6px 0; font-size: 11px; line-height: 1.35; word-break: keep-all;
+    display: flex; align-items: center; min-height: 44px;
+    margin: 0; padding: 0 0 0 6px; font-size: 12px; line-height: 1.35; word-break: keep-all;
   }
   .cr-responsive-route .page-guide #guide-tabs .guide-nav-items { gap: 4px; }
   .cr-responsive-route .page-guide #guide-tabs .guide-nav-items button {
-    padding: 4px 6px; min-height: 32px; font-size: 11px; line-height: 1.35;
+    padding: 4px 6px; min-height: 44px; font-size: 12px; line-height: 1.35;
     white-space: nowrap;
-  }
-  html.cr-responsive-route .page-guide #guide-tabs .guide-nav-items [aria-selected=true] {
-    border-color: var(--pink); box-shadow: 0 2px var(--ink);
   }
 }
 
@@ -2134,9 +2085,9 @@ html .page-npc .site-shell #npc-list.npc-reader-navigation {
   height: 8px;
   border-right: 1px solid currentColor;
   border-bottom: 1px solid currentColor;
-  transform: rotate(-45deg);
+  transform: rotate(-45.06deg);
 }
-.npc-step-previous::after {transform:rotate(135deg);}
+.npc-step-previous::after {transform:rotate(135.05deg);}
 .page-npc .npc-reader-browser .npc-directory-toggle {
   display: flex;
   align-items: center;
@@ -2215,16 +2166,14 @@ html .page-npc .site-shell #npc-list.npc-reader-navigation {
   width: 13px;
   border-top: 1px solid var(--blue);
 }
-.npc-tree-name {padding:1px 4px;}
+.npc-tree-name {padding:1px 4px;background:linear-gradient(var(--pink),var(--pink)) 0 88%/0 38% no-repeat;transition:background-size 258ms cubic-bezier(.401,0,.202,1);}
 .npc-directory-choice[aria-pressed="true"] .npc-tree-name {
-  background: var(--pinkpaper);
+  background-size: 100% 38%;
   font-weight: 700;
-  text-decoration: underline 2px var(--pink);
-  text-underline-offset: 3px;
 }
 @media (hover:hover) {
-  .page-npc .npc-reader-browser :is(.npc-step,.npc-directory-toggle):hover,
-  .npc-directory-choice:hover .npc-tree-name {background:var(--bluepaper);}
+  .page-npc .npc-reader-browser :is(.npc-step,.npc-directory-toggle):hover {background:var(--bluepaper);}
+  .npc-directory-choice:hover .npc-tree-name {background-size:100% 38%;}
 }
 .page-npc .npc-reader-browser :is(.npc-step,.npc-directory-toggle,.npc-directory-choice):focus-visible {
   outline: 2px solid var(--ink);
@@ -2234,9 +2183,9 @@ html .page-npc .site-shell #npc-list.npc-reader-navigation {
 html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier {
   position: relative;
   isolation: isolate;
-  cursor: grab;--page-cursor-art:none;
+  cursor: grab;
   touch-action: pan-y pinch-zoom;
-  padding: 22px;
+  padding: 23px 22px 22px;
   border: 1px solid var(--blue);
   border-radius: 4px;
   box-shadow: 4px 4px var(--bluepaper), 5px 5px var(--blue);
@@ -2250,8 +2199,8 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   background: linear-gradient(45deg,var(--bluepaper) 48%,var(--blue) 51%,var(--bg) 55%);
   pointer-events: none;
 }
-#npc-detail.npc-dossier.npc-paper-dragging {cursor: grabbing;--page-cursor-art:none;user-select: none;}
-#npc-detail.npc-dossier :is(h3,p,.npc-trait,.npc-note-label) {cursor: text;--page-cursor-art:none;}
+#npc-detail.npc-dossier.npc-paper-dragging {cursor: grabbing;user-select: none;}
+#npc-detail.npc-dossier :is(h3,p,.npc-trait,.npc-note-label) {cursor: text;}
 html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-preview {
   grid-template-columns: minmax(118px, min(19%, 210px)) minmax(0,1fr);
   align-items: start;
@@ -2272,7 +2221,7 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   right: 8px;
   width: 8px;
   height: 19px;
-  transform: rotate(13deg);
+  transform: rotate(13.08deg);
   border: 1px solid var(--muted);
   border-radius: 6px;
   pointer-events: none;
@@ -2311,7 +2260,7 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
 }
 html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-note {
   border: 0;
-  padding: 8px 9px;
+  padding: 12px;
   border-radius: 2px 5px 5px 2px;
   background: var(--bluepaper);
 }
@@ -2330,7 +2279,7 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
 html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page-npc .site-shell #npc-detail.npc-dossier .npc-note p {padding: 0;}
 @media (max-width: 700px) {
   html.cr-responsive-route .page-npc .site-shell .npc-reader-browser {
-    grid-template-columns: 36px minmax(0,1fr) 36px;
+    grid-template-columns: 40px minmax(0,1fr) 40px;
     row-gap: 9px;
     margin-inline: -12px;
   }
@@ -2366,7 +2315,7 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   .npc-reader-browser .npc-step {grid-row:2;}
   .npc-reader-browser .npc-step-previous {grid-column:1;}
   .npc-reader-browser .npc-step-next {grid-column:3;}
-  html.cr-responsive-route .page-npc .site-shell #npc-detail.npc-dossier {padding:12px;}
+  html.cr-responsive-route .page-npc .site-shell #npc-detail.npc-dossier {padding:15px 12px 12px;}
   html.cr-responsive-route .page-npc .site-shell #npc-detail.npc-dossier .npc-preview {
     display: block;
     width: 100%;
@@ -2434,5 +2383,96 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   .npc-swipe-sheet {padding:12px;}
 }
 
-.page-guide .site-shell #guide-panel .settings-path > .site-settings-label{position:relative}
-.site-settings-label > .site-settings-folder-icon{position:absolute;left:.42em;top:50%;width:1em;height:1em;transform:translateY(-50%);pointer-events:none}
+/* 채린에만 있는 요소 */
+html.cr-frame-shell .site-shell > .cr-delight-ribbon { position: fixed; z-index: 110; inset: 0 0 auto; width: auto; }
+html.cr-frame-shell .site-shell > .cr-delight-ribbon + header { margin-top: 8px; }
+@media(min-width:1200px) {
+  html.cr-frame-shell dialog.cr-opening-preview { width:min(960px,calc(100vw - 64px));max-width:calc(100vw - 64px); }
+  html.cr-frame-shell .cr-opening-preview .cr-opening-preview-prose { max-width:48em;margin-inline:auto; }
+}
+.page-index .site-shell #profile-panel .profile-detail--0 .profile-fact:last-child { grid-column:1/-1; }
+.page-starts .site-shell #opening-list .cr-opening-preview-button { font-family: inherit; font-size: var(--secondary-action-size); font-weight: 500; line-height: var(--secondary-action-line-height); letter-spacing: normal; }
+.page-starts .site-shell #opening-list .cr-opening-preview-button { min-inline-size: 54px; }
+:where(body:not(.page-guide), body:has(#status[data-status-heading-peers])) .cr-image-close { border-color: var(--blue); }
+@media (max-width: 700px) {
+  :where(body:not(.page-guide), body:has(#status[data-status-heading-peers])) .cr-opening-preview-close::before { border-color: var(--pink); }
+}
+.site-shell :is(
+  header > .brand,
+  header > nav[aria-label] > a,
+  footer > a,
+  .character-switcher > summary,
+  .character-switch-row[href],
+  .cr-sound-toggle,
+  #door-open,
+  .platform-option,
+  .intro-toggle,
+  #profile-tabs button,
+  #record-list > .record-toggle,
+  .arrival-note > summary,
+  .scene-feature .read-scene,
+  .scene-picker .scene-choice,
+  .cr-opening-preview-button,
+  #guide-tabs .guide-nav-items button,
+  .settings-platforms button,
+  .copy-card .copy-button,
+  a.guide-external-row,
+  a.guide-inline-link,
+  a.guide-link,
+  .status-reference > summary,
+  .guide-disclosure > summary,
+  .guide-table-disclosure > summary,
+  .player-controls button,
+  .player-controls a#track-link,
+  #track-mute,
+  #track-list .track-button
+), .cr-opening-preview-close, .cr-image-close { transition: background-color 158ms ease, border-color 158ms ease, color 158ms ease, box-shadow 158ms ease, transform 158ms ease, text-decoration-color 158ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .page-starts .site-shell #opening-list .cr-opening-preview-button:not(:disabled):hover { background: var(--pink); border-color: #FAD461; color: var(--ink); box-shadow: 3px 3px 0 var(--blue); }
+  .cr-opening-preview-close:not(:disabled):hover, .cr-image-close:not(:disabled):hover { --opening-close-fill: var(--pink); background: var(--pink); border-color: #FAD461; color: var(--ink); }
+  .site-shell > header .cr-sound-toggle:not(:disabled):hover { background: var(--blue); border-color: #75BAE6; color: var(--ink); }
+}
+.page-starts .site-shell #opening-list .cr-opening-preview-button:not(:disabled):is(:active, [data-cr-press="true"]) { background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%); border-color: var(--ink); color: var(--ink); box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .223); }
+.cr-opening-preview-close:not(:disabled):is(:active, [data-cr-press="true"]), .cr-image-close:not(:disabled):is(:active, [data-cr-press="true"], .is-pressed) { --opening-close-fill: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%); background: color-mix(in srgb, var(--pink) 82%, var(--ink) 14%); border-color: var(--ink); color: var(--ink); box-shadow: inset 1.5px 1.5px 0 rgba(11, 10, 13, .241); }
+.site-shell > header .cr-sound-toggle:not(:disabled):is(:active, [data-cr-press="true"]) { background: color-mix(in srgb, var(--blue) 80%, var(--ink) 14%); border-color: var(--ink); color: var(--ink); box-shadow: inset 1px 1px 0 rgba(11, 10, 13, .223); }
+.cr-taskbar { display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 8px;background:var(--pinkpaper);border:1px solid var(--edge);font-size:12px;font-variant-numeric:tabular-nums; }
+.cr-taskbar-status { display:flex;gap:8px;align-items:center; }
+.cr-taskbar-status span+span::before { content:'·';margin-inline-end:8px; }
+.cr-taskbar .cr-light-toggle { display:flex;gap:4px;align-items:center;min-height:32px;padding:4px 8px;border-radius:0;background:var(--white); }
+.cr-light-label { color:var(--muted);margin-inline-end:4px; }
+.cr-light-toggle:not([aria-pressed=true]) .cr-light-day, .cr-light-toggle[aria-pressed=true] .cr-light-night { font-weight:700;text-decoration:underline;text-underline-offset:3px; }
+.cr-property-label { font-size:12px;line-height:1.4;margin-inline-end:8px;padding:4px;background:var(--bluepaper);border:0; }
+.page-index .cr-night-note { position:absolute;inset:auto 12px 12px auto;z-index:3;display:grid;gap:4px;width:min(220px,44%);padding:8px 12px;background:var(--pinkpaper);border:1px solid var(--edge);color:var(--ink);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity 239ms ease,transform 239ms ease;pointer-events:none; }
+[data-mode=honest] .page-index .cr-night-note { visibility:visible;opacity:1;transform:none; }
+.world-cue-directory { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-content:start;padding:8px;background:var(--bluepaper);border:1px solid var(--blue); }
+.world-cue-file { display:flex;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;border:0;border-radius:0;background:transparent;padding:8px;overflow-wrap:anywhere;word-break:keep-all; }
+.world-cue-file[aria-pressed=true] { background:var(--pinkpaper);box-shadow:inset 2px 0 var(--pink); }
+.world-cue-file:focus-visible { outline:2px solid var(--ink);outline-offset:-2px; }
+.world-cue-icon { width:16px;height:20px;flex:none;border:1px solid var(--ink);background:var(--white);clip-path:polygon(0 0,70% 0,100% 25%,100% 100%,0 100%); }
+.world-cue-preview { display:grid;padding:8px 12px;background:var(--white);border:1px solid var(--blue);min-width:0; }
+.page-world #world-content .world-cue-title { margin:0 0 4px;padding:4px 0;background:var(--white);color:var(--ink);font-size:var(--detail-title,19px);line-height:1.35; }
+.page-starts .scene-browser .scene-media { position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--bluepaper); }
+.page-starts .scene-media-layer { position:absolute;inset:0;opacity:1;transition:opacity 217ms ease; }
+.page-starts .scene-media-layer[aria-hidden=true] { opacity:0;pointer-events:none; }
+.page-starts .scene-browser .scene-media-layer .scene-image { position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center; }
+.page-starts .scene-browser .scene-media-layer .scene-image[hidden] { display:none; }
+.page-starts .scene-media-placeholder { display:grid;place-content:center;gap:4px;position:absolute;inset:0;background:linear-gradient(120deg,var(--bluepaper),var(--pinkpaper));text-align:center;color:var(--ink); }
+.page-starts .scene-media-placeholder small { font-size:12px; }
+@media(max-width:700px) {
+  .cr-taskbar { display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:12px;gap:4px; }
+  .cr-taskbar-status { display:grid;gap:0;line-height:1.4; }
+  .cr-taskbar-status span+span::before { content:none; }
+  .cr-taskbar .cr-light-toggle { min-height:44px;gap:4px;padding-inline:4px;white-space:nowrap; }
+  .page-index .cr-night-note { width:min(220px,68%);font-size:12px;inset:auto 8px 8px auto; }
+  .world-cue-file { font-size:14px; }
+  .world-file-toggle { display:flex;justify-content:space-between;align-items:center;gap:8px;flex:1;min-width:0;min-height:44px;padding:4px 8px;text-align:left;border-radius:0;background:var(--bluepaper);border:1px solid var(--blue);font-weight:700; }
+  .world-file-toggle::after { content:'▸';flex:none; }
+  .world-file-toggle[aria-expanded=true]::after { content:'▾'; }
+  .page-world .world-file-group > h4:has(.world-group-toggle) { display:flex;align-items:center;gap:4px;padding:4px; }
+  .world-group-toggle { border:0;background:var(--white); }
+}
+@media(max-width:430px) {
+  .page-index .cr-night-note { top:calc(var(--cr-hero-photo-bottom,0px) - 8px);bottom:auto;right:8px;width:min(188px,56%);transform:translateY(calc(-100% + 8px)); }
+  [data-mode=honest] .page-index .cr-night-note { transform:translateY(-100%); }
+}
+

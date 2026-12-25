@@ -1,9 +1,9 @@
 /* The header belongs to one document; only the content frame navigates. */
 (() => {
   'use strict';
-  const version = '20261102-nav-start';
+  const version = '20261220-exe-r16';
   const names = ['index.html', 'world.html', 'starts.html', 'npc.html', 'guide.html', 'guide-nody.html', 'music.html'];
-  const labels = ['소개·프로필', '세계관', '도입부', '주변 인물', '이용 가이드', '이용 가이드', '플레이리스트'];
+  const labels = ['소개 · 프로필', '세계관', '도입부', '주변 인물', '이용 가이드', '이용 가이드', '플레이리스트'];
   const base = new URL('./', location.href);
   const contentMode = window.parent !== window && new URL(location.href).searchParams.get('frame') === '1';
   window.CR_FRAME_CONTENT = contentMode;
@@ -77,9 +77,13 @@
     document.documentElement.style.setProperty('--cr-content-gutter', (measure.offsetWidth - measure.clientWidth) + 'px');
     measure.remove();
     const pageMenu = shell.querySelector(':scope>header>nav[aria-label="페이지 메뉴"]');
+    let revealMenuSelection = () => {};
     if (pageMenu) {
       const header = pageMenu.parentElement, mobileMenu = matchMedia('(max-width:700px)');
       const originalTabindex = pageMenu.getAttribute('tabindex');
+      const minimumCell = 87, arrowWidth = 34, gap = 4;
+      const items = [...pageMenu.children];
+      let columns = items.length, cellStep = 0, paged = false;
       if (!pageMenu.id) pageMenu.id = 'cr-page-menu';
       const arrows = [-1, 1].map(direction => {
         const button = document.createElement('button');
@@ -93,37 +97,73 @@
       pageMenu.before(arrows[0]); pageMenu.after(arrows[1]);
       const maxMenuScroll = () => Math.max(0, pageMenu.scrollWidth - pageMenu.clientWidth);
       function refreshMenu() {
-        const mobile = mobileMenu.matches, position = Math.max(0, pageMenu.scrollLeft);
-        arrows[0].disabled = !mobile || position <= 2;
-        arrows[1].disabled = !mobile || position >= maxMenuScroll() - 2;
-        if (mobile) pageMenu.tabIndex = 0;
+        const position = Math.max(0, pageMenu.scrollLeft);
+        arrows[0].disabled = !paged || position <= 2;
+        arrows[1].disabled = !paged || position >= maxMenuScroll() - 2;
+        if (paged) pageMenu.tabIndex = 0;
         else if (originalTabindex === null) pageMenu.removeAttribute('tabindex');
         else pageMenu.setAttribute('tabindex', originalTabindex);
         header.style.setProperty('--cr-menu-top', pageMenu.offsetTop + 'px');
         header.style.setProperty('--cr-menu-height', pageMenu.getBoundingClientRect().height + 'px');
       }
+      function scrollToCell(index, glide = false) {
+        if (!paged || !cellStep) return;
+        const left = Math.max(0, Math.min(maxMenuScroll(), index * cellStep));
+        if (glide) window.pageGlide(pageMenu, { left }); else { window.pageGlide?.stop(pageMenu); pageMenu.scrollTo({ left, behavior: 'instant' }); }
+        refreshMenu();
+      }
       function moveMenu(direction) {
-        const items = [...pageMenu.children], origin = items[0]?.getBoundingClientRect().left;
-        if (origin === undefined) return;
-        const positions = items.map(item => item.getBoundingClientRect().left - origin);
-        const position = Math.max(0, pageMenu.scrollLeft);
-        const target = direction > 0 ? positions.find(value => value > position + 2) : positions.reverse().find(value => value < position - 2);
-        pageMenu.scrollTo({ left: Math.max(0, Math.min(maxMenuScroll(), target ?? (direction > 0 ? maxMenuScroll() : 0))), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        if (!paged || !cellStep) return;
+        const first = Math.round(Math.max(0, pageMenu.scrollLeft) / cellStep);
+        scrollToCell(first + direction * columns, true);
+      }
+      revealMenuSelection = () => {
+        const selected = items.findIndex(item => item.getAttribute('aria-current') === 'page');
+        if (selected >= 0) scrollToCell(Math.floor(selected / columns) * columns);
+      };
+      function layoutMenu() {
+        const needed = items.reduce((total, item) => {
+          const range = document.createRange(); range.selectNodeContents(item);
+          const style = getComputedStyle(item), number = key => parseFloat(style[key]) || 0;
+          return total + Math.max(44, range.getBoundingClientRect().width + number('paddingLeft') + number('paddingRight') + number('borderLeftWidth') + number('borderRightWidth'));
+        }, gap * Math.max(0, items.length - 1));
+        const headerStyle = getComputedStyle(header);
+        const available = header.clientWidth - (parseFloat(headerStyle.paddingLeft) || 0) - (parseFloat(headerStyle.paddingRight) || 0);
+        const nextPaged = mobileMenu.matches && needed > available + 1;
+        const previousPaged = paged, previousColumns = columns;
+        paged = nextPaged;
+        header.classList.toggle('is-menu-paged', paged);
+        if (paged) {
+          const availableRail = Math.max(0, available - arrowWidth * 2);
+          const rail = pageMenu.clientWidth || availableRail;
+          columns = Math.max(1, Math.min(items.length, Math.floor((rail + gap) / (minimumCell + gap))));
+          const cell = (rail - gap * (columns - 1)) / columns;
+          cellStep = cell + gap;
+          const value = cell.toFixed(4) + 'px';
+          if (pageMenu.style.getPropertyValue('--menu-cell-width') !== value) pageMenu.style.setProperty('--menu-cell-width', value);
+          if (previousPaged !== paged || previousColumns !== columns) revealMenuSelection();
+        } else {
+          columns = items.length;
+          cellStep = 0;
+          pageMenu.style.removeProperty('--menu-cell-width');
+          pageMenu.scrollLeft = 0;
+        }
+        refreshMenu();
       }
       pageMenu.addEventListener('scroll', refreshMenu, { passive: true });
       pageMenu.addEventListener('keydown', event => {
-        if (!mobileMenu.matches || event.target !== pageMenu || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (!paged || event.target !== pageMenu || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
           event.preventDefault(); moveMenu(event.key === 'ArrowLeft' ? -1 : 1);
         } else if (event.key === 'Home' || event.key === 'End') {
-          event.preventDefault(); pageMenu.scrollLeft = event.key === 'Home' ? 0 : maxMenuScroll(); refreshMenu();
+          event.preventDefault(); scrollToCell(event.key === 'Home' ? 0 : items.length - 1);
         }
       });
-      const menuResize = new ResizeObserver(refreshMenu);
+      const menuResize = new ResizeObserver(layoutMenu);
       menuResize.observe(pageMenu); menuResize.observe(header);
-      mobileMenu.addEventListener('change', refreshMenu);
-      document.fonts?.ready.then(refreshMenu);
-      refreshMenu();
+      mobileMenu.addEventListener('change', layoutMenu);
+      document.fonts?.ready.then(() => { layoutMenu(); revealMenuSelection(); });
+      layoutMenu();
     }
     let contentFrame = null, musicFrame = null, activeFrame = null;
     let pendingFrame = null, leavingFrame = null, entrance = null;
@@ -154,6 +194,9 @@
         if (new URL(link.href).pathname.endsWith('/' + menuFile)) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
+      revealMenuSelection();
+      requestAnimationFrame(revealMenuSelection);
+      document.fonts?.ready.then(revealMenuSelection);
       document.title = (labels[names.indexOf(file)] || '채린 소개') + ' · 윤채린.exe';
     };
     function retire(view) {
@@ -201,6 +244,7 @@
         if (previous !== view) retire(previous);
         return;
       }
+      window.CRMenuSound?.emit('page');
       // Keep the previous document until ready, then reveal only the new window.
       leavingFrame = previous;
       previous.hidden = true;
@@ -210,7 +254,7 @@
       entrance = view.animate([
         { opacity: .35, transform: 'translateY(7px) scale(.992)' },
         { opacity: 1, transform: 'translateY(0) scale(1)' }
-      ], { duration: 80, easing: 'cubic-bezier(.16,1,.3,1)' });
+      ], { duration: 80, easing: 'cubic-bezier(.163,1,.301,1)' });
       entrance.id = 'cr-window-switch';
       const running = entrance;
       running.finished.then(() => {
@@ -269,6 +313,66 @@
       if (!fromHistory) record(next);
       display(next, home);
     }
+    function warmDestinations() {
+      if (!['http:', 'https:'].includes(location.protocol)) return;
+      // Only fetch resources. The visible route still owns its iframe and player.
+      const dependencies = {
+        'index.html': ["profile-detail-v2.css?v=20261023p"],
+        'world.html': [],
+        'npc.html': ["npc-extra-v2.css?v=20261226-mark","npc-details.js?v=20261028-npc-restored"],
+        'guide.html': ["guide-extra-v2.css?v=20261226-mark","statepop.html?v=20261220-exe-jsx","statepop-nody.html?v=20261220-exe-jsx","statepop.bundle.js?v=20261220-exe-jsx","statepop-nody.bundle.js?v=20261220-exe-jsx"],
+        'starts.html': ["intro.html?v=20261220-exe-jsx","intro.bundle.js?v=20261220-exe-jsx"],
+        'music.html': ["music-player.css?v=20261226-mark","youtube-engine.js?v=20261024c","music-player.js?v=20261029-playlist-art"]
+      };
+      const artwork = {
+        'index.html': ["https://cdn.imgchest.com/files/18bcb60618df.png","https://cdn.imgchest.com/files/95e47198d43b.png"],
+        'world.html': ["https://cdn.imgchest.com/files/847d11350c11.png","https://cdn.imgchest.com/files/a60f4bd4cc6b.png"],
+        'npc.html': ["https://cdn.imgchest.com/files/d0bc8a14cf61.png"],
+        'starts.html': ["https://cdn.imgchest.com/files/a6a7711dd3ab.png"],
+        'music.html': ["cassette-cr.svg?v=20261226-clean"]
+      };
+      const prefetches = new Set();
+      const images = new Set();
+      const prefetch = href => {
+        const url = new URL(href, base).href;
+        if (prefetches.has(url)) return;
+        prefetches.add(url);
+        const hint = document.createElement('link');
+        hint.rel = 'prefetch';
+        hint.href = url;
+        hint.fetchPriority = 'low';
+        document.head.append(hint);
+      };
+      const activeName = active.pathname.split('/').pop();
+      prefetches.add(embedded(active));
+      const connection = navigator.connection;
+      if (connection?.saveData) return;
+      const destinations = [activeName, ...names.filter(name => name !== activeName)];
+      const warmRoute = name => {
+        prefetch(embedded(route(name)));
+        for (const href of dependencies[name] || []) prefetch(href);
+        if (name !== 'index.html' || activeName !== name) {
+          for (const href of artwork[name] || []) {
+            const url = new URL(href, base).href;
+            if (images.has(url)) continue;
+            images.add(url);
+            const image = new Image();
+            image.decoding = 'async';
+            image.fetchPriority = 'low';
+            image.src = url;
+          }
+        }
+      };
+      const queue = () => {
+        const name = destinations.shift();
+        if (!name) return;
+        const run = () => { warmRoute(name); queue(); };
+        if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 750 });
+        else setTimeout(run, 50);
+      };
+      [500, 700, 800].forEach(weight => document.fonts?.load(weight + ' 1em PayboocFont', '소개 세계관 이용 가이드 ABC 123').catch(() => {}));
+      queue();
+    }
     updateHeader(active);
     record(active, true);
     addEventListener('message', event => {
@@ -290,8 +394,14 @@
       navigate(next.href, false, link.classList.contains('brand'));
     });
     addEventListener('popstate', event => navigate(event.state?.crRoute || location.href, true));
+    // 큰 모니터에서는 메뉴와 본문을 같은 비율로 키운다. 1600px까지는 그대로, 3840px에서 1.5배다.
+    // 확대된 상자의 좌표는 브라우저마다 다르게 나와서, 확대하지 않은 표지로 메뉴의 아래 끝을 잰다.
+    const foot = document.createElement('div');
+    shell.after(foot);
     const size = () => {
-      document.documentElement.style.setProperty('--cr-chrome-height', Math.ceil(shell.getBoundingClientRect().bottom) + 'px');
+      const style = document.documentElement.style;
+      style.setProperty('--big', Math.min(1.5, Math.max(1, 1 + (innerWidth - 1600) / 4480)).toFixed(4));
+      style.setProperty('--cr-chrome-height', Math.ceil(foot.getBoundingClientRect().top) + 'px');
       requestAnimationFrame(() => activeFrame?.contentWindow?.CRSyncLayout?.());
     };
     const observer = new ResizeObserver(size);
@@ -300,6 +410,7 @@
     document.fonts?.ready.then(size);
     size();
     display(active);
+    warmDestinations();
   });
 })();
 
@@ -311,10 +422,11 @@
     if (!main || !window.IntersectionObserver || !Element.prototype.animate) return;
 
     const observed = new Map();
-    const seen = (window.parent.CR_CHAPTER_ACCENTS ||= new Set());
+    let seen = new Set();
+    try { seen = (window.parent.CR_CHAPTER_ACCENTS ||= seen); } catch { /* Local file frames keep their own record. */ }
     const groups = [["rule",".page-masthead, .section-heading"],["label",".page-masthead > span, .section-heading > span, .window-caption"]];
     const routeKey = () => location.pathname;
-    const ease = 'cubic-bezier(.22,.61,.36,1)';
+    const ease = 'cubic-bezier(.222,.613,.361,1)';
 
     function play(element, frames, duration, delay, kind) {
       if (document.hidden) return;

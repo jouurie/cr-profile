@@ -23,6 +23,20 @@
   }
   if (!window.CR_FRAME_CONTENT) return;
 
+  const hero = document.querySelector('.page-index .scene');
+  if (hero) {
+    const note = document.createElement('aside');
+    note.className = 'cr-night-note';
+    note.innerHTML = '<strong>비워 둔 자리.txt</strong><span>…네 자리라고 한 적은 없어. 그냥 거기 앉아.</span>';
+    hero.append(note);
+    const scenePhoto = hero.querySelector(':scope > img');
+    if (scenePhoto) {
+      const alignNote = () => hero.style.setProperty('--cr-hero-photo-bottom', scenePhoto.offsetTop + scenePhoto.offsetHeight + 'px');
+      new ResizeObserver(alignNote).observe(scenePhoto);
+      alignNote();
+    }
+  }
+
   const directory = document.querySelector('#npc-list');
   const person = document.querySelector('#npc-detail');
   let portrait, observer;

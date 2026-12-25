@@ -1,0 +1,108 @@
+/* 채린에만 있는 기능의 모양: 밤 조명, 기록 뒤집기, 장면 표시, 음량 막대, 사진 확대 표시.
+   색은 ChaerinStatus 상태창과 같은 파랑과 노랑이고, 페이지 배치는 이결과 같은 공용 파일이 정한다. */
+:root[data-character="chaerin"] {
+  --exe-bg: #fff8f2; --exe-surface: #fff; --exe-title-a: #75bae6; --exe-title-b: #fad461;
+  --exe-ink: #0b0a0d; --exe-muted: #5e656e; --exe-accent: #2f7fb3; --exe-focus: #2f7fb3;
+  --exe-tint: #eef6fc; --exe-list-tint: #f7fbfe; --exe-tint-alt: #fff7e2; --exe-edge: #75bae6;
+  color-scheme: light;
+}
+/* 밤 조명 */
+.page-index .scene { isolation: isolate; }
+.page-index .scene::after { content: ""; position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; transition: opacity 239ms ease; }
+:root[data-character="chaerin"][data-mode="honest"] {
+  --exe-bg: #141b2e; --exe-surface: #1d2640; --exe-title-a: #2f6690; --exe-title-b: #8a7228;
+  --exe-ink: #eef4fb; --exe-muted: #b3c1d6; --exe-accent: #fad461; --exe-focus: #fad461;
+  --exe-tint: #24345a; --exe-list-tint: #1f2b4a; --exe-tint-alt: #4a4122; --exe-edge: #4c81ab;
+  --bg: var(--exe-bg); --ink: var(--exe-ink); --muted: var(--exe-muted); --edge: var(--exe-edge); --white: var(--exe-surface);
+  --blue: var(--exe-title-a); --pink: var(--exe-title-b); --bluepaper: var(--exe-tint); --pinkpaper: var(--exe-tint-alt);
+  color-scheme: dark;
+}
+:root[data-mode="honest"] body.exe-desktop-stage { background-color: var(--exe-bg); color: var(--exe-ink); }
+body.exe-desktop-stage::after { content: ""; position: fixed; inset: 0; z-index: 2; opacity: 0; pointer-events: none; transition: opacity 239ms ease; }
+.records-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.site-shell #intro .scene .hero-copy { z-index: 2; }
+:root[data-mode="honest"] body.exe-desktop-stage::after { opacity: 1; background: radial-gradient(circle at 72% 28%, rgb(255 196 136 / .055), transparent 55%); }
+.exe-taskbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px; min-height: 40px; margin-bottom: 4px; background: var(--exe-surface); border: 1px solid var(--exe-edge); color: var(--exe-ink); }
+.exe-system, .exe-tray-status { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exe-system { color: var(--exe-muted); }
+.exe-mode-toggle, .exe-records-toggle { border: 0; border-radius: 99px; min-height: 44px; padding: 8px 12px; color: var(--exe-ink); background: var(--exe-tint); font: inherit; }
+.exe-mode-toggle { min-height: 32px; font-weight: 700; white-space: nowrap; }
+.exe-mode-toggle[aria-pressed="true"], .exe-records-toggle[aria-pressed="true"], .exe-file-chip[aria-selected="true"] { background: var(--exe-tint-alt); border-color: var(--exe-accent); }
+.exe-file-chip { border: 0; }
+.exe-file-chip[aria-selected="true"] { outline: 1px solid var(--exe-accent); outline-offset: -1px; }
+.exe-mode-toggle:focus-visible, .exe-records-toggle:focus-visible, .exe-file-chip:focus-visible, .exe-scene-pin:focus-visible { outline: 2px solid var(--exe-focus); outline-offset: 2px; }
+.exe-file-chip:hover, .exe-mode-toggle:hover, .exe-records-toggle:hover { color: var(--exe-ink); background: var(--exe-tint-alt); }
+:root:is([data-mode="honest"]) .site-shell #profile-panel .profile-detail, :root:is([data-mode="honest"]) .site-shell #profile-panel .profile-detail-line { color: var(--exe-ink); }
+:root[data-mode="honest"] .site-shell #profile-panel .profile-detail-line { color: var(--exe-ink); background: var(--exe-surface); border-color: var(--exe-edge); }
+:root[data-mode="honest"] .site-shell #profile-panel .profile-detail-title { color: var(--exe-ink); }
+:root:is([data-mode="honest"]) .site-shell #guide-panel .guide-card:has(> h3 + :not(:empty)) { background: var(--exe-surface); color: var(--exe-ink); }
+.exe-records-toggle { min-height: 44px; }
+.exe-note-stack { display: grid; gap: 4px; padding: 8px 0; color: var(--exe-ink); margin-top: 8px; font-size: 14.5px; line-height: 1.6; }
+.exe-note-stack > * { margin: 0; }
+.exe-secret-note, .exe-tsundere-memo { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--exe-focus); opacity: 0; visibility: hidden; transition: opacity 239ms ease; }
+.exe-tsundere-memo { font-weight: 500; background: var(--exe-tint-alt); border-radius: 4px 22px 22px 22px; padding: 12px; }
+.exe-surface-note { transition: opacity 239ms ease; }
+:root[data-mode="honest"] .exe-tsundere-memo { opacity: 1; visibility: visible; }
+.exe-scene-pins { position: absolute; inset: 0; z-index: 4; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 239ms ease; }
+:root:is([data-mode="honest"]) .exe-scene-pins { opacity: 1; visibility: visible; }
+.exe-scene-pin { position: absolute; top: var(--pin-y); left: var(--pin-x); transform: translate(-50%, -50%); border: 1px solid var(--exe-accent); border-radius: 0; background: var(--exe-surface); color: var(--exe-ink); min-width: 44px; min-height: 44px; padding: 4px 8px; pointer-events: auto; font-size: 12px; white-space: nowrap; }
+.exe-pin-note { position: absolute; inset-inline-end: 0; inset-block-start: 100%; z-index: 5; display: none; width: max-content; max-width: min(220px, 48vw); white-space: normal; background: var(--exe-surface); color: var(--exe-ink); border: 1px solid var(--exe-edge); padding: 8px; word-break: keep-all; line-height: 1.5; }
+.exe-scene-pin[aria-expanded="true"] { z-index: 6; }
+.exe-scene-pin[aria-expanded="true"] .exe-pin-note { display: block; }
+:root[data-character][data-mode="honest"] .page-index .scene::after { background: var(--exe-bg); inset: 0 0 auto; height: var(--exe-photo-bottom, 100%); z-index: 1; }
+:root[data-character][data-mode="honest"] .page-index .scene::after { opacity: .271; }
+:root:is([data-mode="honest"]) .page-index .scene .hero-copy :is(h1, p) { color: var(--exe-ink); text-shadow: 0 1px 3px var(--exe-bg); }
+html[data-character] .site-shell :is(.exe-mode-toggle,.exe-records-toggle,.exe-file-chip,.exe-scene-pin) { transition-property: background-color, color, outline-color, opacity, transform; transition-duration: 158ms; transition-delay: 0ms; }
+.exe-level-meter { display: flex; grid-column: 1 / -1; justify-content: center; align-items: end; align-self: center; gap: 4px; height: 24px; margin: 4px auto; padding: 4px; color: var(--exe-focus); }
+.exe-level-meter span { display: block; width: 4px; height: 16px; transform: scaleY(.2); transform-origin: bottom; background: currentColor; }
+.exe-level-meter.is-playing span { animation: exe-level 640ms var(--beat-delay) ease-in-out infinite alternate; }
+@keyframes exe-level { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@media (max-width: 700px) {
+  .exe-taskbar { flex-wrap: wrap; justify-content: space-between; }
+  .exe-system { display: none; }
+  .exe-tray-status { font-size: 12px; }
+  .exe-mode-toggle, .exe-records-toggle, .exe-scene-pin { min-height: 44px; }
+}
+html[data-character] .site-shell .exe-surface-note { font-size: 14.5px; line-height: 1.6; }
+html[data-character] body.exe-desktop-stage .site-shell :is(.intro-panel p,.exe-surface-note,.exe-path > p) { font-weight: 500; line-height: 1.6; }
+@media (max-width: 460px) {
+  .exe-taskbar { gap: 4px; }
+  .exe-tray-status { white-space: normal; }
+  .exe-scene-pins { position: relative; display: flex; flex-wrap: wrap; gap: 4px; background: var(--exe-surface); padding: 4px; }
+  .exe-scene-pin { position: relative; top: auto; left: auto; transform: none; flex: 1 1 0; }
+  .exe-pin-note { inset-inline: 0 auto; inset-block: auto 100%; }
+  .exe-scene-pin:last-child .exe-pin-note { inset-inline: auto 0; }
+}
+
+html[data-character] body.exe-desktop-stage .site-shell :is(.exe-file-chip,#profile-tabs button) { padding-inline: 8px; }
+html[data-character] body.exe-desktop-stage .site-shell :is(.exe-mode-toggle,.exe-file-chip) { font-size: 14.5px; }
+@media (max-width: 1199px) {
+  html[data-character] body.exe-desktop-stage .site-shell :is(.record-phrase,.exe-records-toggle) { font-size: 12px; }
+}
+@media (min-width: 701px) and (max-width: 1199px) {
+  html[data-character="chaerin"]:not([data-mode="honest"]) body.page-index .site-shell #intro .hero-copy h1 { display: inline-block; width: fit-content; max-width: 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 .15em; background: var(--exe-surface); border: 0; border-radius: 0; box-shadow: none; }
+}
+html[data-character] body.exe-desktop-stage .site-shell .exe-note-stack, html[data-character="chaerin"] body.exe-desktop-stage .site-shell .exe-properties > .cr-property-label { padding: 12px; }
+@media (min-width: 1200px) {
+  html[data-character] body.exe-desktop-stage .site-shell #profile :is(.record-phrase,.exe-records-toggle,.arrival-note > summary) { font-size: 14.5px; }
+}
+html[data-character] body.exe-desktop-stage .site-shell :is(.exe-tray-status,.exe-segmented-text) { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px; min-width: 0; max-width: 100%; white-space: normal; }
+html[data-character] body.exe-desktop-stage .site-shell :is(.exe-tray-status,.exe-segmented-text) > .exe-segment { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+@media (min-width:431px) {
+  html[data-character="chaerin"][data-mode="honest"] body.exe-desktop-stage .site-shell #intro .scene .hero-copy h1 { color:var(--exe-ink); background:none; text-shadow:0 0 6px #141b2e,0 0 18px #141b2e,0 2px 0 #141b2e; }
+}
+html[data-character="chaerin"][data-mode="honest"] body.exe-desktop-stage .site-shell #intro .scene .cr-night-note { padding:12px; }
+html[data-character] body.exe-desktop-stage .site-shell .exe-note-stack :is(.exe-surface-note,.exe-secret-note,.exe-tsundere-memo) { font-size:14.5px; font-weight:500; }
+html[data-character] body.exe-desktop-stage .site-shell .exe-scene-pin { display:grid; place-items:center; background:transparent; border:0; box-shadow:none; padding:0; min-height:44px; min-width:44px; }
+.exe-pin-marker { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; font-size:12px; font-weight:500; background:var(--exe-accent); color:var(--exe-surface); }
+.exe-pin-note { padding:12px; }
+.exe-pin-label { display:block; margin-block-end:4px; font-weight:500; }
+.exe-disclosure-indicator { width:12px; height:12px; flex:none; display:inline-block; margin-inline-end:4px; vertical-align:middle; stroke:currentColor; fill:none; }
+.npc-directory-toggle[aria-expanded="true"] .exe-disclosure-indicator, .arrival-note[open] > summary .exe-disclosure-indicator { transform:rotate(90deg); }
+.exe-zoom-anchor { position:relative; }
+.exe-zoom-indicator { display:grid; place-items:center; position:absolute; z-index:2; width:22px; height:22px; pointer-events:none; color:var(--exe-ink); background:var(--exe-surface); }
+.exe-zoom-indicator[hidden] { display:none; }
+.exe-zoom-indicator svg { width:16px; height:16px; display:block; fill:none; stroke:currentColor; stroke-width:1.6; pointer-events:none; }
+html[data-character="chaerin"][data-mode="honest"] body.exe-desktop-stage .site-shell #intro :is(.cr-night-note,.cr-night-note strong,.cr-night-note span) { font-size:14.5px; font-weight:500; }
+html[data-character="chaerin"] body.exe-desktop-stage.page-music .site-shell #playlist .player :is(.cr-cd-deck,.exe-level-meter,.player-controls,.track-volume) { justify-self:center; }
+.page-starts .scene-media-layer.is-loaded > .scene-media-placeholder { display: none; }

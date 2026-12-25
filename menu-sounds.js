@@ -1,4 +1,4 @@
-/* Short synthesized mechanical clicks. The persistent outer frame owns both audio voices. */
+/* The persistent outer frame owns the synthesized UI and page-change voices. */
 (() => {
   'use strict';
   const inContent = window.CR_FRAME_CONTENT === true;
@@ -11,8 +11,9 @@
     let enabled = true, unlocked = false, lastHoverAt = -Infinity, lastClickAt = -Infinity;
     try { enabled = localStorage.getItem(key) !== 'false'; } catch {}
     const voices = {};
-    for (const [kind, rate, volume] of [['click', 1, .20], ['hover', 1, .09]]) {
-      const audio = new Audio(new URL('ui-menu-' + kind + '.wav?v=20261024c', document.baseURI).href);
+    for (const [kind, rate, volume] of [['click', 1, .20], ['hover', 1, .09], ['page', 1, .18]]) {
+      const filename = kind === 'page' ? 'ui-page-turn.wav?v=20261220-cr' : 'ui-menu-' + kind + '.wav?v=20261024c';
+      const audio = new Audio(new URL(filename, document.baseURI).href);
       audio.preload = 'auto';
       audio.hidden = true;
       audio.setAttribute('aria-hidden', 'true');
@@ -32,9 +33,11 @@
       if (kind === 'hover') {
         if (now - lastHoverAt < 45 || now - lastClickAt < 90) return;
         lastHoverAt = now;
-      } else {
+      } else if (kind === 'click') {
         if (now - lastClickAt < 30) return;
         lastClickAt = now;
+        stop(voices.hover);
+      } else {
         stop(voices.hover);
       }
       const voice = voices[kind];

@@ -29,32 +29,24 @@
     layer.className = 'cr-click-hearts';
     layer.setAttribute('aria-hidden', 'true');
     document.body.append(layer);
-    let last = -Infinity;
     burst = (x, y, fromContent = false) => {
       if (document.hidden || !Number.isFinite(x) || !Number.isFinite(y)) return;
-      const now = performance.now();
-      if (now - last < 100) return;
-      last = now;
       if (fromContent) {
-        const box = (window.CRActiveContentFrame?.() || document.getElementById('cr-content-frame'))?.getBoundingClientRect();
+        const view = window.CRActiveContentFrame?.() || document.getElementById('cr-content-frame'), box = view?.getBoundingClientRect();
         if (!box) return;
-        x += box.left; y += box.top;
+        const big = box.width / view.offsetWidth || 1;
+        x = box.left + x * big; y = box.top + y * big;
       }
-      for (let i = 0; i < 9; i++) {
-        if (layer.childElementCount >= 36) layer.firstElementChild.remove();
-        const particle = document.createElement('span');
-        const angle = i * 137.5 * Math.PI / 180;
-        const distance = 36 + (i % 3) * 15;
-        particle.textContent = ['♥', '✦', '♡', '✧'][i % 4];
-        particle.style.left = x + 'px'; particle.style.top = y + 'px';
-        particle.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
-        particle.style.setProperty('--dy', Math.sin(angle) * distance - 20 + 'px');
-        particle.style.setProperty('--spin', (i % 2 ? 42 : -42) + 'deg');
-        particle.style.setProperty('--tone', ['var(--pink)', 'var(--blue)', 'var(--muted)'][i % 3]);
-        particle.style.setProperty('--size', 16 + i % 3 * 3 + 'px');
-        particle.addEventListener('animationend', () => particle.remove(), { once: true });
-        layer.append(particle);
-      }
+      const particle = document.createElement('span');
+      particle.setAttribute('aria-hidden', 'true');
+      particle.textContent = '♥';
+      particle.style.left = x + 'px'; particle.style.top = y + 'px';
+      let fallbackTimer;
+      const remove = () => { clearTimeout(fallbackTimer); particle.remove(); };
+      particle.addEventListener('animationend', remove, { once: true });
+      particle.addEventListener('animationcancel', remove, { once: true });
+      layer.replaceChildren(particle);
+      fallbackTimer = setTimeout(remove, 320);
     };
     window.CRClickHearts = { burst };
     addEventListener('message', event => {
@@ -67,7 +59,8 @@
   document.addEventListener('click', event => {
     if (!event.isTrusted || !(event.target instanceof Element)) return;
     const control = event.target.closest('button,a[href],summary,[role="button"],[role="tab"]');
-    if (!control || control.matches(':disabled') || control.closest('[aria-disabled="true"],[hidden],[inert]')) return;
+    if (!control || control.matches(':disabled') ||
+        control.closest('[aria-disabled="true"],[hidden],[inert],.npc-reader-navigation')) return;
     const box = control.getBoundingClientRect();
     const x = event.detail ? event.clientX : box.left + box.width / 2;
     const y = event.detail ? event.clientY : box.top + box.height / 2;

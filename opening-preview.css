@@ -7,7 +7,7 @@
 .cr-opening-card .cr-opening-photo-button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 .page-starts .cr-opening-card:last-child .cr-opening-photo-button { inset: 0 0 0 auto; width: 39%; height: 100%; }
 .cr-opening-preview { box-sizing: border-box; width: min(770px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; --opening-inset: clamp(20px, 4vw, 36px); padding: 0; border: 1px solid var(--blue); border-radius: 5px; background: var(--bg); color: var(--ink); font: inherit; overflow: hidden; scrollbar-color: var(--pink) var(--bluepaper); }
-.cr-opening-preview::backdrop { background: rgba(11,10,13,.7); }
+.cr-opening-preview::backdrop { background: rgba(11,10,13,.702); }
 .cr-opening-preview[open] { display: flex; flex-direction: column; }
 .cr-opening-preview-head { display: flex; flex: none; align-items: center; gap: 8px; margin: 0; padding: 8px 6px 8px var(--opening-inset); border-bottom: 1px solid var(--blue); }
 .cr-opening-preview-content { min-height: 0; padding: 12px var(--opening-inset) var(--opening-inset); overflow-y: auto; overscroll-behavior: contain; }

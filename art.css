@@ -1,0 +1,561 @@
+/* 채린 사이트의 그림과 모양. 글자 크기 단계는 다른 파일이 정하고, 여기서는 칸 대신 그림과 모양으로 항목을 나눈다. */
+.site-shell { --ga-ink: #0b0a0d; --ga-a: #75bae6; --ga-b: #fad461; --ga-y: #ffe9a8; --ga-w: #fff; --ga-soft-a: #dceefb; --ga-soft-b: #fff1c9; --ga-line: #8ab6d6; --ga-lo-a: #559fd2; --ga-lo-b: #f3bd3c; --ga-out: #c6b28c; --ga-mid: color-mix(in srgb,var(--ga-line) 70%,var(--ga-ink)); --ga-pa: #b9dcf3; --ga-pb: #fde8a8; --ga-py: #fff3d3; --ga-pla: #a2cfec; --ga-plb: #fadc8a; --ga-pt: #4f97c6; }
+.ga { overflow: visible; }
+.ga :is(path,rect,circle,ellipse) { fill: none; stroke: var(--ga-out); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ga .a { fill: url(#ga-a) var(--ga-pa); } .ga .b { fill: url(#ga-b) var(--ga-pb); } .ga .y { fill: url(#ga-y) var(--ga-py); } .ga .w { fill: url(#ga-w) var(--ga-w); } .ga .k { fill: var(--ga-pt); stroke: none; }
+.ga-defs { position: absolute; width: 0; height: 0; }
+.hi-a { stop-color: color-mix(in srgb,var(--ga-pa) 52%,var(--ga-w)); } .mid-a { stop-color: var(--ga-pa); } .lo-a { stop-color: var(--ga-pla); }
+.hi-b { stop-color: color-mix(in srgb,var(--ga-pb) 52%,var(--ga-w)); } .mid-b { stop-color: var(--ga-pb); } .lo-b { stop-color: var(--ga-plb); }
+.hi-y { stop-color: color-mix(in srgb,var(--ga-py) 45%,var(--ga-w)); } .mid-y { stop-color: var(--ga-py); } .lo-y { stop-color: color-mix(in srgb,var(--ga-py) 60%,var(--ga-pb)); }
+.hi-w, .mid-w { stop-color: var(--ga-w); } .lo-w { stop-color: color-mix(in srgb,var(--ga-a) 26%,var(--ga-w)); }
+.ga .fine { stroke-width: 1.1; opacity: .621; } .ga .thin { stroke-width: 1.2; }
+.ga .shade { fill: var(--ga-out); stroke: none; opacity: .163; }
+.ga .far { fill: color-mix(in srgb,var(--ga-a) 30%,var(--ga-w)); stroke: none; } .ga .far2 { fill: color-mix(in srgb,var(--ga-b) 58%,var(--ga-w)); stroke: none; } .ga .pane { fill: var(--ga-w); stroke: none; }
+.ga .sky { fill: color-mix(in srgb,var(--ga-a) 62%,var(--ga-w)); stroke: none; } .ga .paper { stroke: var(--ga-w); stroke-width: 7; opacity: .503; } .ga .skirt { stroke: var(--ga-w); stroke-width: 3; } .ga .wood { fill: color-mix(in srgb,var(--ga-b) 46%,var(--ga-w)); stroke: none; }
+
+/* 긴 화면을 나누는 탭: 선 위에 선 색인표 */
+.site-shell .is-away.is-away.is-away { display: none !important; }
+.ga-tabs { display: flex; align-items: flex-end; gap: 6px; margin: 0 0 28px; border-bottom: 3px solid var(--ga-line); }
+html body .site-shell .ga-tabs.ga-tabs > button[role="tab"] { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; margin: 0 0 -3px; padding: 6px 20px 6px 12px; border: 3px solid transparent; border-bottom-color: var(--ga-line); border-radius: 18px 18px 0 0; background: var(--ga-soft-a); box-shadow: none; color: var(--ga-ink); font-family: inherit; font-size: 16px; font-weight: 500; line-height: 1.4; white-space: nowrap; cursor: pointer; transition: background-color 176ms ease, translate 176ms ease, padding 176ms ease; }
+html body .site-shell .ga-tabs.ga-tabs > button[role="tab"][aria-selected="true"] { padding-block: 10px; border-color: var(--ga-lo-b); border-bottom-color: var(--ga-b); background: var(--ga-b); font-weight: 700; }
+html body .site-shell .ga-tabs.ga-tabs > button[role="tab"]:focus-visible { outline: 3px solid var(--ga-line); outline-offset: 2px; }
+html body.page-guide .site-shell #guide#guide #guide-panel#guide-panel > .ga-tabs { margin-block: 16px 28px; }
+@media (max-width: 700px) { html body.page-guide .site-shell #guide#guide #guide-panel#guide-panel > .ga-tabs { margin-block: 12px 22px; } }
+html body.page-guide .site-shell #guide#guide #guide-panel#guide-panel .is-first { margin-top: 0; }
+html body.page-guide .site-shell #guide#guide #guide-panel > .ga-tabs ~ .guide-settings-group { margin-block-start: 0; }
+html body.page-guide .site-shell #guide#guide #guide-panel > .ga-tabs ~ .guide-settings-group > .is-away + .guide-models { margin-top: 0; }
+.ga-tabs .ga-icon.ga-tab-art { width: 34px; height: 34px; margin: -4px 0; }
+@media (hover: hover) and (pointer: fine) { html body .site-shell .ga-tabs.ga-tabs > button[role="tab"][aria-selected="false"]:hover { background: var(--ga-a); } }
+@media (max-width: 700px) { .ga-tabs { gap: 4px; margin-bottom: 20px; } html body .site-shell .ga-tabs.ga-tabs > button[role="tab"] { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 60px; padding: 6px 2px 5px; border-width: 2px; border-bottom-width: 3px; border-radius: 14px 14px 0 0; font-size: 12.5px; letter-spacing: -.02em; } html body .site-shell .ga-tabs.ga-tabs > button[role="tab"][aria-selected="true"] { padding-block: 9px 6px; } .ga-tabs .ga-icon.ga-tab-art { width: 28px; height: 28px; margin: 0; } }
+.ga .mark { stroke: var(--ga-pt); stroke-width: 3; }
+.ga .rain, .ga .road, .ga .flow { stroke: var(--ga-line); stroke-width: 3; }
+.ga .glow { stroke: none; opacity: .752; }
+.ga .dot { stroke: none; }
+.go { transform-box: view-box; }
+
+/* 제목 선반: 물건들이 제목 줄 위에 서 있다. */
+html body.page-guide .site-shell #guide#guide #guide-panel > .guide-topic-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; min-height: 104px; padding-bottom: 0; border-bottom: 2px solid var(--ga-line); }
+html body.page-guide .site-shell #guide#guide #guide-panel > .guide-topic-heading::after { content: none; }
+.ga-shelf { flex: 0 1 330px; min-width: 0; height: 100px; margin-bottom: -2px; }
+.ga-shelf .go { cursor: pointer; }
+.typed text { fill: var(--ga-ink); font: 700 25px/1 inherit; font-family: inherit; }
+
+/* 엘린·노디 스위치 */
+html body.page-guide .site-shell #guide#guide #guide-panel .settings-platforms { width: fit-content; gap: 0; padding: 4px; border-radius: 99px; background: var(--ga-soft-a); }
+html body.page-guide .site-shell #guide#guide #guide-panel .settings-platforms button { min-width: 88px; border: 0; border-radius: 99px; background: none; box-shadow: none; transition: background-color 196ms ease, scale 196ms cubic-bezier(.303,1.602,.503,1); }
+html body.page-guide .site-shell #guide#guide #guide-panel .settings-platforms button[aria-pressed="true"] { background: var(--ga-b); font-weight: 700; }
+
+/* 묶음: 테두리와 칸을 없애고 그림이 붙은 제목으로 연다. */
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-model-section { overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html body.page-guide .site-shell #guide#guide #guide-panel :is(.guide-model-section,.guide-card:not(.copy-card)) > h3 { display: flex; align-items: flex-end; gap: 10px; margin: 0 0 16px; padding: 0; border: 0; background: none; text-align: left; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-models { gap: 44px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-card:not(.copy-card) { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.ga-icon { flex: none; width: 56px; height: 56px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-head { width: 50px; height: 50px; margin-block: -4px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-table, html body.page-guide .site-shell #guide#guide #guide-panel .guide-table tbody { display: block; width: auto; border: 0; background: none; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-table tr { background: none; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-table :is(th,td) { display: block; width: auto; padding: 0; border: 0; background: none; text-align: left; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-table .guide-table-label { inline-size: auto; max-inline-size: none; }
+
+/* 메뉴판: 이름과 값 사이를 점선이 잇는다. */
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu .guide-table tr { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu .guide-table th { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu .guide-table th::after { content: ""; flex: 1; min-width: 18px; height: 6px; background: radial-gradient(circle,var(--ga-line) 1.6px,#0000 2px) 0 50%/10px 6px repeat-x; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu .guide-table td { display: flex; align-items: center; gap: 10px; text-align: right; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu.guide-reasoning-pairs .guide-table tbody { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,430px),1fr)); gap: 0 56px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-reasoning-pairs .guide-table tr:nth-child(even) > th { border: 0; }
+.ga-toggle { flex: none; width: 42px; height: 24px; }
+.ga-toggle .t-track { fill: var(--ga-w); } .ga-toggle .t-knob { fill: var(--ga-line); transition: transform 298ms cubic-bezier(.303,1.602,.503,1); }
+.ga-toggle.is-on .t-track { fill: var(--ga-b); } .ga-toggle.is-on .t-knob { fill: var(--ga-w); transform: translateX(20px); }
+
+/* 그림이 붙은 항목 */
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tbody { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,440px),1fr)); gap: 22px 44px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tr { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 2px 14px; align-content: start; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tr.ga-wide { grid-column: 1 / -1; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-row { grid-row: 1 / span 2; width: 64px; height: 64px; padding: 5px; border-radius: 58% 42% 48% 52%/50% 56% 44% 50%; background: var(--ga-soft-a); transition: border-radius 397ms ease, rotate 397ms cubic-bezier(.303,1.602,.503,1); }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tr:nth-child(3n+2) .ga-row { background: var(--ga-soft-b); border-radius: 44% 56% 60% 40%/56% 44% 56% 44%; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tr:nth-child(3n) .ga-row { background: color-mix(in srgb,var(--ga-y) 45%,var(--ga-w)); border-radius: 50% 50% 40% 60%/42% 58% 42% 58%; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table :is(th,td) { grid-column: 2; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table th { align-self: end; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-lanes .guide-table tbody { grid-template-columns: minmax(0,1fr); gap: 18px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-lanes .guide-table tr { grid-template-columns: 64px 5.500em minmax(0,1fr); align-items: center; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-lanes .ga-row { grid-row: 1; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-lanes .guide-table th { grid-column: 2; align-self: center; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-lanes .guide-table td { grid-column: 3; }
+html body.page-guide .site-shell #guide#guide #guide-panel .model-flow { gap: 8px 10px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .model-flow-chip { padding: 7px 18px; border: 0; border-radius: 24px; background: var(--ga-soft-a); box-shadow: none; }
+html body.page-guide .site-shell #guide#guide #guide-panel .model-flow-arrow ~ .model-flow-chip, html body.page-guide .site-shell #guide#guide #guide-panel .model-flow-pair .model-flow-chip { background: var(--ga-soft-b); }
+html body.page-guide .site-shell #guide#guide #guide-panel .model-separate-choice { padding: 5px 14px 5px 26px; border: 0; background: color-mix(in srgb,var(--ga-y) 60%,var(--ga-w)); color: var(--ga-ink); clip-path: polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%); }
+html body.page-guide .site-shell #guide#guide #guide-panel .model-flow + small { padding: 0; border: 0; background: none; }
+.ga-swap { display: block; width: 40px; height: 28px; }
+.ga-swap path { stroke-width: 3; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-model-reference .guide-model-notes { padding: 18px 26px; border-radius: 26px 26px 26px 4px; background: var(--ga-soft-a); width: fit-content; }
+
+/* 진행 안내: 세 장면이 길로 이어진다. */
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tbody { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 36px; padding-top: 12px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr { grid-template-columns: minmax(0,1fr); gap: 6px; justify-items: center; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr:nth-child(2) { margin-top: 52px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .ga-row { grid-row: auto; width: min(100%,200px); height: 176px; padding: 18px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table :is(th,td) { grid-column: 1; text-align: center; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr:not(:last-child) { position: relative; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr:not(:last-child)::after { content: ""; position: absolute; left: calc(50% + 100px); top: 60px; width: calc(100% - 164px); height: 60px; border-top: 4px dotted var(--ga-line); border-radius: 50%; rotate: 14deg; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr:nth-child(2)::after { rotate: -14deg; top: 40px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-notes .guide-table tbody { gap: 16px 44px; }
+
+/* 추론 조절: 심박선 */
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-beats .guide-table tbody { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,400px),1fr)); gap: 18px 44px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-beats tr.ga-beat { display: grid; grid-template-columns: 4.200em minmax(0,1fr); align-items: center; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-beats tr.ga-beat th { white-space: nowrap; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-beats tr.ga-beat td { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-beats .guide-model-notes { width: fit-content; max-width: 100%; margin-top: 20px; padding: 16px 28px; border: 0; border-radius: 4px 26px 26px 26px; background: var(--ga-soft-a); }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-beats tr:not(.ga-beat) { grid-column: 1 / -1; width: fit-content; max-width: 100%; padding: 14px 26px; border-radius: 4px 26px 26px 26px; background: var(--ga-soft-b); }
+.ga-pulse { flex: 0 1 190px; min-width: 110px; height: 56px; }
+.ga-pulse .pulse-base { stroke: var(--ga-line); stroke-width: 2; opacity: .503; }
+.ga-pulse .pulse-run { stroke: var(--ga-hot); stroke-width: 3.500; stroke-dasharray: .28 .72; animation: ga-run var(--t) linear infinite; }
+.site-shell { --ga-hot: #2f7fb3; }
+
+/* 공통 설정: 계기판 */
+html body.page-guide .site-shell #guide#guide #guide-panel .settings-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .setting-metric { display: grid; justify-items: center; gap: 2px; padding: 0; border: 0; background: none; box-shadow: none; text-align: center; }
+html body.page-guide .site-shell #guide#guide #guide-panel .setting-metric strong { white-space: normal; }
+.ga-gauge { width: min(100%,190px); height: auto; margin-bottom: 8px; }
+.ga-gauge .g-back { stroke: var(--ga-soft-a); stroke-width: 20; }
+.ga-gauge .g-fill { stroke: var(--ga-b); stroke-width: 20; stroke-dasharray: var(--v) 2; animation: ga-fill 1199ms cubic-bezier(.302,1.203,.502,1) both; }
+.setting-metric:is(:nth-child(2),:nth-child(3)) .ga-gauge .g-fill { stroke: var(--ga-a); } .setting-metric:nth-child(2) .ga-gauge .g-back { stroke: var(--ga-soft-b); }
+.ga-gauge .g-hand { transform-origin: 100px 100px; transform: rotate(calc(var(--v) * 180deg - 90deg)); animation: ga-hand 1199ms cubic-bezier(.301,1.504,.503,1) both; }
+.ga-gauge .g-hand path { stroke-width: 5; }
+.setting-metric:hover .g-hand { animation: ga-hand-2 896ms cubic-bezier(.301,1.504,.503,1) both; }
+
+/* 사칭 방지 / 사칭: 마주 보는 두 말풍선 */
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-settings-overview { gap: 28px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-settings-overview > .guide-card { padding: 20px 28px 22px; background: var(--ga-soft-a); border-radius: 34px 34px 34px 4px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-settings-overview > .guide-card:nth-child(2) { background: var(--ga-soft-b); border-radius: 34px 34px 4px 34px; }
+
+/* 출력 가이던스: 심박선 한 가닥에 번호가 꿰인 메모 */
+html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid { position: relative; display: grid; grid-template-columns: minmax(0,1fr); gap: 30px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .copy-card { position: relative; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card { padding-left: 74px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card:not(:last-child)::before { content: ""; position: absolute; left: 24px; top: 50px; bottom: -30px; border-left: 4px dotted var(--ga-line); }
+html body.page-guide .site-shell #guide#guide #guide-panel .copy-card-header { margin: 0 0 10px; padding: 0; border: 0; min-height: 50px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card-badge { position: absolute; left: 0; top: 0; width: 52px; height: 50px; min-width: 0; padding: 0 0 5px; border: 0; background: var(--ga-a); color: var(--ga-ink); font: 700 20px/1 inherit; font-family: inherit; clip-path: path("M26 0C41 0 52 10 52 24S41 48 26 48 0 38 0 24 11 0 26 0z"); }
+html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card-badge.is-optional { background: var(--ga-b); font-size: 14px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .copy-content { padding: 20px 26px 26px; border: 0; background: var(--ga-soft-a); border-radius: 4px 24px 0 0; mask: radial-gradient(circle 8px at 50% 0,#000 97%,#0000) 50% 100%/16px 9px repeat-x, linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat; }
+html body.page-guide .site-shell #guide#guide #guide-panel .copy-card.is-optional .copy-content { background: var(--ga-soft-b); }
+html body.page-guide .site-shell #guide#guide #guide-panel .copy-card:not(.guidance-code-grid *) .copy-content { padding: 26px 30px 30px 78px; border-radius: 6px 26px 26px 6px; mask: none; line-height: 30px; background: radial-gradient(circle at 50% 15px,var(--ga-w) 7px,#0000 7.500px) 0 11px/54px 60px repeat-y, linear-gradient(var(--ga-b),var(--ga-b)) 0 0/54px 100% no-repeat, repeating-linear-gradient(#0000 0 28.500px,var(--ga-a) 28.500px 30px) 0 26px/100% 30px local, var(--ga-w); }
+html body.page-guide .site-shell #guide#guide #guide-panel .copy-card .copy-button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 20px 6px 14px; border: 0; border-radius: 99px; background: var(--ga-a); color: var(--ga-ink); transition: scale 217ms cubic-bezier(.303,1.702,.501,1), background-color 158ms ease; }
+.ga-copy { width: 22px; height: 22px; }
+.ga-copy .cp { fill: var(--ga-w); stroke: var(--ga-mid); } .ga-copy.ga-copy .ok { stroke: var(--ga-ink); } .ga-copy .ok { display: none; stroke-width: 3.500; stroke-dasharray: 1; }
+.is-ok .ga-copy .cp { display: none; } .is-ok .ga-copy .ok { display: block; animation: ga-ink 356ms ease both; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-instructions { padding: 16px 26px; border: 0; border-radius: 26px 26px 26px 4px; background: var(--ga-soft-b); width: fit-content; max-width: 100%; }
+html body.page-guide .site-shell #guide#guide #guide-panel .settings-path { border: 0; }
+html body.page-guide .site-shell #guide#guide #guide-panel .settings-path::before { padding: 3px 12px 3px 28px; border: 0; border-radius: 8px 14px 14px 2px; background: var(--ga-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M1.5 13V3.5h4.5l1.5 2h7V13z'/%3E%3C/svg%3E") 9px 50%/14px 14px no-repeat; color: var(--ga-w); }
+
+/* 플레이 팁 */
+html body.page-guide .site-shell #guide#guide #guide-panel .play-tip-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,440px),1fr)); gap: 26px 44px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .play-tip-row { grid-template-columns: 72px minmax(0,1fr); grid-template-areas: "icon title" "icon description"; gap: 2px 16px; padding: 0; border: 0; align-items: start; grid-template-rows: auto 1fr; }
+html body.page-guide .site-shell #guide#guide #guide-panel .play-tip-icon { box-sizing: border-box; width: 72px; height: 72px; padding: 16px; stroke: var(--ga-mid); background: color-mix(in srgb,var(--ga-a) 46%,var(--ga-w)); border-radius: 58% 42% 48% 52%/50% 56% 44% 50%; transition: border-radius 397ms ease, rotate 397ms cubic-bezier(.303,1.602,.503,1); }
+html body.page-guide .site-shell #guide#guide #guide-panel .play-tip-row:nth-child(even) .play-tip-icon { background: color-mix(in srgb,var(--ga-b) 46%,var(--ga-w)); border-radius: 44% 56% 60% 40%/56% 44% 56% 44%; }
+
+/* 추천 플레이: 주고받는 말풍선 */
+html body.page-guide .site-shell #guide#guide #guide-panel .play-ideas-list { gap: 16px 40px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .play-ideas-list li { align-self: start; width: fit-content; max-width: 100%; box-sizing: border-box; padding: 12px 22px; border-radius: 24px 24px 24px 4px; background: var(--ga-soft-a); transition: scale 258ms cubic-bezier(.303,1.702,.501,1), background-color 196ms ease; }
+html body.page-guide .site-shell #guide#guide #guide-panel .play-ideas-list li:nth-child(even) { justify-self: end; border-radius: 24px 24px 4px 24px; background: var(--ga-soft-b); }
+html body.page-guide .site-shell #guide#guide #guide-panel .play-ideas-list li.is-picked { scale: 1.04; background: var(--ga-b); animation: ga-pop 519ms cubic-bezier(.303,1.702,.501,1); }
+html body.page-guide .site-shell #guide#guide #guide-panel .play-idea-number { color: inherit; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-pick { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 4px 26px 4px 14px; border: 0; border-radius: 99px; background: var(--ga-ink); color: var(--ga-w); font: inherit; font-weight: 700; font-size: var(--guide-fluid-body); cursor: pointer; transition: scale 196ms cubic-bezier(.303,1.702,.501,1); }
+.ga-die { width: 48px; height: 46px; }
+.ga-pick.is-pop .die { animation: ga-die 616ms cubic-bezier(.302,.901,.402,1); }
+
+/* 명령어: 눌리는 키 */
+html body.page-guide .site-shell #guide#guide #guide-panel .command-guide-grid .command-explainer { grid-template-columns: max(7em,84px) minmax(0,1fr); column-gap: 12px; padding: 7px 0; border: 0; cursor: pointer; }
+html body.page-guide .site-shell #guide#guide #guide-panel .command-explainer > code { padding: 5px 13px 7px; border: 0; border-radius: 11px; background: var(--ga-soft-a); box-shadow: 0 4px 0 var(--ga-a); transition: translate 118ms ease, box-shadow 118ms ease; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-card:nth-child(even) .command-explainer > code { background: var(--ga-soft-b); box-shadow: 0 4px 0 var(--ga-b); }
+html body.page-guide .site-shell #guide#guide #guide-panel .command-explainer:active > code, html body.page-guide .site-shell #guide#guide #guide-panel .command-explainer.is-pop > code { translate: 0 3px; box-shadow: 0 1px 0 var(--ga-ink); }
+html body.page-guide .site-shell #guide#guide #guide-panel .command-guide-grid { gap: 30px 56px; }
+
+/* 상태창 */
+html body.page-guide .site-shell #guide#guide #status .live-track { display: none; }
+html body.page-guide .site-shell #guide#guide #status .section-heading, html body.page-guide .site-shell #guide#guide #status .status-reference, html body.page-guide .site-shell #guide#guide #status .status-reference > summary { border: 0; border-radius: 0; background: none; box-shadow: none; }
+html body.page-guide .site-shell #guide#guide #status :is(.section-heading,.status-reference > summary) { padding-inline: 0; }
+html body.page-guide .site-shell #guide#guide #status .status-reference > summary::after { content: none; }
+html body.page-guide .site-shell #guide#guide #status .status-field-table, html body.page-guide .site-shell #guide#guide #status .status-field-table :is(thead,tbody,tr,th,td) { border-inline: 0; background: none; }
+html body.page-guide .site-shell #guide#guide #status .status-field-table tr { border-bottom: 2px dotted var(--ga-line); }
+html body.page-guide .site-shell #guide#guide #status .status-field-table :is(th,td) { border: 0; }
+html body.page-guide .site-shell #guide#guide #status .status-field-table tbody th code { display: inline-block; padding: 3px 14px 3px 22px; background: var(--ga-soft-a); clip-path: polygon(11px 0,100% 0,100% 100%,11px 100%,0 50%); }
+html body.page-guide .site-shell #guide#guide #status .status-field-table tbody tr:nth-child(even) th code { background: var(--ga-soft-b); }
+
+/* 큰 그림 */
+html body.page-guide .site-shell #guide#guide #guide-panel :is(.ga-picture,.ga-play) { width: 100%; max-width: 860px; height: auto; margin: 28px auto 0; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-play .ga-picture { display: block; margin-top: 0; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-play { display: grid; justify-items: center; gap: 12px; }
+.ga .hill { fill: color-mix(in srgb,var(--ga-a) 38%,var(--ga-w)); stroke: none; }
+.ga-picture .ground { stroke-width: 2; }
+.ga-picture .road { stroke-width: 4; stroke-dasharray: .1 12; animation: ga-road 1200ms linear infinite; }
+.ga-picture .flow { stroke-width: 4; stroke-dasharray: .1 12; animation: ga-road 900ms linear infinite; }
+.carry { offset-path: path("M150 132C250 52 470 52 570 132"); offset-rotate: 0deg; animation: ga-carry 5.200s cubic-bezier(.503,0,.503,1) infinite; }
+.patch { animation: ga-patch 4.200s cubic-bezier(.404,1.303,.504,1) infinite; }
+.crack .beat { animation: none; } .crack .mark { stroke: var(--ga-hot); }
+.tome { opacity: 0; transform: translate(-250px,-40px) rotate(-20.05deg); transform-box: fill-box; transform-origin: center; transition: transform 519ms cubic-bezier(.301,1.302,.502,1), opacity 196ms ease; }
+.tome.is-in { opacity: 1; transform: none; }
+.ga-play input { appearance: none; width: min(100%,420px); height: 44px; margin: 0; background: linear-gradient(90deg,var(--ga-b) var(--fill),var(--ga-soft-a) 0) 50%/100% 12px no-repeat; border-radius: 9px; cursor: grab; }
+.ga-play input::-webkit-slider-thumb { appearance: none; width: 34px; height: 34px; border: 2px solid var(--ga-line); border-radius: 50%; background: var(--ga-y); }
+.ga-play input::-moz-range-thumb { width: 30px; height: 30px; border: 2px solid var(--ga-line); border-radius: 50%; background: var(--ga-y); }
+
+/* 바깥 연결 */
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-external-row { display: inline-flex; width: fit-content; max-width: 100%; align-items: center; gap: 20px; min-height: 52px; padding: 6px 48px 6px 26px; border: 0; background: var(--ga-b); color: var(--ga-ink); clip-path: polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%,14px 50%); transition: translate 258ms cubic-bezier(.303,1.602,.503,1); }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-external-row .guide-external-action { color: inherit; }
+html body.page-guide .site-shell #guide#guide #guide-panel > .guide-external-row { align-self: flex-start; }
+
+@media (hover: hover) and (pointer: fine) {
+  html body.page-guide .site-shell #guide#guide #guide-panel :is(.ga-item,.play-tip-row):hover :is(.ga-row,.play-tip-icon) { border-radius: 50%; rotate: -7deg; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-pick:hover .die { animation: ga-die 616ms cubic-bezier(.302,.901,.402,1); }
+  html body.page-guide .site-shell #guide#guide #guide-panel .command-explainer:hover > code { translate: 0 2px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .copy-card .copy-button:hover { background: var(--ga-y); color: var(--ga-ink); }
+}
+@container (max-width: 700px) { .ga-shelf { height: 66px; } }
+@media (max-width: 700px) {
+  html body.page-guide .site-shell #guide#guide #guide-panel > .guide-topic-heading { min-height: 70px; gap: 8px; }
+  .ga-shelf { flex-basis: 200px; height: 62px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-head { width: 42px; height: 42px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tr { grid-template-columns: 52px minmax(0,1fr); gap: 1px 12px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-row { width: 52px; height: 52px; padding: 4px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tbody { gap: 18px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-lanes .guide-table :is(th,td) { grid-column: 2; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-lanes .guide-table tr { grid-template-columns: 52px minmax(0,1fr); align-items: start; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-lanes .ga-row { grid-row: 1 / span 2; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-lanes .guide-table td { padding-top: 6px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .model-flow-chip { padding: 6px 14px; border-radius: 18px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tbody { grid-template-columns: minmax(0,1fr); gap: 26px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr { grid-template-columns: 96px minmax(0,1fr); justify-items: start; gap: 0 16px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr:nth-child(2) { margin: 0; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .ga-row { grid-row: 1 / span 2; width: 96px; height: 96px; padding: 10px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table :is(th,td) { grid-column: 2; text-align: left; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr:not(:last-child)::after, html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr:nth-child(2)::after { left: 46px; top: 98px; width: 0; height: 26px; border: 0; border-left: 4px dotted var(--ga-line); border-radius: 0; rotate: 0deg; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu .guide-table tr { min-height: 36px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .settings-metrics { gap: 10px; }
+  .ga .hill { fill: color-mix(in srgb,var(--ga-a) 60%,var(--ga-w)); }
+  html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card { padding-left: 0; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card:not(:last-child)::before { content: none; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card-badge { position: static; flex: none; scale: .82; margin: 0 -4px 0 -5px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .copy-content { padding: 14px 16px 22px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .copy-card:not(.guidance-code-grid *) .copy-content { padding: 26px 16px 24px 50px; background-position: 0 11px, 0 0, 0 26px, 0 0; background-size: 34px 60px, 34px 100%, 100% 30px, auto; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .copy-card .copy-button { padding: 5px 14px 5px 10px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .guide-settings-overview > .guide-card, html body.page-guide .site-shell #guide#guide #guide-panel .guide-instructions { padding: 14px 18px 16px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .play-tip-list { gap: 18px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .play-tip-row { grid-template-columns: 56px minmax(0,1fr); gap: 1px 12px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .play-tip-icon { width: 56px; height: 56px; padding: 12px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .play-ideas-list { gap: 12px; } html body.page-guide .site-shell #guide#guide #guide-panel .play-ideas-list li { max-width: 92%; padding: 10px 16px; }
+  html body.page-guide .site-shell #guide#guide #guide-panel .command-guide-grid { gap: 22px; }
+}
+
+/* 페이지 제목 장면 */
+.page-masthead.has-scene { position: relative; }
+.ga-scene { position: absolute; inset: auto 0 -3px auto; width: 560px; height: 118px; }
+.ga-scene .go { cursor: pointer; }
+.ga .eq { stroke-width: 4; }
+@media (max-width: 1100px) { .ga-scene { width: 400px; height: 84px; } }
+@media (max-width: 900px) { .ga-scene { width: 252px; height: 53px; } }
+@media (max-width: 700px) { .ga-scene { inset: 42px 0 auto auto; width: 170px; height: 36px; } }
+
+/* 메인 */
+html body.page-index .site-shell :is(#_#_,main) .titlebar { background: var(--ga-a); animation: none; }
+html body.page-index .site-shell :is(#_#_,main) #profile .titlebar { background: var(--ga-b); }
+html body.page-index .site-shell :is(#_#_,main) #intro-toggle, html body.page-index .site-shell :is(#_#_,main) #tw-toggle { border: 0; padding-inline: 16px; background: var(--ga-soft-a); border-radius: 4px 18px 18px 18px; transition: translate 217ms cubic-bezier(.303,1.702,.501,1); }
+html body.page-index .site-shell :is(#_#_,main) #tw-toggle { background: var(--ga-y); border-radius: 18px 4px 18px 18px; }
+html body.page-index .site-shell :is(#_#_,main) .intro-panel { border: 0; border-radius: 4px 26px 26px 26px; background: var(--ga-soft-a); box-shadow: none; }
+html body.page-index .site-shell :is(#_#_,main) #tw-copy { background: color-mix(in srgb,var(--ga-y) 45%,var(--ga-w)); border-radius: 26px 4px 26px 26px; }
+html body.page-index .site-shell :is(#_#_,main) #door-open { border-radius: 99px; }
+html body.page-index .site-shell :is(#_#_,main) #platform-elyn { border-radius: 26px 26px 26px 4px; } html body.page-index .site-shell :is(#_#_,main) #platform-nody { border-radius: 26px 26px 4px 26px; }
+html body.page-index .site-shell :is(#_#_,main) #profile-tabs { gap: 2px; }
+html body.page-index .site-shell :is(#_#_,main) #profile-tabs button { padding-inline: 13px; border: 0; border-radius: 0; background: none; transition: background-size 258ms ease; background: linear-gradient(var(--ga-b),var(--ga-b)) 50% 82%/0 38% no-repeat; }
+html body.page-index .site-shell :is(#_#_,main) #profile-tabs button:hover { background-size: calc(100% - 20px) 38%; }
+html body.page-index .site-shell :is(#_#_,main) #profile-tabs button[aria-selected="true"] { border-color: var(--ga-lo-b); outline-color: var(--ga-lo-b); border-radius: 58% 42% 48% 52%/50% 56% 44% 50%; background: var(--ga-b); }
+html body.page-index .site-shell :is(#_#_,main) .arrival-note { border: 0; border-radius: 4px 20px 20px 20px; background: var(--ga-soft-b); }
+
+/* 주변 인물 */
+html body.page-npc .site-shell :is(#_#_,main) #npc { border: 0; background: none; padding: 0; }
+html body.page-npc .site-shell :is(#_#_,main) #npc-detail { border: 0; background: none; box-shadow: none; }
+html body.page-npc .site-shell :is(#_#_,main) #npc-detail::after { content: none; }
+html body.page-npc .site-shell :is(#_#_,main) .npc-photo { padding: 9px 9px 36px; border: 0; border-radius: 2px; background: var(--ga-w); box-shadow: 0 3px 14px #0b0a0d26; rotate: -2.500deg; transition: rotate 339ms cubic-bezier(.303,1.702,.501,1); }
+html body.page-npc .site-shell :is(#_#_,main) .npc-photo-slot { border: 0; }
+html body.page-npc .site-shell :is(#_#_,main) .npc-traits { border: 0; gap: 10px; }
+html body.page-npc .site-shell :is(#_#_,main) .npc-trait { padding-inline: 20px 12px; border: 0; border-radius: 0; background: var(--ga-a); clip-path: polygon(11px 0,100% 0,100% 100%,11px 100%,0 50%); }
+html body.page-npc .site-shell :is(#_#_,main) .npc-trait:nth-child(2) { background: var(--ga-soft-b); }
+html body.page-npc .site-shell :is(#_#_,main) .npc-notes { gap: 24px; margin-top: 14px; }
+html body.page-npc .site-shell :is(#_#_,main) .npc-note, html body.page-npc .site-shell :is(#_#_,main) .npc-note:nth-child(2) { padding: 16px 24px 20px; background: var(--ga-soft-a); border-radius: 28px 28px 28px 4px; box-shadow: none; }
+html body.page-npc .site-shell :is(#_#_,main) .npc-note:nth-child(2) { background: var(--ga-soft-b); border-radius: 28px 28px 4px 28px; }
+html body.page-npc .site-shell :is(#_#_,main) .npc-note-label { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 8px; padding: 2px 16px 2px 8px; border-radius: 99px; background: var(--ga-w); box-shadow: none; color: var(--ga-ink); font-weight: 700; }
+html body.page-npc .site-shell :is(#_#_,main) .npc-note-label .ga-note * { stroke: var(--ga-out); }
+.ga-note { width: 28px; height: 28px; }
+
+/* 세계관 */
+html body.page-world .site-shell :is(#_#_,main) .world-panorama { background: none; border-radius: 28px 28px 0 0; mask: radial-gradient(circle 17px at 50% 0,#000 97%,#0000) 50% 100%/34px 18px repeat-x, linear-gradient(#000 0 0) 0 0/100% calc(100% - 17px) no-repeat; }
+html body.page-world .site-shell :is(#_#_,main) .world-lead { padding: 12px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html body.page-world .site-shell :is(#_#_,main) .world-file-list { filter: none; align-items: start; }
+html body.page-world .site-shell :is(#_#_,main) .world-file { border: 0; background: none; box-shadow: none; }
+html body.page-world .site-shell :is(#_#_,main) .world-file > h3 { border: 0; background: none; }
+html body.page-world .site-shell :is(#_#_,main) .world-file > h3::before { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--ga-w); }
+html body.page-world .site-shell :is(#_#_,main) .world-file:first-child > h3 { padding-inline: 0; } html body.page-world .site-shell :is(#_#_,main) .world-file:is(:first-child,:nth-child(3)) > h3::before { background: var(--ga-b); }
+html body.page-world .site-shell :is(#_#_,main) .world-file:first-child .world-file-copy { padding-inline: 0; row-gap: 0; }
+html body.page-world .site-shell :is(#_#_,main) .world-file:first-child .world-file-copy > p { border: 0; padding-left: 10px; }
+html body.page-world .site-shell :is(#_#_,main) .world-room-photo { padding: 10px 10px 38px; border: 0; border-radius: 2px; background: var(--ga-w); box-shadow: 0 4px 18px #0b0a0d26; rotate: -1.200deg; }
+html body.page-world .site-shell :is(#_#_,main) .live-file { width: 68px; height: 68px; margin-block: -14px; }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(2) { background: var(--ga-soft-b); padding-top: 18px; }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(3) { background: var(--ga-w); border: 3px solid var(--ga-line); border-radius: 36px; mask: none; padding: 20px 0 10px; }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(3)::before { content: ""; position: absolute; left: 50%; top: 9px; width: 64px; height: 7px; border-radius: 9px; background: var(--ga-line); translate: -50% 0; }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(3) { position: relative; }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(4) { margin-top: -20px; background: var(--ga-soft-a); border-radius: 0; padding-top: 58px; clip-path: polygon(0 58px,50% 0,100% 58px,100% 100%,0 100%); }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(4) .live-file { margin-inline-end: 0; }
+.ga-room { width: 100%; height: auto; align-self: end; }
+.ga-room .go { cursor: pointer; }
+@media (min-width: 701px) {
+  html body.page-world .site-shell :is(#_#_,main) .world-file:first-child .world-file-copy { grid-template-rows: auto 1fr; }
+  html body.page-world .site-shell :is(#_#_,main) .world-file:first-child .world-room-photo { grid-row: 1 / span 2; }
+  html body.page-world .site-shell :is(#_#_,main) .world-file:first-child .ga-room { grid-column: 2; padding-left: 10px; box-sizing: border-box; }
+}
+
+/* 플레이리스트 */
+html body.page-music .site-shell :is(#_#_,main) .music-layout { border: 0; background: none; box-shadow: none; padding: 0; gap: 40px; }
+html body.page-music .site-shell :is(#_#_,main) .player { border: 3px solid var(--ga-lo-b); border-radius: 40px 40px 40px 8px; background: var(--ga-soft-a); box-shadow: none; }
+html body.page-music .site-shell :is(#_#_,main) .player-sticker path { fill: var(--ga-b); }
+html body.page-music .site-shell :is(#_#_,main) #track-play { box-shadow: 0 0 0 6px var(--ga-b); width: 60px; height: 60px; min-width: 60px; border-radius: 50%; }
+html body.page-music .site-shell :is(#_#_,main) #track-list li { border: 0; }
+html body.page-music .site-shell :is(#_#_,main) .track-button[aria-pressed="true"] { background: var(--ga-b); }
+html body.page-music .site-shell :is(#_#_,main) #track-play { background: var(--ga-ink); color: var(--ga-w); }
+html body.page-music .site-shell :is(#_#_,main) .track-button { border-radius: 99px; transition: translate 217ms cubic-bezier(.303,1.602,.503,1), background-color 158ms ease; }
+
+/* 도입부 */
+html body.page-starts .site-shell :is(#_#_,main) .scene-feature { border: 0; border-radius: 26px 6px 6px 26px; }
+html body.page-starts .site-shell :is(#_#_,main) .read-scene { border: 0; border-radius: 99px; padding-inline: 18px; }
+html body.page-starts .site-shell :is(#_#_,main) .scene-choice { border: 0; border-radius: 6px 99px 99px 6px; transition: translate 239ms cubic-bezier(.303,1.602,.503,1); }
+html body.page-starts .site-shell :is(#_#_,main) .scene-choice[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ga-b); }
+html body.page-starts .site-shell :is(#_#_,main) .scene-picker-label { background: none; text-shadow: 0 0 6px #0b0a0d, 0 1px 3px #0b0a0d, 0 0 2px #0b0a0d; }
+html body.page-starts .site-shell :is(#_#_,main) #start > .film { background-color: var(--ga-a); border: 3px solid var(--ga-lo-b); border-radius: 14px; padding-block: 16px; }
+html body.page-starts .site-shell :is(#_#_,main) .scene-feature { background: var(--ga-w); }
+html body.page-starts .site-shell :is(#_#_,main) .scene-picker { padding: 12px; border-radius: 14px; background: var(--ga-b); }
+html body.page-starts .site-shell :is(#_#_,main) .read-scene { background: var(--ga-ink); color: var(--ga-w); box-shadow: none; }
+html body.page-starts .site-shell :is(#_#_,main) .scene-choice[aria-pressed="true"] { box-shadow: inset 0 0 0 4px var(--ga-w); }
+@media (max-width: 700px) {
+  html body.page-index .site-shell :is(#_#_,main) #profile-tabs button { padding-inline: 5px; }
+  html body.page-npc .site-shell :is(#_#_,main) .npc-photo { padding: 6px 6px 22px; }
+  html body.page-npc .site-shell :is(#_#_,main) .npc-note, html body.page-npc .site-shell :is(#_#_,main) .npc-note:nth-child(2) { padding: 12px 18px 16px; }
+  html body.page-npc .site-shell :is(#_#_,main) .npc-notes { gap: 14px; }
+  html body.page-world .site-shell :is(#_#_,main) .live-file { width: 54px; height: 54px; margin-block: -8px; }
+  html body.page-music .site-shell :is(#_#_,main) .player { border-radius: 30px 30px 30px 6px; }
+  html body.page-starts .site-shell :is(#_#_,main) .scene-feature { border-radius: 18px 18px 6px 6px; }
+  html body.page-starts .site-shell :is(#_#_,main) .scene-choice[aria-pressed="true"] { translate: 0 0; }
+}
+
+/* 채린에만 있는 구성: 파일 여섯 개와 묶음 글, 장면 다섯 개, 밤 조명 쪽지 */
+html body.page-world .site-shell :is(#_#_,main) :is(.world-file-copy,.world-group-body)[hidden] { display: none; }
+html body.page-world .site-shell :is(#_#_,main) .world-file-group > h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: 0; border: 0; background: none; box-shadow: none; font-size: 16px; line-height: 1.5; }
+html body.page-world .site-shell :is(#_#_,main) .world-file-group > h4::before { content: ""; flex: none; width: 10px; height: 10px; border: 2px solid var(--ga-line); border-radius: 50%; background: var(--ga-b); box-sizing: border-box; }
+html body.page-world .site-shell :is(#_#_,main) .world-file-group + .world-file-group { margin-top: 20px; }
+html body.page-world .site-shell :is(#_#_,main) .world-group-body { padding: 0 0 0 18px; }
+html body.page-world .site-shell :is(#_#_,main) .world-group-body p { margin: 0; }
+html body.page-world .site-shell :is(#_#_,main) .world-group-body p + p { margin-top: 6px; }
+html body.page-world .site-shell :is(#_#_,main) .world-file-toggle { padding: 4px 0; border: 0; background: none; }
+html body.page-world .site-shell :is(#_#_,main) .world-group-toggle { background: none; }
+html body.page-starts .site-shell :is(#_#_,main) .scene-picker { grid-template-rows: repeat(5,minmax(0,1fr)); }
+html body.page-index .site-shell :is(#_#_,main) .cr-night-note { border: 0; border-radius: 20px 20px 4px 20px; background: var(--ga-soft-b); }
+@media (min-width: 701px) {
+  html body.page-world .site-shell :is(#_#_,main) .world-file-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; }
+  html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(4) { grid-column: 1/-1; margin-top: 0; }
+  html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(4) .world-file-copy { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
+  html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(4) .world-file-group + .world-file-group { margin-top: 0; }
+  html body.page-world .site-shell :is(#_#_,main) .world-file:first-child .world-file-copy { grid-template-rows: auto auto auto 1fr; }
+  html body.page-world .site-shell :is(#_#_,main) .world-file:first-child .world-room-photo { grid-row: 1 / span 4; }
+}
+html.cr-wide-route body.page-starts .site-shell :is(#_#_,main) .scene-media { flex: 0 0 auto; aspect-ratio: auto; height: var(--scene-image-height); }
+
+/* 이야기 소재: 왼쪽에서 그림을 고르면 오른쪽 말풍선에 내용이 뜬다 */
+html body.page-world .site-shell :is(#_#_,main) .world-cues { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: stretch; gap: 36px; padding: 0; border: 0; background: none; }
+html body.page-world .site-shell :is(#_#_,main) .world-cue-directory { padding: 0; border: 0; background: none; }
+html body.page-world .site-shell :is(#_#_,main) .world-cue-table, html body.page-world .site-shell :is(#_#_,main) .world-cue-table :is(tbody,tr,td) { display: contents; }
+html body.page-world .site-shell :is(#_#_,main) .world-cue-table, html body.page-world .site-shell :is(#_#_,main) .world-cue-table td { border: 0; background: none; padding: 0; }
+html body.page-world .site-shell :is(#_#_,main) .world-cue-file { font-size: 15.5px; border: 0; box-shadow: none; background: none; }
+html body.page-world .site-shell :is(#_#_,main) .world-cue-preview { position: relative; padding: 26px 32px 28px; border: 0; border-radius: 34px; background: var(--ga-soft-b); }
+html body.page-world .site-shell :is(#_#_,main) .world-cue-preview::before { content: ""; position: absolute; left: -22px; top: 40px; width: 26px; height: 30px; background: var(--ga-soft-b); clip-path: polygon(100% 0,0 50%,100% 100%); }
+html body.page-world .site-shell :is(#_#_,main) .world-cue-copy { grid-area: 1/1; min-width: 0; align-self: center; }
+html body.page-world .site-shell :is(#_#_,main) .world-cue-copy[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+html body.page-world .site-shell :is(#_#_,main) .world-cue-title { margin: 0 0 8px; padding: 0; background: none; font-size: 20px; }
+html body.page-world .site-shell :is(#_#_,main) .world-cue-copy p { margin: 0 0 8px; line-height: 1.7; }
+html body.page-world .site-shell :is(#_#_,main) :is(p,h3,h4,span) { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  html body.page-world .site-shell :is(#_#_,main) .world-cues { grid-template-columns: minmax(0,1fr); gap: 26px; }
+  html body.page-world .site-shell :is(#_#_,main) .world-cue-file { font-size: 14px; padding: 8px 4px; }
+  html body.page-world .site-shell :is(#_#_,main) .world-cue-preview { padding: 20px 22px; border-radius: 26px; }
+  html body.page-world .site-shell :is(#_#_,main) .world-cue-preview::before { left: 40px; top: -18px; width: 30px; height: 22px; clip-path: polygon(0 100%,50% 0,100% 100%); }
+}
+html body.page-world .site-shell :is(#_#_,main) .world-file-group { border: 0; background: none; }
+
+/* 밤 조명: 같은 파랑과 노랑을 어둡게 쓰고, 선과 글자는 밝게 뒤집는다 */
+:root[data-mode="honest"] .site-shell { --ga-lo-a: #28587d; --ga-lo-b: #75601f; --ga-ink: #dfeaf6; --ga-a: #2f6690; --ga-b: #8a7228; --ga-y: #6b5a24; --ga-w: #1d2640; --ga-soft-a: #24345a; --ga-soft-b: #4a4122; --ga-line: #4c81ab; --ga-out: #7f97b4; --ga-pa: #2f6690; --ga-pb: #8a7228; --ga-py: #6b5a24; --ga-pla: #28587d; --ga-plb: #75601f; --ga-pt: #f0c95a; }
+:root[data-mode="honest"] body.page-index .site-shell :is(#_#_,main) :is(#profile-panel dd,#profile-panel .profile-relation-copy,#profile-panel .profile-detail-line) { color: var(--exe-ink); }
+:root[data-mode="honest"] body.page-starts .site-shell :is(#_#_,main) :is(.film,.scene-browser) { background-color: #070b16; }
+:root[data-mode="honest"] body.page-starts .site-shell :is(#_#_,main) .scene-picker-label { color: #fff; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-output > .settings-path:first-child { margin-top: 0; }
+html body.page-world .site-shell :is(#_#_,main) .live-file path { stroke: var(--ga-ink); }
+html body.page-world .site-shell :is(#_#_,main) .live-file .lv-accent { stroke: var(--exe-accent); }
+html body.page-world .site-shell :is(#_#_,main) .world-file-group { box-shadow: none; }
+@media (min-width: 701px) { html body.page-world .site-shell :is(#_#_,main) .world-file { grid-column: 1/-1; } }
+html body.page-index .site-shell :is(#_#_,main) .titlebar { padding-inline: 16px; }
+html body.page-index .site-shell :is(#_#_,main) .hero-copy { padding-inline: 16px; }
+html body.page-index .site-shell :is(#_#_,main) #profile figure > figcaption { padding-inline: 12px; }
+@media (min-width: 701px) { html body.page-index .site-shell :is(#_#_,main) .hero-copy { padding-inline: 0; } }
+html body.page-starts .site-shell :is(#_#_,main) :is(.scene-media,.scene-media-placeholder,.scene-media-layer) { background-color: var(--ga-w); }
+/* 이결과 같은 글자 크기 */
+html body.page-world .site-shell :is(#_#_,main) .world-file-copy p { font-weight: 400; }
+@media (max-width: 767px) { html body.page-guide .site-shell :is(#_#_,main) #guide-tabs .guide-nav-items button, html body.page-index .site-shell :is(#_#_,main) #profile-tabs button, html body.page-npc .site-shell :is(#_#_,main) .npc-directory-choice .npc-tree-name, html body.page-starts .site-shell :is(#_#_,main) .scene-picker-label { font-size: 12px; } }
+@media (max-width: 900px) { html body.page-world .site-shell :is(#_#_,main) .world-file-copy p { font-size: 14px; } html body.page-world .site-shell :is(#_#_,main) .world-file > h3 { font-size: var(--subtitle,1.2em); } }
+@media (max-width: 1199px) { html body.page-world .site-shell :is(#_#_,main) .world-file:not(:first-child) > :is(h3,.world-file-copy) { padding-inline: 14px; } }
+@media (max-width: 1199px) { html body.page-world .site-shell :is(#_#_,main) .world-file:not(:first-child) > .world-file-copy { padding-bottom: 14px; } }
+@media (min-width: 701px) and (max-width: 1199px) { html body.page-world .site-shell :is(#_#_,main) .world-file:first-child .world-file-copy { display: grid; grid-template-columns: 300px minmax(0,1fr); column-gap: 18px; } html body.page-world .site-shell :is(#_#_,main) .world-file:first-child .world-file-copy > :not(.world-room-photo) { grid-column: 2; } }
+@media (min-width: 701px) and (max-width: 1199px) { html body.page-world .site-shell :is(#_#_,main) .world-file:first-child .world-room-photo { align-self: start; } html body.page-world .site-shell :is(#_#_,main) .world-file:first-child { margin-bottom: 20px; } }
+@media (min-width: 701px) { html body.page-index .site-shell :is(#_#_,main) .record-toggle { padding-inline-start: 14px; } }
+@media (min-width: 701px) { html body.page-world .site-shell :is(#_#_,main) .world-panorama img { height: clamp(190px,20vw,270px); object-fit: cover; } }
+/* 세계관 글: 이결과 같은 크기와 간격으로 한 문단씩 */
+@media (min-width: 1001px) { html body.page-world .site-shell :is(#_#_,main) .world-file-copy p, html body.page-world .site-shell :is(#_#_,main) .world-group-body p { max-width: 62em; font-size: var(--reading); line-height: 1.75; } html body.page-world .site-shell :is(#_#_,main) .world-file-group > h4 { font-size: 18.5px; } }
+html body.page-world .site-shell :is(#_#_,main) .world-file:not(:first-child) > .world-file-copy { padding-top: 0; }
+html body.page-world .site-shell :is(#_#_,main) .world-file:not(:first-child) > .world-file-copy > p { margin: 0; }
+html body.page-world .site-shell :is(#_#_,main) .world-file-copy > .world-file-group:first-child { margin-top: 6px; }
+@media (min-width: 1200px) { html body.page-world .site-shell :is(#_#_,main) .world-file:not(:first-child) > h3 { padding-inline-start: 20px; } }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(3) { background: var(--ga-soft-a); }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(5) { padding-top: 20px; background: var(--ga-soft-b); border-radius: 36px 36px 36px 4px; }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(6) { padding-top: 20px; background: var(--ga-soft-a); border-radius: 36px 4px 36px 36px; }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(n+5) > h3::before { background: var(--ga-w); }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(3) .live-file { margin-inline-end: 10px; }
+html body.page-world .site-shell :is(#_#_,main) .world-cue-icon { box-sizing: content-box; padding: 7px; border-radius: 50%; background: var(--ga-soft-a); } html body.page-world .site-shell :is(#_#_,main) .world-cue-file[aria-pressed="true"] .world-cue-icon { background: var(--ga-a); }
+@media (max-width: 1199px) { html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(6) { margin-top: 18px; } }
+
+/* 벽과 둥근 모서리에서 띄우기 */
+html body.page-music .site-shell :is(#_#_,main) .track-button { padding-inline: 18px; }
+html body.page-starts .site-shell :is(#_#_,main) .scene-choice { padding-inline-start: 14px; padding-block: 9px; }
+html body.page-index .site-shell :is(#_#_,main) .record-toggle { padding-inline-start: 16px; }
+html body.page-world .site-shell :is(#_#_,main) .world-cue-icon { background: color-mix(in srgb,var(--ga-a) 62%,var(--ga-w)); }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(2) { background: color-mix(in srgb,var(--ga-b) 46%,var(--ga-w)); }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(6) { border: 3px solid var(--ga-line); }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(n+5) .live-file { margin-inline-end: 12px; }
+/* 태블릿과 휴대폰의 도입부 사진: 그림 아래 빈 띠를 없애고 이결과 같은 비율로 */
+@media (max-width: 1199px) { html body.page-starts .site-shell :is(#_#_,main) .scene-media { aspect-ratio: 9/4; height: auto; min-height: 0; } html body.page-starts .site-shell :is(#_#_,main) .scene-media-layer img { width: 100%; height: 100%; object-fit: cover; } html body.page-starts .site-shell :is(#_#_,main) .read-scene { inset: auto auto 10px 10px; } }
+@media (max-width: 700px) { html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(3) { margin-top: 16px; } }
+@media (max-width: 700px) { html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(4) { margin-top: 0; } }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(2) { border: 3px solid var(--ga-line); border-radius: 36px; mask: none; padding-bottom: 8px; }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(2) .live-file { margin-inline-end: 10px; }
+.ga .wall { fill: color-mix(in srgb,var(--ga-b) 52%,var(--ga-w)); }
+@media (min-width: 701px) { html body.page-world .site-shell :is(#_#_,main) .world-cue-preview { align-self: start; } }
+html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(3) { border-color: var(--ga-b); }
+html body.page-world .site-shell :is(#_#_#_,main) .world-file > h3::before { color: var(--ga-ink); }
+@media (max-width: 1023px) { html body.page-world .site-shell :is(#_#_,main) .world-room-photo { margin-inline: 8px; width: auto; } }
+
+/* 움직임 */
+.sway { transform-box: fill-box; transform-origin: 50% 100%; animation: ga-sway 3.200s ease-in-out infinite; }
+.sway.up { transform-origin: 50% 0; }
+.beat { transform-box: fill-box; transform-origin: center; animation: ga-beat 1.300s ease-in-out infinite; }
+.ping { transform-box: fill-box; transform-origin: 0 100%; animation: ga-ping 3.600s cubic-bezier(.303,1.602,.503,1) infinite; }
+.dot { animation: ga-dot 1.200s ease-in-out calc(var(--i) * 160ms) infinite; }
+.leaf { transform-box: fill-box; transform-origin: 0 50%; animation: ga-leaf 5s ease-in-out infinite; }
+.leaf-page { transform-box: fill-box; transform-origin: 0 50%; animation: ga-page 3.400s ease-in-out infinite; }
+.rain { stroke-dasharray: 11 8; animation: ga-rain 700ms linear infinite; }
+.steam { opacity: 0; animation: ga-steam 2.800s ease-in-out infinite; } .s2 { animation-delay: -1.300s; }
+.needle { transform-origin: 0 -2px; animation: ga-needle 3.800s ease-in-out infinite; }
+.ga .arc { stroke: var(--ga-b); stroke-width: 7; }
+.press { animation: ga-press 2.200s ease-in-out infinite; }
+.ecg, .ink { stroke-dasharray: 1; animation: ga-ink 3s ease-in-out infinite; }
+.write { animation: ga-write 3s ease-in-out infinite; }
+.hop { animation: ga-hop 1.900s cubic-bezier(.404,0,.401,1) infinite; }
+.flash { animation: ga-flash 2.600s steps(1) infinite; }
+.flick { transform-box: fill-box; transform-origin: 50% 100%; animation: ga-flick 900ms ease-in-out infinite alternate; }
+.look { animation: ga-look 4.200s ease-in-out infinite; }
+.float { animation: ga-float 3s ease-in-out infinite; }
+.spin { transform-box: fill-box; transform-origin: center; animation: ga-spin 14s linear infinite; }
+.spark { animation: ga-flash 1.800s steps(1) infinite; }
+.sand { stroke-dasharray: 5 4; animation: ga-road 700ms linear infinite; }
+.glow { animation: ga-glow 3.200s ease-in-out infinite; }
+.orbit { transform-origin: 0 -38px; animation: ga-orbit 6s ease-in-out infinite; }
+.sw1 { animation: ga-sw 1.600s ease-in-out infinite; } .sw2 { animation: ga-sw 1.600s ease-in-out infinite reverse; }
+.go.is-pop > * { animation: ga-jump 636ms cubic-bezier(.301,1.504,.503,1); }
+.tome.is-pop { animation: ga-shake 419ms ease; }
+@keyframes ga-sway { 0%,100% { transform: rotate(-5.03deg); } 50% { transform: rotate(6.07deg); } }
+@keyframes ga-beat { 0%,34%,70%,100% { scale: 1; } 16%,50% { scale: 1.160; } }
+@keyframes ga-ping { 0%,100% { transform: scale(0); } 10%,86% { transform: none; } }
+@keyframes ga-dot { 0%,60%,100% { transform: none; } 30% { transform: translateY(-4px); } }
+@keyframes ga-leaf { 0%,20%,100% { transform: none; } 50%,75% { transform: scaleX(.45); } }
+@keyframes ga-page { 0%,30%,100% { transform: none; } 65% { transform: scaleX(-.9); } }
+@keyframes ga-rain { to { stroke-dashoffset: -19; } }
+@keyframes ga-steam { 0% { opacity: 0; transform: translateY(6px); } 45% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes ga-needle { 0%,100% { transform: rotate(-58.05deg); } 45%,60% { transform: rotate(46.06deg); } 52% { transform: rotate(38.01deg); } }
+@keyframes ga-press { 0%,70%,100% { transform: none; } 82% { transform: translateY(6px); } }
+@keyframes ga-ink { 0% { stroke-dashoffset: 1; } 45%,100% { stroke-dashoffset: 0; } }
+@keyframes ga-write { 0%,100% { transform: translateX(-9px); } 12% { transform: translate(-4px,-3px); } 24% { transform: translate(2px,0); } 34% { transform: translate(8px,-3px); } 45%,80% { transform: translate(12px,0); } }
+@keyframes ga-hop { 0%,60%,100% { transform: none; } 30% { transform: translateY(-7px); } }
+@keyframes ga-flash { 0%,62%,72%,100% { opacity: 1; } 66%,76% { opacity: .254; } }
+@keyframes ga-flick { from { transform: scale(1,.94) skewX(-3deg); } to { transform: scale(.94,1.060) skewX(4deg); } }
+@keyframes ga-look { 0%,30%,100% { transform: translateX(-7px); } 45%,75% { transform: translateX(7px); } }
+@keyframes ga-float { 0%,100% { transform: none; } 50% { transform: translateY(-9px); } }
+@keyframes ga-spin { to { transform: rotate(360deg); } }
+@keyframes ga-glow { 0%,100% { opacity: .752; } 50% { opacity: .352; } }
+@keyframes ga-orbit { 0%,100% { transform: rotate(-14.05deg); } 50% { transform: rotate(18.01deg); } }
+@keyframes ga-sw { 0%,100% { transform: translateX(-3px); } 50% { transform: translateX(4px); } }
+@keyframes ga-run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ga-fill { from { stroke-dasharray: 0 2; } }
+@keyframes ga-hand { from { transform: rotate(-90deg); } }
+@keyframes ga-hand-2 { 0% { transform: rotate(-90deg); } }
+@keyframes ga-road { to { stroke-dashoffset: -12.1; } }
+@keyframes ga-carry { 0%,8% { offset-distance: 0%; } 60%,90% { offset-distance: 100%; opacity: 1; } 97%,100% { offset-distance: 100%; opacity: 0; } }
+@keyframes ga-patch { 0% { transform: none; } 45%,85% { transform: translate(188px,-6px); opacity: 1; } 100% { transform: translate(188px,-6px); opacity: 0; } }
+@keyframes ga-die { from { transform: rotate(-420.05deg) translateY(-14px); } }
+@keyframes ga-pop { 0% { scale: .9; } }
+@keyframes ga-jump { 0%,100% { translate: 0 0; } 35% { translate: 0 -16px; rotate: 8deg; } 70% { rotate: -5deg; } }
+@keyframes ga-shake { 25% { translate: -7px 0; } 75% { translate: 7px 0; } }
+.spin2 { animation: ga-spin 5s linear infinite; }
+.eq { transform-box: fill-box; transform-origin: 50% 100%; animation: ga-eq 900ms ease-in-out infinite alternate; }
+.clap { transform-box: fill-box; transform-origin: 0 100%; animation: ga-clap 3s cubic-bezier(.501,0,.401,1) infinite; }
+.blink { animation: ga-glow 3.600s ease-in-out infinite; } .b2 { animation-delay: -1.800s; }
+@keyframes ga-eq { from { transform: scaleY(.4); } to { transform: scaleY(1.300); } }
+@keyframes ga-clap { 0%,60%,78%,100% { transform: none; } 70% { transform: rotate(-24.09deg); } }
+@keyframes ga-wave { to { mask-position: -200px 100%, 0 0; } }
+.die { transform-box: fill-box; transform-origin: center; }
+
+/* 왼쪽 메뉴, 세로선, 본문 사이는 넉넉하게 띄운다. 간격은 .agents/tier-contract-color.json 의 sideGaps 가 검사한다 */
+@media (min-width: 1000px) {
+  html body.page-guide .site-shell #guide#guide { grid-template-columns: 208px minmax(0,1fr); column-gap: 56px; }
+  html body.page-guide .site-shell #guide#guide #guide-tabs { padding-right: 24px; }
+}
+@media (min-width: 1000px) and (max-width: 1199px) { html body.page-guide .site-shell #guide#guide { column-gap: 44px; } }
+
+/* 벽과 둥근 모서리에서 띄우기, 탭마다 두 색 고르게 */
+html body .site-shell .ga-tabs.ga-tabs > button[role="tab"] { padding-inline-start: 18px; }
+@media (max-width: 700px) { html body .site-shell .ga-tabs.ga-tabs > button[role="tab"] { padding-inline: 2px; } }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-pick { padding-inline-start: 24px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card:nth-child(2) .copy-content { background: var(--ga-soft-b); }
+html body.page-guide .site-shell #guide#guide #guide-panel .copy-card.is-optional .copy-content, html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card.is-optional .copy-content { background: var(--ga-soft-a); }
+@media (max-width: 700px) { html body.page-guide .site-shell #guide#guide #guide-panel .guide-settings-overview > .guide-card { padding: 18px 20px 18px; border-radius: 24px 24px 24px 4px; } html body.page-guide .site-shell #guide#guide #guide-panel .guide-settings-overview > .guide-card:nth-child(2) { border-radius: 24px 24px 4px 24px; } }
+html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card:has(+ .is-away)::before { content: none; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-model-features .guide-table tr:nth-child(n) .ga-row { background: color-mix(in srgb,var(--ga-a) 78%,var(--ga-w)); }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-model-features .guide-table tr:nth-child(4n) .ga-row { background: var(--ga-soft-b); }
+@media (min-width: 701px) { html body.page-guide .site-shell #guide#guide #guide-panel .guide-model-features .guide-table tbody { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 32px; } }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-pick .ga-die { width: 40px; height: 38px; }
+.ga .wall { fill: color-mix(in srgb,var(--ga-b) 30%,var(--ga-w)); stroke: none; }
+.ga .hill { fill: color-mix(in srgb,var(--ga-a) 60%,var(--ga-w)); }
+
+/* 좁은 화면의 좌우 여백. 면이 화면 끝이나 바깥 상자에 붙어 보이지 않게 한다. */
+@media (max-width: 1023px) {
+  html body .site-shell.site-shell { width: calc(100% - 44px); margin-inline: auto; }
+  html body.page-world .site-shell :is(#_#_,main) .world-room-photo { transform: none; }
+  html body.page-starts .site-shell :is(#_#_,main) .film { padding-inline: 13px; }
+  html body.page-index .site-shell :is(#_#_,main) #profile-tabs { padding-inline: 11px; }
+}
+@media (max-width: 700px) {
+  html body .site-shell.site-shell { width: calc(100% - 36px); }
+  html body.page-index .site-shell :is(#_#_,main) #profile-tabs { padding-inline: 11px; gap: 0; justify-content: space-between; }
+  html body.page-index .site-shell :is(#_#_,main) #profile-tabs button { min-width: 34px; padding-inline: 4px; }
+}
+
+/* 진한 색은 그림마다 한두 군데만: 문, 하트, 실뭉치. 큰 틀의 테두리는 검정 대신 선 색을 쓴다. */
+.ga .pt, .ga .beat { fill: var(--ga-pt); stroke: none; }
+html body .site-shell :is(#_#_#_,.window,.profile-window,.titlebar) { border-color: var(--ga-line); }
+html body .site-shell :is(#_#_#_,.npc-tree-icon,.live-file path:not(.lv-accent)) { border-color: var(--ga-mid); stroke: var(--ga-mid); }
+/* 도입부 목록은 고른 항목 하나만 진하게 두고, 나머지는 사진 위에 옅은 종이를 덮는다. */
+html body.page-starts .site-shell :is(#_#_#_,main) .scene-picker .scene-choice:not([aria-pressed="true"])::after { background-image: linear-gradient(90deg,color-mix(in srgb,var(--ga-w) 95%,transparent) 0%,color-mix(in srgb,var(--ga-w) 86%,transparent) 62%,color-mix(in srgb,var(--ga-w) 22%,transparent) 100%),var(--scene-picker-image); }
+html body.page-starts .site-shell :is(#_#_#_,main) .scene-picker .scene-choice:not([aria-pressed="true"]) .scene-picker-label { color: var(--ga-ink); text-shadow: none; }

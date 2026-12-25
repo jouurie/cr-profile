@@ -73,7 +73,7 @@
           const frame = element('iframe', 'cr-opening-component');
           const intro = match[0].startsWith('<ChaerinIntroGuide');
           frame.title = intro ? '자유 도입부 안내 미리보기' : '메신저 미리보기';
-          frame.src = (intro ? 'intro' : 'component-preview/messenger') + '.html?v=' + (intro ? '20261201-motion-warm' : '20261024-preview1');
+          frame.src = (intro ? 'intro' : 'component-preview/messenger') + '.html?v=' + (intro ? '20261220-exe-jsx' : '20261220-exe-jsx');
           frame.setAttribute('scrolling', 'no');
           prose.append(frame);
           cursor = pattern.lastIndex;
@@ -124,11 +124,28 @@
     if (!film || scenes?.length !== 5) return;
     const browser = document.createElement('div');
     browser.className = 'scene-browser';
-    browser.innerHTML = '<div class="scene-feature"><div class="scene-picture"><img class="scene-image" alt=""><button class="read-scene" type="button" aria-haspopup="dialog">전문 보기</button></div><div class="scene-caption"></div></div><div class="scene-picker" role="group" aria-label="도입부 선택"></div>';
-    const photo = browser.querySelector('.scene-image');
+    browser.innerHTML = '<div class="scene-feature"><div class="scene-picture"><div class="scene-media"></div><button class="read-scene" type="button" aria-haspopup="dialog">전문 보기</button></div><div class="scene-caption"></div></div><div class="scene-picker" role="group" aria-label="도입부 선택"></div>';
+    const media = browser.querySelector('.scene-media');
     const read = browser.querySelector('.read-scene');
     const picker = browser.querySelector('.scene-picker');
     const caption = browser.querySelector('.scene-caption');
+    const photoLayers = scenes.map((scene, index) => {
+      const layer = element('div', 'scene-media-layer');
+      layer.dataset.sceneImg = scene.image || '';
+      const fallback = element('div', 'scene-media-placeholder');
+      fallback.append(element('small', '', 'SCENE ' + String(index + 1).padStart(2, '0')), element('strong', '', scene.name));
+      layer.append(fallback);
+      if (scene.image) {
+        const photo = element('img', 'scene-image');
+        photo.alt = scene.name;
+        photo.addEventListener('load', () => { layer.classList.add('is-loaded'); }, { once: true });
+        photo.addEventListener('error', () => { photo.hidden = true; layer.classList.remove('is-loaded'); });
+        photo.src = scene.image;
+        layer.append(photo);
+      }
+      media.append(layer);
+      return layer;
+    });
     const captionLayers = scenes.map(scene => {
       const layer = document.createElement('div');
       layer.className = 'scene-caption-copy';
@@ -149,8 +166,10 @@
         layer.inert = !current;
         layer.setAttribute('aria-hidden', String(!current));
       });
-      photo.src = scene.image;
-      photo.alt = scene.name;
+      photoLayers.forEach((layer, i) => {
+        layer.inert = i !== index;
+        layer.setAttribute('aria-hidden', String(i !== index));
+      });
       read.setAttribute('aria-label', scene.name + ' 전문 보기');
       [...picker.querySelectorAll('.scene-choice')].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     };
@@ -160,7 +179,8 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'scene-choice';
-      button.style.setProperty('--scene-picker-image', 'url(' + JSON.stringify(scene.image) + ')');
+      button.dataset.sceneImg = scene.image || '';
+      if (scene.image) button.style.setProperty('--scene-picker-image', 'url(' + JSON.stringify(scene.image) + ')');
       const label = document.createElement('span');
       label.className = 'scene-picker-label';
       label.textContent = scene.name;

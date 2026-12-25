@@ -3,6 +3,8 @@ ui-menu-click.wav and ui-menu-hover.wav were synthesized for this site on 2026-1
 They use short filtered-noise contacts and damped high-frequency resonances.
 No external recording is included in the current files.
 
+ui-page-turn.wav was synthesized for Chaerin on 2026-12-20. Its short two-note glass resonance is separate from the existing mechanical click and hover cues.
+
 Previous sound package information (replaced files; retained for provenance):
 
 Menu interaction sounds

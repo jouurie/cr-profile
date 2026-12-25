@@ -2,7 +2,7 @@
    기존 규칙과 같은 선택자·같은 조건으로 글자 크기만 다시 매긴다.
    넓은 화면(701px 이상) 표: {"9":11.5,"10":12.5,"11":13.5,"12":14.5,"13":15.5,"14":16.5,"15":17.5,"16":18.5,"18":21,"32":44}
    좁은 화면 표: {"9":10.5,"10":11.5,"11":12.5,"12":13.5,"13":14,"14":15,"15":16,"16":17,"18":19,"32":34} */
-/* styles.css */
+/* styles-v2.css */
 @media(min-width:701px){
 body{font-size:15.5px}
 .brand{font-size:18.5px}
@@ -128,8 +128,8 @@ figcaption{font-size:12.5px}
 #profile-panel h3{font-size:13.5px}
 .relation-label{font-size:12.5px}
 .relation-copy{font-size:15px}
-.records-heading{font-size:11.5px}
-.records-heading span{font-size:11.5px}
+.records-heading{font-size:12px}
+.records-heading span{font-size:12px}
 .record-toggle{font-size:11.5px}
 .record-front b{font-size:12.5px}
 .record-flip{font-size:11.5px}
@@ -158,10 +158,10 @@ footer{font-size:12.5px}
 .npc-photo-button{font-size:11.5px}
 .npc-photo-change{font-size:10.5px}
 .photo-close{font-size:12.5px}
-.page-masthead>span{font-size:11.5px}
+.page-masthead>span{font-size:12px}
 .page-masthead h1{font-size:28.5px}
 .page-masthead p{font-size:13.5px}
-footer{font-size:11.5px}
+footer{font-size:12px}
 .page-npc .npc-intro{font-size:13.5px}
 .guide-topic-tabs button{font-size:13.5px}
 .guide-card{font-size:13.5px}
@@ -214,7 +214,7 @@ footer{font-size:11.5px}
 @media(max-width:700px){.hero-copy button{font-size:12.5px}}
 @media(max-width:700px){.notebook p{font-size:10.5px}}
 @media(max-width:700px){.notebook small{font-size:10.5px}}
-@media(max-width:700px){.tabs button{font-size:11.5px}}
+@media(max-width:700px){.tabs button{font-size:var(--cr-mobile-menu-size,11.5px)}}
 @media(max-width:700px){#profile-panel{font-size:12.5px}}
 @media(max-width:700px){.record-front b{font-size:11.5px}}
 @media(max-width:700px){.record-doc{font-size:10.5px}}
@@ -236,7 +236,7 @@ footer{font-size:11.5px}
 @media(max-width:700px){.page-masthead h1{font-size:24.5px}}
 @media(max-width:700px){.setting-metric strong{font-size:16px}}
 @media(max-width:700px){.guide-topic-tabs button{font-size:12.5px}}
-@media(max-width:700px){.world-lead{font-size:13.5px}}
+@media(max-width:700px){.world-lead{font-size:14px}}
 @media(max-width:700px){.world-number{font-size:25.5px}}
 @media(max-width:430px){.page-npc .npc-intro{font-size:12.5px}}
 @media(max-width:430px){.setting-metric strong{font-size:14px}}
@@ -246,7 +246,7 @@ footer{font-size:11.5px}
 @media(max-width:700px){.page-starts .opening-card b{font-size:13.5px}}
 @media(max-width:700px){.page-starts .opening-card .hint{font-size:11.5px}}
 @media(max-width:650px){.status-reference .status-field-table tbody th,.status-reference .status-field-table tbody td{font-size:12.5px}}
-/* profile-detail.css */
+/* profile-detail-v2.css */
 @media(min-width:701px){
 #profile-panel .profile-detail{font-size:14.5px}
 #profile-panel .profile-detail-title{font-size:16.5px}
@@ -266,7 +266,7 @@ footer{font-size:11.5px}
 #profile-panel .profile-relation-copy{font-size:13.5px}
 }
 @media(max-width:430px){#profile-panel .profile-detail{font-size:13.5px}}
-/* npc-extra.css */
+/* npc-extra-v2.css */
 @media(min-width:701px){
 #npc-detail .npc-name{font-size:20px}
 .npc-trait{font-size:12.5px}
@@ -277,15 +277,15 @@ footer{font-size:11.5px}
 }
 @media(max-width:700px){
 #npc-detail .npc-name{font-size:18px}
-.npc-trait{font-size:11.5px}
+.npc-trait{font-size:12px}
 .npc-original{font-size:13.5px}
-.npc-note-label{font-size:11.5px}
+.npc-note-label{font-size:12px}
 #npc-detail .npc-note p{font-size:13.5px}
 .page-npc .npc-folder{font-size:13.5px}
 }
 @media(max-width:430px){#npc-detail .npc-name{font-size:16px}}
 @media(max-width:700px){.page-npc .npc-folder{font-size:12.5px}}
-/* guide-extra.css */
+/* guide-extra-v2.css */
 @media(min-width:701px){
 .page-guide .settings-platform-badge{font-size:12.5px}
 .page-guide .settings-platforms button{font-size:14.5px}
@@ -376,7 +376,7 @@ main .guide-table-disclosure>summary{font-size:15px}
 @media(max-width:430px){.page-guide .copy-content{font-size:12.5px}}
 @media(max-width:430px){.page-guide .guide-table th,.page-guide .guide-table td{font-size:12.5px}}
 @media(max-width:430px){.page-guide .guide-nav-title{font-size:12.5px}}
-@media(max-width:430px){.page-guide #guide-tabs .guide-nav-items button{font-size:11.5px}}
+@media(max-width:430px){.page-guide #guide-tabs .guide-nav-items button{font-size:12px}}
 @media(max-width:650px){.page-guide .guide-table-disclosure>summary::after{font-size:12.5px}}
 @media(max-width:650px){.page-guide #guide-panel .guide-table-disclosure>summary::after{font-size:12.5px}}
 /* music-player.css */
@@ -400,8 +400,8 @@ main .guide-table-disclosure>summary{font-size:15px}
 .page-music .player #track-artist{font-size:12.5px}
 .page-music .player-controls button{font-size:19px}
 .page-music .player-controls #track-play{font-size:17px}
-.page-music .track-timeline{font-size:11.5px}
-.page-music .track-volume{font-size:11.5px}
+.page-music .track-timeline{font-size:12px}
+.page-music .track-volume{font-size:12px}
 .page-music #track-repeat{font-size:11.5px}
 .page-music .player .track-original{font-size:12.5px}
 .page-music .player #player-status{font-size:12.5px}
@@ -410,7 +410,7 @@ main .guide-table-disclosure>summary{font-size:15px}
 .player-function-tip{font-size:13.5px}
 .page-music #track-list .track-button::before{font-size:15px}
 }
-/* delight.css */
+/* delight-v2.css */
 @media(min-width:701px){
 .cr-ribbon-track{font-size:10.5px}
 }
@@ -430,3 +430,19 @@ main .guide-table-disclosure>summary{font-size:15px}
 @container tag-list (max-width:440px){#intro .balanced-tags>.tag-row>.kw-chip{font-size:12.5px}}
 @container tag-list (max-width:320px){#intro .balanced-tags>.tag-row>.kw-chip{font-size:12px}}
 @container tag-list (max-width:280px){#intro .balanced-tags>.tag-row>.kw-chip{font-size:11.5px}}
+
+/* 채린에만 있는 요소 */
+@media(min-width:701px) {
+  .cr-ribbon-track { font-size:10.5px }
+}
+@media(max-width:700px) {
+  .cr-ribbon-track { font-size:9.5px }
+}
+@media(min-width:701px) {
+  .cr-image-close { font-size:13.5px }
+  .cr-image-close { font-size:31px }
+}
+@media(max-width:700px) {
+  .cr-image-close { font-size:12.5px }
+  .cr-image-close { font-size:25.5px }
+}

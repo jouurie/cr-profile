@@ -262,7 +262,7 @@ if ($("#npc-list")) {
     turn = null;
     for (const animation of page.animations) animation.cancel();
     page.layer.remove();
-    if (commit) showPerson(page.index);
+    if (commit && page.index !== active) showPerson(page.index);
     if (runQueued && queued) {
       const next = queued;
       queued = null;
@@ -271,26 +271,25 @@ if ($("#npc-list")) {
   }
   function settle(page, commit) {
     page.commit = commit;
+    // 새 인물은 바로 아래에 보여 주고, 앞 인물의 종이만 그 위에서 빠르게 빠진다.
+    if (commit) { page.incoming.remove(); page.layer.classList.add('is-leaving'); showPerson(page.index); }
     const end = commit ? page.exit : 0;
     const remaining = Math.abs(end - page.distance);
     if (remaining < .5 || !page.outgoing.animate) {
       finish(page);
       return;
     }
-    const duration = Math.min(405, Math.round(135 + 280 * remaining / page.travelWidth));
-    const timing = {duration, easing: "cubic-bezier(.22,.7,.22,1)", fill: "forwards"};
+    const duration = commit ? 240 : 160;
+    const timing = {duration, easing: "cubic-bezier(.082,.823,.174,1)", fill: "forwards"};
     const slide = (sheet, offset = 0) => sheet.animate(
-      [{transform: shift(page.distance + offset)}, {transform: shift(end + offset)}], timing
+      [{transform: shift(page.distance + offset)}, ...(commit ? [{opacity: 0, offset: .8}] : []), {transform: shift(end + offset), opacity: commit ? 0 : 1}], timing
     );
     page.animations = [slide(page.outgoing)];
-    if (page.insidePaper) page.animations.push(slide(page.incoming, -page.exit));
+    if (page.insidePaper && !commit) page.animations.push(slide(page.incoming, -page.exit));
     Promise.all(page.animations.map(animation => animation.finished)).then(() => finish(page), () => {});
   }
   function requestTurn(index, direction) {
-    if (turn) {
-      queued = {index, direction};
-      return;
-    }
+    if (turn) finish(turn, turn.commit, false);
     if (index === active) return;
     turn = createTurn(index, direction, true);
     draw(turn, 0);
@@ -376,7 +375,7 @@ if ($("#npc-list")) {
 
 if($("#state-frame")){
 const frame=$('#state-frame'), feedback=$('#command-feedback');
-window.addEventListener('guide-status-platform',event=>{const platform=event.detail;if(!['elyn','nody'].includes(platform)||frame.dataset.platform===platform)return;frame.dataset.platform=platform;frame.hidden=false;frame.style.height='110px';frame.title='채린 상태창 미리보기';frame.src=(platform==='elyn'?'statepop.html':'statepop-nody.html')+'?v=20261201-motion-warm';feedback.hidden=false;feedback.textContent='명령어 선택은 이 페이지에서만 확인됩니다.';});
+window.addEventListener('guide-status-platform',event=>{const platform=event.detail;if(!['elyn','nody'].includes(platform)||frame.dataset.platform===platform)return;frame.dataset.platform=platform;frame.hidden=false;frame.style.height='110px';frame.title='채린 상태창 미리보기';frame.src=(platform==='elyn'?'statepop.html':'statepop-nody.html')+'?v=20261220-exe-jsx';feedback.hidden=false;feedback.textContent='명령어 선택은 이 페이지에서만 확인됩니다.';});
 window.addEventListener('message',event=>{if(event.source!==frame.contentWindow||!event.data||typeof event.data!=='object')return;if(event.data.type==='cr-state-size'&&Number.isFinite(event.data.height)){frame.style.height=Math.max(1,Math.ceil(event.data.height))+'px'}if(event.data.type==='cr-state-command'&&typeof event.data.command==='string'){$('#command-feedback').textContent=event.data.command+' 명령어를 선택했습니다. 로컬 미리보기에서만 확인됩니다.'}});
 
 }

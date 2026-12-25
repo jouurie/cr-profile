@@ -2,19 +2,29 @@
 html.cr-frame-shell,html.cr-frame-shell body{height:100%;overflow:hidden;scrollbar-gutter:auto}
 .cr-frame-shell body{padding-right:var(--cr-content-gutter,0px)}
 .cr-frame-shell .site-shell>main,.cr-frame-shell .site-shell>footer{display:none}
-.cr-route-frame{position:fixed;top:var(--cr-chrome-height,80px);left:0;display:block;width:100%;height:calc(100dvh - var(--cr-chrome-height,80px));border:0;background:transparent}
+/* --big: 큰 모니터에서 키우는 비율. 본문 틀은 그만큼 작게 짠 뒤 통째로 키워 화면을 채운다. */
+.cr-route-frame{--fit:calc(100% / var(--big,1));position:fixed;top:var(--cr-chrome-height,80px);left:calc((100% - var(--fit)) / 2);display:block;width:var(--fit);height:calc((100dvh - var(--cr-chrome-height,80px)) / var(--big,1));scale:var(--big,1);border:0;background:transparent}
 .cr-route-frame[hidden]{display:none}
+.cr-frame-shell .site-shell{zoom:var(--big,1)}
+.cr-frame-shell .exe-taskbar{margin-bottom:0}
+.cr-frame-shell .tc-layer{zoom:calc(1 / var(--big,1))}
+.cr-frame-shell .cr-click-hearts>span{scale:var(--big,1)}
+.cr-frame-shell dialog.cr-opening-preview{zoom:var(--big,1);max-height:calc((100dvh - 32px) / var(--big,1))}
 .cr-frame-content .site-shell>header,.cr-frame-content .cr-delight-ribbon{display:none!important}
-.cr-frame-content .site-shell>main{display:block}
+.cr-frame-content .site-shell{min-height:100dvh;display:flex;flex-direction:column}
+.cr-frame-content .site-shell>main{display:block;flex:1 0 auto;min-height:0}
+.cr-frame-content .site-shell>footer{flex:none}
 
+/* 진짜 커서라 늦게 따라오지 않는다. 모든 칸이 1px 격자에 맞고, 화면 배율마다 맞는 크기를 쓴다. */
+:root{--cur:image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Cpath fill='%230b0a0d' d='M0 2h4v1h-4zM0 3h4v1h-4zM0 4h6v1h-6zM0 5h2v1h-2zM4 5h2v1h-2zM0 6h2v1h-2zM4 6h4v1h-4zM0 7h2v1h-2zM6 7h2v1h-2zM0 8h2v1h-2zM6 8h4v1h-4zM0 9h2v1h-2zM8 9h2v1h-2zM0 10h2v1h-2zM8 10h4v1h-4zM0 11h2v1h-2zM10 11h2v1h-2zM0 12h2v1h-2zM10 12h4v1h-4zM0 13h2v1h-2zM12 13h2v1h-2zM0 14h2v1h-2zM8 14h8v1h-8zM0 15h2v1h-2zM9 15h7v1h-7zM0 16h2v1h-2zM6 16h1v1h-1zM9 16h1v1h-1zM0 17h2v1h-2zM5 17h2v1h-2zM9 17h1v1h-1zM0 18h2v1h-2zM4 18h4v1h-4zM10 18h1v1h-1zM0 19h2v1h-2zM3 19h1v1h-1zM5 19h3v1h-3zM10 19h1v1h-1zM0 20h3v1h-3zM6 20h3v1h-3zM11 20h1v1h-1zM0 21h2v1h-2zM6 21h3v1h-3zM11 21h1v1h-1zM0 22h1v1h-1zM7 22h3v1h-3zM12 22h1v1h-1zM7 23h3v1h-3zM12 23h1v1h-1zM8 24h3v1h-3zM13 24h1v1h-1zM8 25h3v1h-3zM13 25h1v1h-1zM9 26h6v1h-6zM9 27h6v1h-6z'/%3E%3Cpath fill='%2375bae6' d='M2 5h2v1h-2zM2 6h2v1h-2zM2 7h4v1h-4zM2 8h4v1h-4zM2 9h6v1h-6zM2 10h6v1h-6zM2 11h8v1h-8zM2 12h8v1h-8zM2 13h10v1h-10zM2 14h6v1h-6zM2 15h5v1h-5zM2 16h4v1h-4zM2 17h3v1h-3zM2 18h2v1h-2zM2 19h1v1h-1z'/%3E%3Cpath fill='%23613321' d='M7 15h2v1h-2zM7 16h2v1h-2zM7 17h2v1h-2zM8 18h2v1h-2zM8 19h2v1h-2zM9 20h2v1h-2zM9 21h2v1h-2zM10 22h2v1h-2zM10 23h2v1h-2zM11 24h2v1h-2zM11 25h2v1h-2zM21 19h3v1h-3zM26 19h3v1h-3zM21 20h3v1h-3zM26 20h3v1h-3zM21 21h8v1h-8zM21 22h8v1h-8zM21 23h8v1h-8zM23 24h4v1h-4zM23 25h4v1h-4zM24 26h2v1h-2zM24 27h2v1h-2z'/%3E%3C/svg%3E") 1x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Cpath fill='%230b0a0d' d='M0 2h4v1h-4zM0 3h4v1h-4zM0 4h6v1h-6zM0 5h2v1h-2zM4 5h2v1h-2zM0 6h2v1h-2zM4 6h4v1h-4zM0 7h2v1h-2zM6 7h2v1h-2zM0 8h2v1h-2zM6 8h4v1h-4zM0 9h2v1h-2zM8 9h2v1h-2zM0 10h2v1h-2zM8 10h4v1h-4zM0 11h2v1h-2zM10 11h2v1h-2zM0 12h2v1h-2zM10 12h4v1h-4zM0 13h2v1h-2zM12 13h2v1h-2zM0 14h2v1h-2zM8 14h8v1h-8zM0 15h2v1h-2zM9 15h7v1h-7zM0 16h2v1h-2zM6 16h1v1h-1zM9 16h1v1h-1zM0 17h2v1h-2zM5 17h2v1h-2zM9 17h1v1h-1zM0 18h2v1h-2zM4 18h4v1h-4zM10 18h1v1h-1zM0 19h2v1h-2zM3 19h1v1h-1zM5 19h3v1h-3zM10 19h1v1h-1zM0 20h3v1h-3zM6 20h3v1h-3zM11 20h1v1h-1zM0 21h2v1h-2zM6 21h3v1h-3zM11 21h1v1h-1zM0 22h1v1h-1zM7 22h3v1h-3zM12 22h1v1h-1zM7 23h3v1h-3zM12 23h1v1h-1zM8 24h3v1h-3zM13 24h1v1h-1zM8 25h3v1h-3zM13 25h1v1h-1zM9 26h6v1h-6zM9 27h6v1h-6z'/%3E%3Cpath fill='%2375bae6' d='M2 5h2v1h-2zM2 6h2v1h-2zM2 7h4v1h-4zM2 8h4v1h-4zM2 9h6v1h-6zM2 10h6v1h-6zM2 11h8v1h-8zM2 12h8v1h-8zM2 13h10v1h-10zM2 14h6v1h-6zM2 15h5v1h-5zM2 16h4v1h-4zM2 17h3v1h-3zM2 18h2v1h-2zM2 19h1v1h-1z'/%3E%3Cpath fill='%23613321' d='M7 15h2v1h-2zM7 16h2v1h-2zM7 17h2v1h-2zM8 18h2v1h-2zM8 19h2v1h-2zM9 20h2v1h-2zM9 21h2v1h-2zM10 22h2v1h-2zM10 23h2v1h-2zM11 24h2v1h-2zM11 25h2v1h-2zM21 19h3v1h-3zM26 19h3v1h-3zM21 20h3v1h-3zM26 20h3v1h-3zM21 21h8v1h-8zM21 22h8v1h-8zM21 23h8v1h-8zM23 24h4v1h-4zM23 25h4v1h-4zM24 26h2v1h-2zM24 27h2v1h-2z'/%3E%3C/svg%3E") 2x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Cpath fill='%230b0a0d' d='M0 2h4v1h-4zM0 3h4v1h-4zM0 4h6v1h-6zM0 5h2v1h-2zM4 5h2v1h-2zM0 6h2v1h-2zM4 6h4v1h-4zM0 7h2v1h-2zM6 7h2v1h-2zM0 8h2v1h-2zM6 8h4v1h-4zM0 9h2v1h-2zM8 9h2v1h-2zM0 10h2v1h-2zM8 10h4v1h-4zM0 11h2v1h-2zM10 11h2v1h-2zM0 12h2v1h-2zM10 12h4v1h-4zM0 13h2v1h-2zM12 13h2v1h-2zM0 14h2v1h-2zM8 14h8v1h-8zM0 15h2v1h-2zM9 15h7v1h-7zM0 16h2v1h-2zM6 16h1v1h-1zM9 16h1v1h-1zM0 17h2v1h-2zM5 17h2v1h-2zM9 17h1v1h-1zM0 18h2v1h-2zM4 18h4v1h-4zM10 18h1v1h-1zM0 19h2v1h-2zM3 19h1v1h-1zM5 19h3v1h-3zM10 19h1v1h-1zM0 20h3v1h-3zM6 20h3v1h-3zM11 20h1v1h-1zM0 21h2v1h-2zM6 21h3v1h-3zM11 21h1v1h-1zM0 22h1v1h-1zM7 22h3v1h-3zM12 22h1v1h-1zM7 23h3v1h-3zM12 23h1v1h-1zM8 24h3v1h-3zM13 24h1v1h-1zM8 25h3v1h-3zM13 25h1v1h-1zM9 26h6v1h-6zM9 27h6v1h-6z'/%3E%3Cpath fill='%2375bae6' d='M2 5h2v1h-2zM2 6h2v1h-2zM2 7h4v1h-4zM2 8h4v1h-4zM2 9h6v1h-6zM2 10h6v1h-6zM2 11h8v1h-8zM2 12h8v1h-8zM2 13h10v1h-10zM2 14h6v1h-6zM2 15h5v1h-5zM2 16h4v1h-4zM2 17h3v1h-3zM2 18h2v1h-2zM2 19h1v1h-1z'/%3E%3Cpath fill='%23613321' d='M7 15h2v1h-2zM7 16h2v1h-2zM7 17h2v1h-2zM8 18h2v1h-2zM8 19h2v1h-2zM9 20h2v1h-2zM9 21h2v1h-2zM10 22h2v1h-2zM10 23h2v1h-2zM11 24h2v1h-2zM11 25h2v1h-2zM21 19h3v1h-3zM26 19h3v1h-3zM21 20h3v1h-3zM26 20h3v1h-3zM21 21h8v1h-8zM21 22h8v1h-8zM21 23h8v1h-8zM23 24h4v1h-4zM23 25h4v1h-4zM24 26h2v1h-2zM24 27h2v1h-2z'/%3E%3C/svg%3E") 4x);--cur-act:image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Cpath fill='%230B0A0D' d='M8 1h5v9h2V8h5v3h3v2h3v3h2v10h-2v3H12v-2h-2v-4H8v-3H5v-3H3v-4h4v2h1z'/%3E%3Cpath fill='%23FFF7E2' d='M9 3h2v13h2v-4h3v4h2v-5h2v5h2v-2h2v4h2v7h-2v2H13v-2h-2v-4H9v-3H6v-3h1v2h2z'/%3E%3Cpath fill='%23FAD461' d='M14 19h3v2h2v-2h3v4h-2v2h-4v-2h-2z'/%3E%3Cpath fill='%2375BAE6' d='M13 27h11v2H13z'/%3E%3C/svg%3E") 1x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Cpath fill='%230B0A0D' d='M8 1h5v9h2V8h5v3h3v2h3v3h2v10h-2v3H12v-2h-2v-4H8v-3H5v-3H3v-4h4v2h1z'/%3E%3Cpath fill='%23FFF7E2' d='M9 3h2v13h2v-4h3v4h2v-5h2v5h2v-2h2v4h2v7h-2v2H13v-2h-2v-4H9v-3H6v-3h1v2h2z'/%3E%3Cpath fill='%23FAD461' d='M14 19h3v2h2v-2h3v4h-2v2h-4v-2h-2z'/%3E%3Cpath fill='%2375BAE6' d='M13 27h11v2H13z'/%3E%3C/svg%3E") 2x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Cpath fill='%230B0A0D' d='M8 1h5v9h2V8h5v3h3v2h3v3h2v10h-2v3H12v-2h-2v-4H8v-3H5v-3H3v-4h4v2h1z'/%3E%3Cpath fill='%23FFF7E2' d='M9 3h2v13h2v-4h3v4h2v-5h2v5h2v-2h2v4h2v7h-2v2H13v-2h-2v-4H9v-3H6v-3h1v2h2z'/%3E%3Cpath fill='%23FAD461' d='M14 19h3v2h2v-2h3v4h-2v2h-4v-2h-2z'/%3E%3Cpath fill='%2375BAE6' d='M13 27h11v2H13z'/%3E%3C/svg%3E") 4x)}
 /* Two native pixel cursors keep the visible tip in both frames. */
-html,body{cursor:auto;--page-cursor-art:normal}
-:is(button,a[href],summary,[role="button"],[role="tab"],input[type="range"]),img[data-cr-zoom]{cursor:pointer!important;--page-cursor-art:action!important}
-:is(button:disabled,[aria-disabled="true"]){cursor:default!important;--page-cursor-art:normal!important}
+html,body{cursor:var(--cur) 2 2,auto}
+:is(button,a[href],summary,[role="button"],[role="tab"],input[type="range"]),img[data-cr-zoom]{cursor:var(--cur-act) 10 2,pointer!important}
+:is(button:disabled,[aria-disabled="true"]){cursor:var(--cur) 2 2,default!important}
 
 /* The full image opens above both frames and keeps the original proportions. */
 .cr-image-viewer{width:fit-content;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:42px 12px 12px;border:1px solid var(--blue);border-radius:5px;background:var(--bg);overflow:auto;color:var(--ink)}
-.cr-image-viewer::backdrop{background:rgba(32,21,47,.7)}
+.cr-image-viewer::backdrop{background:rgba(32,21,47,.702)}
 .cr-image-viewer img{display:block;max-width:calc(100vw - 58px);max-height:calc(100dvh - 100px);width:auto;height:auto;object-fit:contain;margin:auto}
 .cr-image-close{position:absolute;right:10px;top:8px;background:var(--pinkpaper);font-size:11px;min-height:26px}
 @media (hover:hover) and (pointer:fine){.cr-image-close:hover{background:var(--pink)}}@media (hover:none),(pointer:coarse),(pointer:none){.cr-image-close:active{background:var(--pink)}}
@@ -31,35 +41,47 @@ html,body{cursor:auto;--page-cursor-art:normal}
 .cr-route-frame.cr-frame-entering{z-index:1;will-change:transform,opacity}
 
 /* Page entry settles with the frame instead of fading again in a stagger. */
-.cr-frame-content :is(.page-masthead,.page-index .hero,.page-world .world-lead,.page-starts .film,.page-npc #npc,.page-music .music-layout,.world-grid > .world-card){animation-duration:120ms;animation-delay:0ms}
+.cr-frame-content :is(.page-masthead,.page-index .hero,.page-world .world-lead,.page-starts .film,.page-npc #npc,.page-music .music-layout,.world-grid > .world-card){animation-duration:118ms;animation-delay:0ms}
 
-/* Keep the mobile page menu on one reachable row. */
-@media(max-width:700px){.cr-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]{flex-wrap:nowrap;overflow-x:auto;min-width:0}.cr-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]>a{flex:0 0 auto;white-space:nowrap}}
-
-/* The narrow menu keeps native horizontal touch scrolling and a hidden track. */
-@media(max-width:700px){.cr-frame-shell .site-shell>header>nav[aria-label]{scrollbar-width:none;touch-action:pan-x}.cr-frame-shell .site-shell>header>nav[aria-label]::-webkit-scrollbar{display:none}}
+/* Fixed, whole-cell mobile menu pages and keyboard/touch access. */
 .cr-frame-shell .site-shell>header>.cr-menu-arrow{display:none}
 @media(max-width:700px){
-  .cr-frame-shell .site-shell>header{position:relative;--menu-left:0px;--menu-right:0px}
-  .cr-frame-shell .site-shell>header:has(>.cr-menu-arrow.is-left:not(:disabled)){--menu-left:24px}
-  .cr-frame-shell .site-shell>header:has(>.cr-menu-arrow.is-right:not(:disabled)){--menu-right:24px}
+  .cr-frame-shell .site-shell>header{position:relative}
   .cr-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]{
-    flex-basis:calc(100% - var(--menu-left) - var(--menu-right));
-    margin-inline:var(--menu-left) var(--menu-right);
-    justify-content:flex-start;
-    gap:2px;
-    mask-image:linear-gradient(to right,transparent 0,#000 min(8px,var(--menu-left)),#000 calc(100% - min(8px,var(--menu-right))),transparent 100%);
+    display:flex;flex-flow:row nowrap;flex-basis:100%;min-width:0;gap:4px;
+    margin-inline:0;justify-content:center;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;mask-image:none;
   }
-  .cr-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]>a{padding-inline:3px}
-  .cr-frame-shell .site-shell>header>.cr-menu-arrow{position:absolute;top:var(--cr-menu-top);display:grid;place-items:center;width:24px;min-width:24px;height:var(--cr-menu-height);min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);box-shadow:none;font-size:0;line-height:1;transition:color 120ms ease;-webkit-tap-highlight-color:transparent}
-  .cr-frame-shell .site-shell>header>.cr-menu-arrow.is-left{left:0}
-  .cr-frame-shell .site-shell>header>.cr-menu-arrow.is-right{right:0}
-  .cr-frame-shell .site-shell>header>.cr-menu-arrow::before{content:"";display:block;width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(-135deg)}
-  .cr-frame-shell .site-shell>header>.cr-menu-arrow.is-right::before{transform:rotate(45deg)}
-  .cr-frame-shell .site-shell>header>.cr-menu-arrow:disabled{visibility:hidden}
+  .cr-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]::-webkit-scrollbar{display:none}
+  .cr-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]>a{
+    flex:0 0 auto;white-space:nowrap;min-width:44px;min-height:44px;padding-inline:4px;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .cr-frame-shell .site-shell>header.is-menu-paged>nav[aria-label="페이지 메뉴"]{
+    flex-basis:calc(100% - 68px);margin-inline:34px;justify-content:flex-start;scroll-snap-type:x mandatory;
+  }
+  .cr-frame-shell .site-shell>header.is-menu-paged>nav[aria-label="페이지 메뉴"]>a{
+    flex:0 0 var(--menu-cell-width,87px);box-sizing:border-box;scroll-snap-align:start;
+  }
+  .cr-frame-shell .site-shell>header.is-menu-paged>.cr-menu-arrow{
+    position:absolute;top:var(--cr-menu-top);display:grid;place-items:center;width:44px;min-width:44px;height:var(--cr-menu-height);min-height:44px;
+    margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);box-shadow:none;font-size:0;line-height:1;transition:color 158ms ease;-webkit-tap-highlight-color:transparent;
+  }
+  .cr-frame-shell .site-shell>header>.cr-menu-arrow.is-left{inset-inline-start:-10px}
+  .cr-frame-shell .site-shell>header>.cr-menu-arrow.is-right{inset-inline-end:-10px}
+  .cr-frame-shell .site-shell>header>.cr-menu-arrow::before{content:"";display:block;width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(-135.05deg)}
+  .cr-frame-shell .site-shell>header>.cr-menu-arrow.is-right::before{transform:rotate(45.06deg)}
   .cr-frame-shell .site-shell>header>.cr-menu-arrow:not(:disabled):active{color:var(--pink)}
 }
 @media(max-width:700px) and (hover:hover) and (pointer:fine){.cr-frame-shell .site-shell>header>.cr-menu-arrow:not(:disabled):hover{color:var(--pink)}}
+/* Static navigation exposes every whole label without needing JavaScript arrows. */
+@media(max-width:800px){
+  html:not(.cr-frame-shell):not(.cr-frame-content) .site-shell>header{flex-wrap:wrap}
+  html:not(.cr-frame-shell):not(.cr-frame-content) .site-shell>header>nav[aria-label="페이지 메뉴"]{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(87px,1fr));gap:4px;flex:0 0 100%;width:100%;margin-inline:0;overflow:visible;mask-image:none;order:3;
+  }
+  html:not(.cr-frame-shell):not(.cr-frame-content) .site-shell>header>nav[aria-label="페이지 메뉴"]>a{
+    display:flex;justify-content:center;align-items:center;box-sizing:border-box;min-width:44px;min-height:44px;padding-inline:4px;white-space:nowrap;
+  }
+}
 
 /* One titleless, viewport-contained image enlargement surface. */
 .cr-image-viewer{padding-top:60px;overflow:hidden}
@@ -140,7 +162,7 @@ html.cr-frame-content .opening-detail{padding-top:16px}
 
   .cr-frame-content .page-npc .npc-notes {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,479px),1fr));
     align-items: stretch;
     gap: 14px;
   }
@@ -210,7 +232,7 @@ html.cr-frame-content .opening-detail{padding-top:16px}
 
   .site-shell #guide-tabs .guide-nav-items button {
     line-height: 1.45;
-    padding: 6px 8px;
+    padding: 4px 8px;
   }
 
   .site-shell #guide-panel .settings-platforms button {
@@ -285,7 +307,7 @@ html.cr-frame-content .opening-detail{padding-top:16px}
   .site-shell #profile-panel { height: clamp(220px, 16vw, 294px); }
   .site-shell #opening-list .cr-opening-preview-button { min-height: 28px; }
   .site-shell .player #track-title { max-height: none; }
-  .site-shell #track-list .track-button { min-height: 62px; padding: 7px 12px; }
+  .site-shell #track-list .track-button { min-height: 62px; padding: 8px 12px; }
 }
 
 @media (min-width: 1200px) {
@@ -313,3 +335,6 @@ html.cr-frame-content .opening-detail{padding-top:16px}
     line-height: 1.65;
   }
 }
+
+/* 앞 인물의 종이는 바탕 없이 빠져서 새 인물을 가리지 않는다. */
+#npc-detail#npc-detail .npc-swipe-stage.is-leaving,#npc-detail#npc-detail .npc-swipe-stage.is-leaving .npc-swipe-sheet{background:none;box-shadow:none}

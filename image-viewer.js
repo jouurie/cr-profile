@@ -39,6 +39,28 @@
   }
 
   let lastImage;
+  function showZoomIndicator(image) {
+    const parent = image.parentElement;
+    if (!parent) return;
+    const ownBox = image.localName !== 'img';
+    const host = ownBox ? image : parent;
+    if (getComputedStyle(host).position === 'static') host.classList.add('exe-zoom-anchor');
+    const marker = document.createElement('span');
+    marker.className = 'exe-zoom-indicator';
+    marker.setAttribute('aria-hidden', 'true');
+    marker.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="7.5" cy="7.5" r="4.5"/><path d="m11 11 4 4" stroke-linecap="round"/></svg>';
+    if (ownBox) image.append(marker); else image.after(marker);
+    const align = () => {
+      const visible = image.offsetWidth >= 26 && image.offsetHeight >= 26 && !image.hidden && (ownBox || image.complete && image.naturalWidth > 0);
+      marker.hidden = !visible;
+      if (!visible) return;
+      marker.style.left = (ownBox ? image.clientWidth : image.offsetLeft + image.offsetWidth) - 26 + 'px';
+      marker.style.top = (ownBox ? image.clientHeight : image.offsetTop + image.offsetHeight) - 26 + 'px';
+    };
+    image.addEventListener('load', align);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(align).observe(image);
+    align();
+  }
   function decorate() {
     document.querySelectorAll('main img:not([data-cr-zoom]),.npc-atlas-slot:not([data-cr-zoom])').forEach(image => {
       if (image.matches('.player > img, #intro .scene > img') || image.closest('a,button,[role="button"]')) return;
@@ -46,6 +68,7 @@
       image.tabIndex = 0;
       image.setAttribute('role', 'button');
       image.setAttribute('aria-label', (image.alt || image.getAttribute('aria-label') || '이미지') + ' 크게 보기');
+      showZoomIndicator(image);
     });
   }
   function open(image) {

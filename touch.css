@@ -1,0 +1,16 @@
+/* 채린 사이트 올림, 누름, 등장 반응이 그리는 선. 외곽선보다 옅게 두고, 화면 배치에는 관여하지 않는다. */
+html { overflow-x: hidden; }
+.tc-layer { position: fixed; inset: 0; z-index: 140; overflow: hidden; pointer-events: none; contain: strict; }
+.tc-mark { position: absolute; overflow: visible; }
+.tc-mark * { fill: none; stroke: var(--tc-line, #c9961f); stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
+.tc-knit { stroke-dasharray: 1; opacity: .752; animation: tc-knit 838ms cubic-bezier(.354,.102,.301,1) both; }
+.tc-far { opacity: .603; animation-duration: 1079ms; }
+.tc-mark .tc-yarn { fill: #fad461; }
+.tc-mark :is(.tc-ball,.tc-throw) * { stroke-width: 1.500; }
+.tc-ball { animation: tc-ball 838ms cubic-bezier(.354,.102,.301,1) both; }
+.tc-small > * { scale: .62; }
+.tc-throw { offset-path: path("M0 0C10-52 46-56 58-14c5 18-4 30-14 24s2-26 22-18 26 26 54 26"); offset-rotate: 0deg; animation: tc-throw 1079ms cubic-bezier(.354,.102,.301,1) both; }
+@keyframes tc-knit { 0% { stroke-dashoffset: 1; } 68% { stroke-dashoffset: 0; opacity: .752; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes tc-ball { 0% { transform: none; opacity: 1; } 68% { transform: translateX(var(--to)) rotate(720deg); opacity: 1; } 100% { transform: translateX(var(--to)) rotate(760.03deg); opacity: 0; } }
+@keyframes tc-throw { 0% { offset-distance: 0%; rotate: 0deg; scale: .4; opacity: .902; } 68% { offset-distance: 100%; rotate: 900deg; scale: 1.300; opacity: .902; } 100% { offset-distance: 100%; rotate: 940deg; scale: 1.300; opacity: 0; } }
+html[data-mode="honest"] .tc-layer { --tc-line: #fad461; }

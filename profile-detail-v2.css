@@ -1,0 +1,66 @@
+/* Shared profile rows. The page shell owns panel geometry and scrolling. */
+#profile-panel { --profile-heading-gap: 12px; --profile-row-gap: 6px; --profile-group-gap: 12px; }
+#profile-panel .profile-detail{display:grid;gap:var(--profile-heading-gap);color:#0b0a0d;font-size:12px;font-weight:500;line-height:1.8;word-break:keep-all;overflow-wrap:break-word}
+#profile-panel .profile-detail-title{display:table;width:fit-content;margin:0;padding:0 1px 3px;border-bottom:3px solid #fad461;font-size:14px;font-weight:800;line-height:1.5;color:#0b0a0d}
+#profile-panel .profile-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--profile-row-gap);margin:0}
+#profile-panel .profile-facts--expanded{grid-template-columns:minmax(0,1fr)}
+#profile-panel .profile-fact{display:flex;align-items:baseline;gap:9px;padding:5px 9px;border:1px solid #75bae6;border-radius:5px;background:#eef6fc}
+#profile-panel .profile-fact:nth-child(4n+1),#profile-panel .profile-fact:nth-child(4n+4){background:#fff7e2;border-color:#fad461}
+#profile-panel .profile-fact dt{flex-shrink:0;margin:0;color:#5e656e;font-size:12px;font-weight:400;line-height:1.8}
+#profile-panel .profile-fact dd{min-width:0;margin:0;color:#0b0a0d;font-size:12px;font-weight:400;line-height:1.8}
+#profile-panel .profile-detail-groups{display:grid;gap:var(--profile-group-gap);min-width:0}
+#profile-panel .profile-detail-group,#profile-panel .profile-detail-lines{display:grid;gap:var(--profile-row-gap);min-width:0}
+#profile-panel .profile-group-title{margin:0;font-size:12px;font-weight:400;line-height:1.5}
+#profile-panel .profile-detail-line{margin:0;font-weight:400}
+
+#record-list > .record-toggle { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; min-height: 98px; word-break: keep-all; }
+#record-list > .record-toggle > :is(.record-front, .record-back) { grid-area: 1 / 1; }
+#record-list .record-front { display: flex; height: auto; gap: 3px; }
+#record-list .record-phrase { display: inline-block; }
+#record-list .record-back { display: block; align-self: center; visibility: hidden; }
+#record-list > [aria-expanded="true"] .record-front { visibility: hidden; }
+#record-list > [aria-expanded="true"] .record-back { visibility: visible; }
+
+/* A compact file beneath the related record cards. */
+.arrival-note {
+  width: fit-content;
+  max-width: min(100%, 34rem);
+  margin: 8px 0 0;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: var(--pinkpaper);
+  color: var(--ink);
+}
+.arrival-note > summary {
+  min-height: 44px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+}
+.arrival-note > summary::marker { color: var(--ink); }
+.arrival-note > summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .arrival-note > summary:hover { background: var(--pink); }
+}
+.arrival-note > summary:active { background: var(--pink); }
+.arrival-note > dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 14px;
+  margin: 0;
+  padding: 11px 14px 12px;
+  border-top: 1px solid var(--pink);
+  background: var(--white);
+  border-radius: 0 0 4px 4px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.arrival-note dt { font-weight: 400; }
+.arrival-note dd { margin: 0; overflow-wrap: anywhere; }

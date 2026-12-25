@@ -8,15 +8,15 @@
   const trigger = document.createElement('summary');
   trigger.setAttribute('aria-label','다른 캐릭터'); trigger.title='다른 캐릭터'; trigger.innerHTML="<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2\"/></svg>";
   const mark = document.createElement('span');
-  mark.className = 'character-switch-mark'; mark.setAttribute('aria-hidden', 'true'); mark.innerHTML = "<svg viewBox=\"0 0 12 12\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path d=\"M6 1v10M1 6h10\"/></svg>";
+  mark.className = 'character-switch-mark'; mark.setAttribute('aria-hidden', 'true'); mark.innerHTML = "<svg viewBox=\"0 0 12 12\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path d=\"M2 4l4 4 4-4\"/></svg>";
   trigger.append(mark);
   const list = document.createElement('ul'); list.className = 'character-switch-list';
   const characters = [
-    { id: 'home', name: '소개 페이지', href: 'https://web.rie.nz/' },
-    { id: 'ww', name: '와이어트, 웨이드', href: 'https://web.rie.nz/ww-profile/' },
-    { id: 'ig', name: '이결', href: 'https://web.rie.nz/ig-profile/' },
-    { id: 'cr', name: '채린', href: 'https://web.rie.nz/cr-profile/' },
-    { id: 'sh', name: '세혁', href: 'https://web.rie.nz/sh-profile/' }
+    { id: 'home', name: '소개 페이지', href: '../index.html' },
+    { id: 'ww', name: '와이어트, 웨이드', href: '../ww-profile/index.html' },
+    { id: 'ig', name: '이결', href: '../ig-profile/index.html' },
+    { id: 'cr', name: '채린', href: './index.html' },
+    { id: 'sh', name: '세혁', href: '../sh-profile/index.html' }
   ];
   characters.forEach(character => {
     const item = document.createElement('li');
