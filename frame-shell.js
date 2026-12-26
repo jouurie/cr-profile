@@ -394,13 +394,13 @@
       navigate(next.href, false, link.classList.contains('brand'));
     });
     addEventListener('popstate', event => navigate(event.state?.crRoute || location.href, true));
-    // 큰 모니터에서는 메뉴와 본문을 같은 비율로 키운다. 1600px까지는 그대로, 3840px에서 1.5배다.
+    // PC에서는 메뉴와 본문을 같은 비율로 맞춘다. 1400px부터 1920px까지 0.88배, 그 위로도 1배를 넘지 않는다.
     // 확대된 상자의 좌표는 브라우저마다 다르게 나와서, 확대하지 않은 표지로 메뉴의 아래 끝을 잰다.
     const foot = document.createElement('div');
     shell.after(foot);
     const size = () => {
       const style = document.documentElement.style;
-      style.setProperty('--big', Math.min(1.5, Math.max(1, 1 + (innerWidth - 1600) / 4480)).toFixed(4));
+      style.setProperty('--big', (innerWidth < 1400 ? 1 : Math.min(1, Math.max(.88, .88 + (innerWidth - 1920) / 4480))).toFixed(4));
       style.setProperty('--cr-chrome-height', Math.ceil(foot.getBoundingClientRect().top) + 'px');
       requestAnimationFrame(() => activeFrame?.contentWindow?.CRSyncLayout?.());
     };

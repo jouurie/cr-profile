@@ -79,9 +79,6 @@ html[data-character] body.exe-desktop-stage .site-shell .exe-properties .tag-row
 @media (hover: hover) and (pointer: fine) { html[data-character] body.exe-desktop-stage .site-shell .exe-properties .tag-row > span:hover { animation: lv-swing 698ms ease; } }
 html[data-character] body.exe-desktop-stage .site-shell #profile-tabs button:is([aria-selected="true"],:not([aria-selected="true"])) { border-radius: 10px 10px 0 0; }
 @media (max-width: 460px) { :root:not([data-mode="honest"]) .exe-scene-pins { display: none; } }
-html[data-character] body.exe-desktop-stage .site-shell #profile-panel .profile-facts .profile-fact { padding: 4px 12px 8px; background: none; border-bottom: 1px dashed var(--exe-edge); }
-html[data-character] body.exe-desktop-stage .site-shell #profile-panel .profile-facts .profile-fact dt { padding: 5px 16px 5px 9px; background: color-mix(in srgb,var(--exe-title-a) 55%,var(--exe-surface)); color: var(--exe-ink); clip-path: polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%); }
-html[data-character] body.exe-desktop-stage .site-shell #profile-panel .profile-facts .profile-fact:is(:nth-child(4n+1),:nth-child(4n+4)) dt { background: var(--exe-title-b); }
 #record-list { filter: drop-shadow(1px 0 0 var(--exe-edge)) drop-shadow(-1px 0 0 var(--exe-edge)) drop-shadow(0 1px 0 var(--exe-edge)) drop-shadow(0 -1px 0 var(--exe-edge)); }
 html[data-character] body.exe-desktop-stage .site-shell #record-list > .record-toggle.record-toggle { outline: 0; border: 0; transition: translate 196ms cubic-bezier(.301,1.504,.503,1), background-color 118ms ease; }
 html[data-character] body.exe-desktop-stage .site-shell #record-list > .record-toggle.record-toggle:focus-visible { outline: 2px solid var(--exe-focus); outline-offset: -5px; }
@@ -109,11 +106,6 @@ html[data-character] body.exe-desktop-stage .site-shell #npc-directory .npc-dire
 html[data-character] body.exe-desktop-stage .site-shell .scene-picker .scene-choice { border: 0; border-radius: 6px 26px 26px 6px; transition: translate 239ms cubic-bezier(.301,1.504,.503,1), background-color 158ms ease; }
 html[data-character] body.exe-desktop-stage .site-shell .scene-picker .scene-choice[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--exe-accent); }
 @media (max-width: 700px) { html[data-character] body.exe-desktop-stage .site-shell .scene-picker .scene-choice[aria-pressed="true"] { translate: 0 0; } }
-html[data-character] body.exe-desktop-stage .site-shell #guide-panel .command-explainer > code { background: none; border: 0; padding-inline: 0; color: var(--exe-ink); }
-html .page-guide .site-shell #guide-panel .command-guide-grid { gap: var(--guide-group-gap) 40px; }
-html .page-guide .site-shell #guide-panel .command-guide-grid > .guide-card { padding: 0; border: 0; box-shadow: none; background: none; }
-html .page-guide .site-shell #guide-panel .command-guide-grid > .guide-card > h3 { width: fit-content; padding: 0 6px 1px 0; border: 0; background: linear-gradient(var(--pink),var(--pink)) 0 92%/100% 34% no-repeat; animation: lv-marker-low 556ms cubic-bezier(.401,0,.202,1) both; }
-@media (min-width: 1200px) { html .page-guide .site-shell #guide-panel .command-guide-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } html .page-guide .site-shell #guide-panel .command-guide-grid > .guide-card { grid-column: auto; grid-template-columns: 6.3em minmax(0,1fr); align-content: start; } }
 
 /* 등장 */
 
@@ -129,10 +121,6 @@ html .page-guide .site-shell #guide-panel .command-guide-grid > .guide-card > h3
 .lv-birds path { fill: none; stroke: #2b3d6b; stroke-width: 3; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 100%; animation: lv-flap 520ms ease-in-out calc(var(--i) * -170ms) infinite alternate; }
 .lv-leaves path { fill: #c9da3f; stroke: #5d7a24; stroke-width: 1.200; opacity: 0; transform-box: fill-box; transform-origin: center; animation: lv-leaf 7.500s linear calc(var(--i) * -1.300s) infinite; }
 .live-cue { margin-inline: auto; }
-html .page-guide .site-shell #guide-panel .command-guide-grid { gap: var(--guide-group-gap) 40px; }
-html .page-guide .site-shell #guide-panel .command-guide-grid > .guide-card { padding: 0; border: 0; box-shadow: none; background: none; }
-html .page-guide .site-shell #guide-panel .command-guide-grid > .guide-card > h3 { width: fit-content; padding: 0 6px 1px 0; border: 0; background: linear-gradient(var(--pink),var(--pink)) 0 92%/100% 34% no-repeat; animation: lv-marker-low 556ms cubic-bezier(.401,0,.202,1) both; }
-@media (min-width: 1200px) { html .page-guide .site-shell #guide-panel .command-guide-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } html .page-guide .site-shell #guide-panel .command-guide-grid > .guide-card { grid-column: auto; grid-template-columns: 6.3em minmax(0,1fr); align-content: start; } }
 
 /* 등장 */
 .site-shell main > .page-masthead h1 { background-repeat: no-repeat; animation: lv-marker 698ms cubic-bezier(.401,0,.202,1) both; }

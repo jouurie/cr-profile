@@ -1,0 +1,194 @@
+/* 이용 가이드의 묶음과 조각. 이결·채린이 같은 파일을 쓰고, 색과 그림만 각자의 --ga-* 값과 art.js에서 온다.
+   층: 묶음 제목(26, 형광펜) > 조각 이름이나 값(22~36, 굵게) > 설명(17). 강조색 면은 묶음에서 가장 먼저 볼 조각이나 추천 모델에만 쓴다. */
+html body.page-guide .site-shell #guide#guide #guide-panel {
+  --gp-round: 26px 26px 26px 4px;
+  --gp-edge: 2px solid color-mix(in srgb,var(--ga-line) 58%,var(--ga-w));
+
+  /* 화면 제목이 묶음 제목보다 크다. */
+  & > .guide-topic-heading { font-size: 32px; font-weight: 800; line-height: 1.4; }
+
+  /* 묶음 */
+  & :is(.guide-model-section,.guide-card:not(.copy-card,.guide-settings-overview > *)) { min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  & > .guide-card:not(.copy-card) { margin-top: 36px; }
+  & > .settings-path + :is(.settings-table-grid,.guide-card-grid) { margin-top: 30px; }
+  & > .copy-card + .ga-items { margin-top: 40px; }
+  & .guide-models { display: grid; gap: 54px; }
+  & :is(.guide-model-section > h3,.guide-card:not(.copy-card) > h3,.guide-section-title) { display: flex; align-items: center; gap: 12px; width: fit-content; margin: 0 0 18px; padding: 0 6px 0 0; border: 0; background: linear-gradient(var(--ga-b),var(--ga-b)) 0 88%/100% 30% no-repeat; color: var(--ga-ink); font-size: 26px; font-weight: 800; line-height: 1.35; text-align: left; }
+  & :is(.guide-model-section,.guide-card) > h3:has(> .ga-head) { background-position: right 88%; background-size: calc(100% - 60px) 30%; }
+  & .ga-head { width: 52px; height: 52px; margin-block: -4px; padding: 5px; border-radius: 58% 42% 48% 52%/50% 56% 44% 50%; background: var(--ga-soft-a); }
+  & :is(.command-guide-grid > .guide-card:nth-child(odd),.guide-settings-overview > .guide-card) .ga-head { background: var(--ga-w); }
+
+  & :is(.ga-head,.ga-row) :is(.a,.b,.y,.w) { stroke: var(--ga-mid); stroke-width: 2; }
+  & .ga-head .flash { opacity: 1; animation: none; }
+  & .copy-card-name h3 { font-size: 22px; font-weight: 800; line-height: 1.4; }
+  & .command-guide-grid + .guide-note { margin: 30px 0 0; font-size: 16px; color: var(--ga-ink); }
+
+  /* 표로 적힌 내용을 조각으로 푼다. */
+  & .guide-table, & .guide-table tbody { display: block; width: auto; margin: 0; border: 0; background: none; }
+  & .guide-table tr { min-width: 0; border: 0; background: none; }
+  & .guide-table :is(th,td) { display: block; width: auto; max-width: none; min-width: 0; padding: 0; border: 0; background: none; color: var(--ga-ink); text-align: left; white-space: normal; word-break: keep-all; overflow-wrap: break-word; }
+  & .guide-table th { font-size: 22px; font-weight: 800; line-height: 1.35; }
+  & .guide-table td { font-size: 17px; font-weight: 500; line-height: 1.65; }
+  & .guide-table th :is(.guide-table-label,.model-name,.model-recommended) { display: inline; padding: 0; background: none; color: inherit; font: inherit; white-space: normal; }
+  & .guide-table td small { display: block; margin-top: 12px; padding: 0; border: 0; background: none; color: var(--ga-ink); font-size: 16px; line-height: 1.6; }
+  & .ga-row { width: 72px; height: 72px; padding: 8px; border-radius: 58% 42% 48% 52%/50% 56% 44% 50%; background: var(--ga-soft-a); transition: border-radius 396ms ease, rotate 396ms cubic-bezier(.304,1.602,.504,1); }
+
+  /* 명령어: 첫 묶음은 시간이 흐르는 한 줄, 둘째와 셋째는 나란히, 마지막은 면 없이 옆으로 편다. */
+  & .command-guide-grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 24px; margin-top: 26px; }
+  & .command-guide-grid > .guide-card { grid-column: 1 / -1; display: grid; align-content: start; gap: 26px 36px; padding: 28px 32px 32px; border-radius: var(--gp-round); }
+  & .command-guide-grid > .guide-card > h3 { grid-column: 1 / -1; margin-bottom: -6px; }
+  & .command-guide-grid > .guide-card:nth-child(1) { grid-template-columns: 1.45fr repeat(3,1fr); align-items: end; background: var(--ga-soft-b); }
+  & .command-guide-grid > .guide-card:nth-child(2) { grid-column: span 7; grid-template-columns: repeat(2,minmax(0,1fr)); border: var(--gp-edge); background: var(--ga-w); }
+  & .command-guide-grid > .guide-card:nth-child(3) { grid-column: span 5; grid-template-columns: minmax(0,1fr); background: var(--ga-soft-a); }
+  & .command-guide-grid > .guide-card:nth-child(4) { grid-template-columns: 1.1fr 1fr 1fr; align-items: start; padding-block: 14px 0; }
+  & .command-guide-grid > .guide-card:nth-child(4) > h3 { grid-column: 1; margin: 0; }
+  & .command-explainer { grid-column: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; }
+  & .command-explainer > code { width: fit-content; min-height: 0; margin: 0; padding: 0 5px 0 0; border: 0; border-radius: 0; background: linear-gradient(var(--ga-lo-b),var(--ga-lo-b)) 0 92%/0 22% no-repeat; box-shadow: none; color: var(--ga-ink); font-family: inherit; font-size: 24px; font-weight: 800; line-height: 1.35; transition: background-size 260ms cubic-bezier(.22,.72,.22,1); }
+  & .command-explainer:is(:hover,:active,.is-pop) > code { background-size: 100% 22%; }
+  & .guide-card:first-child > h3 + .command-explainer > code { font-size: 38px; line-height: 1.2; }
+  & .command-explainer .command-description { margin: 0; color: var(--ga-ink); font-size: 17px; font-weight: 500; line-height: 1.6; text-align: left; word-break: keep-all; }
+
+  /* 상황별 조합: 평소에 쓰는 '일반'만 강조색 면에 둔다. */
+  & .ga-lanes tbody { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 18px; }
+  & .ga-lanes tr { grid-column: span 6; display: grid; grid-template-columns: 72px minmax(0,1fr); gap: 6px 20px; align-content: start; padding: 24px 28px 28px 24px; border: var(--gp-edge); border-radius: var(--gp-round); background: var(--ga-w); }
+  & .ga-lanes tr:nth-child(1) { grid-column: span 5; }
+  & .ga-lanes tr:nth-child(2) { grid-column: span 7; border-color: transparent; background: var(--ga-soft-b); }
+  & .ga-lanes tr:nth-child(2) .ga-row { background: var(--ga-w); }
+  & .ga-lanes tr:nth-child(3) .ga-row { background: color-mix(in srgb,var(--ga-y) 55%,var(--ga-w)); }
+  & .ga-lanes tr:nth-child(4) .ga-row { background: var(--ga-soft-b); }
+  & .ga-lanes .ga-row { grid-row: 1 / span 2; }
+  & .ga-lanes :is(th,td) { grid-column: 2; }
+  & .ga-lanes th { font-size: 28px; }
+  & .model-flow { display: grid; gap: 8px; }
+  & .model-flow-chip { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font-size: 20px; font-weight: 700; line-height: 1.5; white-space: normal; }
+  & .model-flow-pair { display: flex; align-items: flex-start; gap: 12px; }
+  & .model-flow-pair .model-flow-chip { font-size: 17px; font-weight: 500; line-height: 1.65; }
+  & td .model-recommended { background: none; color: inherit; font-weight: inherit; }
+  & .ga-swap { flex: none; display: block; width: 40px; height: 28px; }
+  & .model-separate-choice { width: fit-content; margin-top: 12px; padding: 5px 16px 5px 28px; border: 0; background: color-mix(in srgb,var(--ga-y) 60%,var(--ga-w)); color: var(--ga-ink); font-size: 16px; clip-path: polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%); }
+  & .guide-model-reference .guide-model-notes { width: fit-content; max-width: 100%; margin: 0; padding: 18px 28px; border: 0; border-radius: var(--gp-round); background: var(--ga-soft-a); }
+  & .guide-model-notes p { margin: 0; font-size: 17px; line-height: 1.7; }
+
+  /* 모델별 특징: 추천 모델은 크고 색이 있는 조각, 나머지는 작고 흰 조각이다. */
+  & .guide-model-features tbody { display: flex; flex-wrap: wrap; gap: 16px; }
+  & .guide-model-features tr { flex: 1 1 29%; display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 6px 14px; align-content: start; padding: 22px 24px 24px 20px; border: var(--gp-edge); border-radius: 18px 18px 18px 4px; background: var(--ga-w); }
+  & .guide-model-features tr:has(th .model-recommended) { flex: 1.5 1 40%; grid-template-columns: 72px minmax(0,1fr); gap: 6px 20px; padding: 24px 28px 28px 24px; border-color: transparent; border-radius: var(--gp-round); background: var(--ga-soft-b); }
+  & .guide-model-features .ga-row { grid-row: 1 / span 2; width: 48px; height: 48px; padding: 5px; }
+  & .guide-model-features tr:has(th .model-recommended) .ga-row { width: 72px; height: 72px; padding: 8px; background: var(--ga-w); }
+  & .guide-model-features :is(th,td) { grid-column: 2; }
+  & .guide-model-features tr:has(th .model-recommended) th { font-size: 28px; }
+  & .guide-model-features tr.ga-wide.ga-wide.ga-wide { order: 1; flex: 2 1 60%; background: var(--ga-soft-a); }
+  & .guide-model-features .ga-wide td { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 14px 30px; margin-top: 6px; }
+  & .model-opus-version { margin: 0; font-size: 17px; line-height: 1.65; }
+  & .model-opus-label { padding: 0; background: none; font-weight: 800; }
+  & .model-opus-label .model-recommended { background: linear-gradient(var(--ga-b),var(--ga-b)) 0 90%/100% 34% no-repeat; }
+
+  /* 설정값: 값이 주인공이다. 묶음에서 먼저 볼 값 하나만 크게 두고 나머지는 글 길이만큼 이어 붙인다. */
+  & .ga-menu tbody { display: flex; flex-wrap: wrap; gap: 12px; }
+  & .ga-menu tr { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 14px 24px 17px 20px; border: var(--gp-edge); border-radius: 18px 18px 18px 4px; background: var(--ga-w); }
+  & .ga-menu th { font-size: 16px; font-weight: 700; line-height: 1.5; }
+  & .ga-menu th::after { content: none; }
+  & .ga-menu td { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 800; line-height: 1.35; }
+  & .ga-menu td:has(> .guide-inline-link) { font-size: 18px; font-weight: 700; line-height: 1.8; }
+  & .settings-table-grid .ga-menu tr:first-child, & .guide-models > .ga-menu tr:has(.ga-toggle), & .ga-menu tr:has(th .model-recommended) { border-color: transparent; background: var(--ga-soft-b); }
+  & .settings-table-grid .ga-menu tr:first-child { flex-basis: 100%; padding: 18px 26px 22px; border-radius: var(--gp-round); }
+  & :is(.settings-table-grid .ga-menu tr:first-child,.guide-models > .ga-menu tr:has(.ga-toggle)) td { font-size: 36px; line-height: 1.25; }
+  & .ga-menu.guide-reasoning-pairs td { font-size: 27px; }
+  & .settings-table-grid { gap: 48px 40px; }
+  & .settings-table-column { gap: 48px; }
+  & .settings-table-unit > .guide-note { margin: 12px 0 0; font-size: 16px; color: var(--ga-ink); }
+
+  /* 공통 설정의 계기판 값 */
+  & .guide-settings-group > .guide-note { margin: 16px 0 48px; font-size: 16px; color: var(--ga-ink); }
+  & .setting-metric > span { font-size: 17px; }
+  & .setting-metric > strong { font-size: 30px; font-weight: 800; line-height: 1.3; }
+
+  /* 추론 조절: 한 화면에 이어진 심박 기록 네 칸 */
+  & .ga-beats tbody { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; padding: 22px 0 24px; border: var(--gp-edge); border-radius: var(--gp-round); background: var(--ga-w); }
+  & .ga-beats tr.ga-beat { display: block; }
+  & .ga-beats tr.ga-beat th { padding-inline: 24px; font-size: 24px; }
+  & .ga-beats tr.ga-beat td { display: block; font-size: 19px; font-weight: 700; line-height: 1.5; text-wrap: balance; }
+  & .ga-beats tr.ga-beat td > :not(.ga-pulse) { padding-inline: 24px 16px; }
+  & .ga-pulse { display: block; width: 100%; min-width: 0; height: auto; margin: 6px 0 8px; }
+  & .ga-beats tr:not(.ga-beat) { grid-column: 1 / -1; margin: 18px 24px 0; }
+  & .ga-beats .guide-model-notes { width: fit-content; max-width: 100%; margin: 22px 0 0; padding: 18px 28px 20px; border: 0; border-radius: 4px 26px 26px 26px; background: var(--ga-soft-b); }
+  & .ga-beats .guide-model-notes h4 { margin: 0 0 6px; font-size: 20px; font-weight: 800; line-height: 1.4; }
+
+  /* 설정 참고와 기억 지침 안내: 면 없이 그림과 글 */
+  & .ga-items:is(:not(.ga-lanes,.ga-steps,.guide-model-features)) tbody { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,420px),1fr)); gap: 28px 44px; }
+  & .ga-items:not(.ga-lanes,.ga-steps,.guide-model-features) tr { display: grid; grid-template-columns: 72px minmax(0,1fr); gap: 4px 20px; align-content: start; }
+  & .ga-items:not(.ga-lanes,.ga-steps,.guide-model-features) .ga-row { grid-row: 1 / span 2; }
+  & .ga-items:not(.ga-lanes,.ga-steps,.guide-model-features) :is(th,td) { grid-column: 2; }
+  & .ga-items:not(.ga-lanes,.ga-steps,.guide-model-features) tr:nth-child(even) .ga-row { background: var(--ga-soft-b); }
+
+  /* 진행 안내: 세 장면이 길로 이어진다. */
+  & .ga-steps tbody { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 40px; padding-top: 36px; }
+  & .ga-steps tr { position: relative; display: grid; gap: 8px; align-content: start; }
+  & .ga-steps tr:nth-child(2) { margin-top: 56px; }
+  & .ga-steps .ga-row { justify-self: center; width: min(100%,300px); height: 236px; padding: 26px; }
+  & .ga-steps tr:nth-child(2) .ga-row { border-radius: 44% 56% 60% 40%/56% 44% 56% 44%; background: var(--ga-soft-b); }
+  & .ga-steps tr:nth-child(3) .ga-row { border-radius: 50% 50% 40% 60%/42% 58% 42% 58%; background: color-mix(in srgb,var(--ga-y) 45%,var(--ga-w)); }
+  & .ga-steps :is(th,td) { text-align: center; }
+  & .ga-steps th { margin-top: 14px; font-size: 26px; }
+  & .ga-steps td { max-width: 21em; margin-inline: auto; }
+  & .ga-steps tr:not(:last-child)::after { content: ""; position: absolute; left: calc(50% + 150px); top: 106px; width: calc(100% - 260px); height: 60px; border-top: 4px dotted var(--ga-line); border-radius: 50%; rotate: 14deg; }
+  & .ga-steps tr:nth-child(2)::after { top: 40px; rotate: -14deg; }
+
+  & .play-tip-list { row-gap: 36px; }
+  & .play-tip-title { font-size: 22px; font-weight: 800; line-height: 1.35; }
+  & .play-tip-text { font-size: 17px; }
+
+  @media (hover: hover) and (pointer: fine) {
+    & .ga-item:hover .ga-row { border-radius: 50%; rotate: -7deg; }
+  }
+  @media (max-width: 700px) {
+    & > .guide-topic-heading { font-size: 22px; white-space: nowrap; }
+    & > .guide-card:not(.copy-card) { margin-top: 28px; }
+    & .guide-models { gap: 42px; }
+    & :is(.guide-model-section > h3,.guide-card:not(.copy-card) > h3,.guide-section-title) { margin-bottom: 14px; font-size: 21px; gap: 8px; }
+    & :is(.guide-model-section,.guide-card) > h3:has(> .ga-head) { background-size: calc(100% - 48px) 30%; }
+    & .ga-head { width: 40px; height: 40px; padding: 5px; }
+    & .guide-table th { font-size: 19px; }
+    & .guide-table td, & .command-explainer .command-description, & .model-flow-pair .model-flow-chip, & .guide-model-notes p, & .model-opus-version, & .play-tip-text { font-size: 15px; }
+    & .guide-table td small, & .model-separate-choice, & .settings-table-unit > .guide-note { font-size: 14px; }
+    & .ga-row { width: 52px; height: 52px; padding: 5px; }
+    & .command-guide-grid { gap: 16px; }
+    & .command-guide-grid > .guide-card:nth-child(n) { grid-column: 1 / -1; grid-template-columns: minmax(0,1fr); gap: 18px; padding: 20px 20px 24px; }
+    & .command-guide-grid > .guide-card:nth-child(4) { padding-block: 16px 4px; }
+    & .command-explainer { gap: 3px; }
+    & .command-explainer > code { font-size: 20px; }
+    & .guide-card:first-child > h3 + .command-explainer > code { font-size: 28px; }
+    & .ga-lanes tbody { grid-template-columns: minmax(0,1fr); gap: 14px; }
+    & .ga-lanes tr:nth-child(n) { grid-column: 1; }
+    & :is(.ga-lanes tr,.guide-model-features tr:has(th .model-recommended)):nth-child(n) { grid-template-columns: 52px minmax(0,1fr); gap: 4px 14px; padding: 18px 18px 20px 16px; }
+    & .ga-lanes th, & .guide-model-features tr:has(th .model-recommended) th { font-size: 23px; }
+    & .model-flow-chip { font-size: 17px; }
+    & .guide-model-features tbody { gap: 12px; }
+    & .guide-model-features tr:nth-child(n):nth-child(n):nth-child(n) { flex-basis: 100%; }
+    & .guide-model-features tr:has(th .model-recommended) .ga-row { width: 52px; height: 52px; padding: 5px; }
+    & .guide-model-features tr:not(:has(th .model-recommended)) { grid-template-columns: 52px minmax(0,1fr); padding: 16px 18px 18px 16px; }
+    & .ga-menu tbody { gap: 10px; }
+    & .ga-menu tr { padding: 11px 16px 13px; }
+    & .ga-menu th { font-size: 14px; }
+    & .ga-menu td, & .ga-menu.guide-reasoning-pairs td { font-size: 20px; }
+    & .ga-menu td:has(> .guide-inline-link) { font-size: 16px; }
+    & :is(.settings-table-grid .ga-menu tr:first-child,.guide-models > .ga-menu tr:has(.ga-toggle)) td { font-size: 28px; }
+    & .settings-table-grid, & .settings-table-column { gap: 38px; }
+    & .setting-metric > span { font-size: 14px; }
+    & .setting-metric > strong { font-size: 19px; }
+    & .ga-beats tbody { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 0; padding-block: 16px 18px; }
+    & .ga-beats tr.ga-beat th { padding-inline: 14px; font-size: 19px; }
+    & .ga-beats tr.ga-beat td { font-size: 15px; }
+    & .ga-beats tr.ga-beat td > :not(.ga-pulse) { padding-inline: 14px; }
+    & .ga-items:not(.ga-lanes,.ga-steps,.guide-model-features) tr { grid-template-columns: 52px minmax(0,1fr); gap: 2px 14px; }
+    & .ga-steps tbody { grid-template-columns: minmax(0,1fr); gap: 30px; padding-top: 8px; }
+    & .ga-steps tr:nth-child(n) { grid-template-columns: 104px minmax(0,1fr); gap: 2px 16px; margin: 0; }
+    & .ga-steps .ga-row { grid-row: 1 / span 2; width: 104px; height: 104px; padding: 12px; }
+    & .ga-steps :is(th,td) { grid-column: 2; margin: 0; text-align: left; }
+    & .ga-steps th { align-self: end; font-size: 20px; }
+    & .ga-steps tr:not(:last-child)::after, & .ga-steps tr:nth-child(2)::after { left: 50px; top: 106px; width: 0; height: 28px; border: 0; border-left: 4px dotted var(--ga-line); border-radius: 0; rotate: 0deg; }
+    & .play-tip-list { row-gap: 24px; }
+    & .play-tip-title { font-size: 18px; }
+    & .copy-card-name h3 { font-size: 18px; }
+  }
+}
