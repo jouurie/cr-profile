@@ -28,13 +28,12 @@
     const panel = $('.page-index #profile-panel');
     if (!panel) return;
     const fit = () => {
-      const facts = $('.profile-detail--0 .profile-facts', panel);
+      const facts = $('.pf-body', panel);
       if (!facts || $('.st-tape', facts)) return;
       const tall = [...facts.children].find(n => $('dt', n)?.textContent.trim() === '키');
       if (!tall) return;
-      const cm = parseFloat($('dd', tall).textContent), from = 150, w = 760, step = w / 40, at = (cm - from) * step + 20;
-      tall.classList.add('st-tall');
-      tall.append(draw(`0 0 ${w + 40} 62`, `<path class="st-band" d="M0 14h${w + 40}v34H0z"/><path class="st-ticks" d="${range(41, i => `M${20 + i * step} 14v${i % 10 ? i % 5 ? 8 : 13 : 20}`)}"/>
+      const cm = parseFloat($('dd', tall).textContent), from = 150, w = 320, step = w / 40, at = (cm - from) * step + 20;
+      facts.append(draw(`0 0 ${w + 40} 62`, `<path class="st-band" d="M0 14h${w + 40}v34H0z"/><path class="st-ticks" d="${range(41, i => `M${20 + i * step} 14v${i % 10 ? i % 5 ? 8 : 13 : 20}`)}"/>
         ${range(5, i => `<text x="${20 + i * 10 * step}" y="45">${from + i * 10}</text>`)}<g class="st-pin" style="--at:${at}px"><path d="M0 4v29"/><circle cy="6" r="6"/></g>`, 'st-tape'));
     };
     new MutationObserver(fit).observe(panel, { childList: true }); fit();

@@ -12,15 +12,16 @@
   /* 기본 정보 */
   & .pf-id { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
   & :is(.pf-who,.pf-body) { min-height: 176px; padding: 16px 24px 20px; border-radius: var(--pf-round); box-sizing: border-box; }
-  & .pf-who { display: flex; flex-wrap: wrap; align-content: start; gap: 8px; background: var(--ga-soft-b); }
+  & .pf-who { display: grid; grid-template-columns: max-content minmax(0,1fr); align-content: start; gap: 8px; background: var(--ga-soft-b); }
   & :is(.pf-name,.pf-num) dt { color: var(--ti-sub); font-size: 14px; }
-  & .pf-name { flex: 1 0 100%; margin-bottom: 6px; }
+  & .pf-name { grid-column: 1 / -1; margin-bottom: 6px; }
   & .pf-name dd { color: var(--ti-a); font-size: 25px; font-weight: 700; line-height: 1.35; }
-  & .pf-bit { display: flex; overflow: hidden; border-radius: 6px; background: var(--ga-w); }
-  & .pf-bit dt { padding: 3px 9px; background: var(--ga-b); font-size: 14.5px; }
-  & .pf-bit dd { padding: 3px 12px 3px 9px; font-size: 14.5px; }
-  & .pf-break { flex: 1 0 100%; height: 0; margin-top: -8px; padding: 0; }
-  & .pf-body { position: relative; display: grid; align-content: start; gap: 8px; background: var(--ga-soft-a); overflow: hidden; }
+  & .pf-bit { display: flex; gap: 9px; align-self: start; width: fit-content; padding: 3px 13px; border-radius: 8px 8px 8px 2px; background: var(--ga-w); }
+  & .pf-bit dt { flex: none; color: var(--ti-b); font-size: 14.5px; font-weight: 700; }
+  & .pf-bit dd { font-size: 14.5px; }
+  & .pf-break { display: none; }
+  & .pf-body { position: relative; display: grid; grid-template-columns: minmax(0,1fr); align-content: start; gap: 12px; background: var(--ga-soft-a); overflow: hidden; }
+  & .pf-body > .st-tape { max-width: 300px; }
   & .pf-num dd { font-size: 20px; line-height: 1.4; white-space: nowrap; }
 
   /* 외형과 말투: 한 면 안에 같은 폭 두 줄 */
@@ -50,6 +51,8 @@
     & :is(.pf-who,.pf-body) { min-height: 0; }
     & :is(.pf-who,.pf-body,.pf-tiles,.pf-group) { padding: 14px 18px 17px; }
     & :is(.pf-name,.pf-num) dt, & .pf-bit :is(dt,dd) { font-size: 13.5px; }
+    & .pf-who { display: flex; flex-wrap: wrap; }
+    & .pf-name { flex: 1 0 100%; }
     & .pf-name dd { font-size: 22px; }
     & .pf-num dd { font-size: 18px; }
   }
