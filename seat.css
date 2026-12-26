@@ -46,6 +46,8 @@
 .page-starts .scene-tile:last-child .scene-choice:not(#_#_#_)::before { font-size: 15px; }
 .page-starts .scene-feature .exe-zoom-indicator:not(#_#_#_) { inset: 12px 12px auto auto !important; }
 .page-starts .scene-choice:not(#_#_#_)::after { inset: 0 0 0 auto; width: 54%; background: var(--scene-picker-image) center/cover; -webkit-mask: linear-gradient(90deg,#0000,#000 62%); mask: linear-gradient(90deg,#0000,#000 62%); filter: none; opacity: 1; transition: scale 517ms cubic-bezier(.203,.703,.301,1); transform-origin: 100% 50%; }
+/* 고른 장면은 왼쪽 큰 그림으로 보이므로 표 안에 같은 그림을 또 넣지 않는다. */
+.page-starts .scene-choice[aria-pressed="true"]:not(#_#_#_)::after { background-image: none; }
 .page-starts .scene-choice[aria-pressed="true"]:not(#_#_#_) { translate: -26px 0; z-index: 4; background: var(--ga-b); color: var(--ga-ink); box-shadow: none; }
 .page-starts .scene-choice[aria-pressed="true"] .scene-picker-label:not(#_#_#_) { color: var(--ga-ink); text-shadow: none; }
 .page-starts .scene-choice[aria-pressed="true"]:not(#_#_#_)::before { border-right-color: var(--ga-lo-b); }
