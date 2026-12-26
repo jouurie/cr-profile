@@ -1,7 +1,7 @@
 /* The header belongs to one document; only the content frame navigates. */
 (() => {
   'use strict';
-  const version = '20261226-read3';
+  const version = '20261227-nav';
   const names = ['index.html', 'world.html', 'starts.html', 'npc.html', 'guide.html', 'guide-nody.html', 'music.html'];
   const labels = ['소개 · 프로필', '세계관', '도입부', '주변 인물', '이용 가이드', '이용 가이드', '플레이리스트'];
   const base = new URL('./', location.href);
@@ -35,6 +35,9 @@
     ready(() => {
       // Navigation owns one starting baseline inside the content frame.
       // The persistent header is outside this viewport: never subtract it twice.
+      // 휴대폰에서는 로고 줄 높이만큼 본문 위를 비워 두고, 내리면 로고 줄이 같이 올라간다(CR_CHROME은 바깥 문서가 준다).
+      const chrome = (() => { try { return parent.CR_CHROME || null; } catch { return null; } })();
+      chrome?.reserve(document);
       function alignRouteStart(home = false) {
         if (home) { scrollTo({top: 0, behavior: "instant"}); return; }
         const target = document.querySelector('.page-masthead h1') || document.querySelector('main > :first-child');
@@ -42,7 +45,12 @@
         if (!target || !main || !document.documentElement.clientHeight) return;
         const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--route-start-gap')) || 0;
         main.style.minHeight = '0px';
-        scrollTo({ top: document.body.classList.contains('page-world') ? 0 : Math.max(0, target.getBoundingClientRect().top + scrollY - gap), behavior: 'instant' });
+        const extra = chrome?.extra || 0;
+        const lead = Math.max(0, target.getBoundingClientRect().top + scrollY - gap - extra);
+        // 로고 줄이 펴져 있으면 맨 위부터 보여 준다. 제목 위 줄이 로고 줄과 겹치지 않는다.
+        const start = extra || document.body.classList.contains('page-world') ? 0 : lead;
+        // 메뉴 한 줄만 남은 채로 옮겨 왔으면 그 상태에서 제목부터 보여 준다.
+        scrollTo({ top: chrome?.lifted ? lead + extra : start, behavior: 'instant' });
       }
       document.addEventListener('click', event => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -167,6 +175,52 @@
     }
     let contentFrame = null, musicFrame = null, activeFrame = null;
     let pendingFrame = null, leavingFrame = null, entrance = null;
+    /* 휴대폰: 본문을 내리면 메뉴 한 줄만 남고, 움직이는 동안 맨 위로 단추가 뜬다. */
+    const phone = matchMedia('(max-width:700px)');
+    const chrome = window.CR_CHROME = {
+      extra: 0, travel: 0, lifted: false,
+      reserve(doc) { doc.documentElement.style.setProperty('--chrome-extra', this.extra + 'px'); }
+    };
+    const upButton = document.createElement('button');
+    upButton.type = 'button';
+    upButton.className = 'cr-to-top';
+    upButton.setAttribute('aria-label', '맨 위로');
+    document.body.append(upButton);
+    let upTimer = 0;
+    const hideUp = () => { clearTimeout(upTimer); upButton.classList.remove('is-shown'); };
+    upButton.addEventListener('click', () => activeFrame?.contentWindow?.scrollTo({
+      top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    }));
+    function followScroll(view, moving = false) {
+      if (view !== activeFrame) return;
+      let y = 0;
+      try { y = view.contentWindow.scrollY; } catch { return; }
+      const lift = Math.min(chrome.extra, Math.max(0, y));
+      chrome.lifted = chrome.extra > 0 && lift >= chrome.extra;
+      shell.style.setProperty('--lift', Math.min(lift, chrome.travel) + 'px');
+      shell.style.setProperty('--lift-rest', lift + 'px');
+      shell.style.setProperty('--lift-fade', String(Math.max(0, 1 - lift / 40)));
+      shell.toggleAttribute('data-lifted', lift > 0);
+      if (!phone.matches || y <= chrome.extra) hideUp();
+      else if (moving) {
+        upButton.classList.add('is-shown');
+        clearTimeout(upTimer);
+        upTimer = setTimeout(hideUp, 1500);
+      }
+    }
+    const followed = new WeakSet();
+    function follow(view) {
+      try {
+        const content = view.contentWindow;
+        chrome.reserve(content.document);
+        if (!followed.has(content.document)) {
+          followed.add(content.document);
+          content.addEventListener('scroll', () => followScroll(view, true), { passive: true });
+        }
+      } catch { /* 파일로 연 미리보기는 본문을 읽을 수 없어 머리말을 그대로 둔다. */ }
+      followScroll(view);
+    }
+
     let active = route(location.href) || route('index.html');
     if (location.protocol === 'file:' && location.hash.startsWith('#page=')) active = route(location.hash.slice(6)) || active;
     window.CRActiveContentFrame = () => activeFrame;
@@ -240,6 +294,8 @@
       } catch {
         view.contentWindow?.postMessage({ type: 'cr-frame-top', home }, origin);
       }
+      hideUp();
+      follow(view);
       if (!previous || previous === view || typeof view.animate !== 'function') {
         if (previous !== view) retire(previous);
         return;
@@ -403,7 +459,16 @@
     const size = () => {
       const style = document.documentElement.style;
       style.setProperty('--big', grow(innerWidth).toFixed(4));
-      style.setProperty('--cr-chrome-height', Math.ceil(foot.getBoundingClientRect().top) + 'px');
+      const full = Math.ceil(foot.getBoundingClientRect().top);
+      const fold = phone.matches && pageMenu && location.protocol !== 'file:';
+      const lifted = parseFloat(shell.style.getPropertyValue('--lift')) || 0;
+      const menu = fold ? pageMenu.getBoundingClientRect() : null;
+      // 접힌 높이 = 위 띠 8px + 메뉴 한 줄 + 아래 숨 4px
+      const folded = fold ? Math.ceil(8 + menu.height + 4) : full;
+      chrome.travel = fold ? Math.max(0, menu.top + lifted - 8) : 0;
+      chrome.extra = fold ? Math.max(0, full - folded) : 0;
+      style.setProperty('--cr-chrome-height', folded + 'px');
+      if (activeFrame) follow(activeFrame);
       requestAnimationFrame(() => activeFrame?.contentWindow?.CRSyncLayout?.());
     };
     const observer = new ResizeObserver(size);

@@ -83,6 +83,23 @@ html,body{cursor:var(--cur) 2 2,auto}
   }
 }
 
+/* 휴대폰: 본문을 내리면 로고 줄은 함께 올라가고 메뉴 한 줄만 남는다. 거리는 frame-shell.js가 잰다. */
+.cr-to-top{display:none}
+@media(max-width:700px){
+  .cr-frame-content .site-shell{padding-top:var(--chrome-extra,0px)}
+  .cr-frame-content .site-shell>footer{margin-bottom:52px}
+  .cr-frame-shell .site-shell>:not(header,main,footer,.cr-delight-ribbon){position:relative;z-index:90}
+  .cr-frame-shell .site-shell[data-lifted]>header{translate:0 calc(-1*var(--lift,0px))}
+  .cr-frame-shell .site-shell[data-lifted]>header>:is(.brand,.character-switcher){opacity:var(--lift-fade,1)}
+  .cr-frame-shell .site-shell[data-lifted]>:not(header,main,footer,.cr-delight-ribbon){translate:0 calc(-1*var(--lift-rest,0px));opacity:var(--lift-fade,1)}
+  /* 메뉴 화살표와 같은 꺾은 선, 인물 바꾸기 단추와 같은 칸 */
+  .cr-to-top{position:fixed;z-index:105;inset:auto 18px calc(18px + env(safe-area-inset-bottom,0px)) auto;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:1px solid var(--blue);border-radius:3px;background:var(--bluepaper);color:var(--ink);box-shadow:none;opacity:0;visibility:hidden;transition:opacity 160ms ease,visibility 0s 160ms;-webkit-tap-highlight-color:transparent}
+  .cr-to-top.is-shown{opacity:1;visibility:visible;transition:opacity 120ms ease}
+  .cr-to-top::before{content:"";display:block;width:9px;height:9px;margin-top:5px;border-top:1.5px solid;border-left:1.5px solid;transform:rotate(45deg)}
+  .cr-to-top:active{background:var(--blue)}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.cr-to-top{transition:none}}
+
 /* One titleless, viewport-contained image enlargement surface. */
 .cr-image-viewer{padding-top:60px;overflow:hidden}
 .cr-image-viewer img{max-height:calc(100dvh - 116px)}
