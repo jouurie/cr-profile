@@ -19,8 +19,8 @@
     const node = card(title, '', 'copy-card'), heading = node.querySelector('h3'), header = make('div', 'copy-card-header');
     if (badge === '선택') node.classList.add('is-optional');
     const name = make('div', 'copy-card-name'); name.append(heading);
-    if (badge) header.append(make('span', 'copy-card-badge' + (badge === '선택' ? ' is-optional' : ''), badge));
     header.append(name);
+    if (badge === '선택') name.append(make('span', 'copy-card-badge is-optional', badge));
     const pre = make('pre', 'copy-content', content), button = make('button', 'copy-button', '내용 복사');
     button.type = 'button'; button.setAttribute('aria-label', title + ' 내용 복사');
     button.addEventListener('click', async () => { try { await navigator.clipboard.writeText(content); button.textContent = '복사됨'; } catch { const range = document.createRange(); range.selectNodeContents(pre); const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range); button.textContent = '선택됨 · Ctrl+C'; } });

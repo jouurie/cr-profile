@@ -134,10 +134,9 @@ html body.page-guide .site-shell #guide#guide #guide-panel .guide-settings-overv
 /* 출력 가이던스: 심박선 한 가닥에 번호가 꿰인 메모 */
 html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid { position: relative; display: grid; grid-template-columns: minmax(0,1fr); gap: 30px; }
 html body.page-guide .site-shell #guide#guide #guide-panel .copy-card { position: relative; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card { padding-left: 74px; }
-html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card:not(:last-child)::before { content: ""; position: absolute; left: 24px; top: 50px; bottom: -30px; border-left: 4px dotted var(--ga-line); }
 html body.page-guide .site-shell #guide#guide #guide-panel .copy-card-header { margin: 0 0 10px; padding: 0; border: 0; min-height: 50px; }
-html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card-badge { position: absolute; left: 0; top: 0; width: 52px; height: 50px; min-width: 0; padding: 0 0 5px; border: 0; background: var(--ga-a); color: var(--ga-ink); font: 700 20px/1 inherit; font-family: inherit; clip-path: path("M26 0C41 0 52 10 52 24S41 48 26 48 0 38 0 24 11 0 26 0z"); }
+html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card-name { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card-name .copy-card-badge { position: static; display: inline-grid; place-items: center; vertical-align: middle; margin: 0; }
 html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card-badge.is-optional { background: var(--ga-b); font-size: 14px; }
 html body.page-guide .site-shell #guide#guide #guide-panel .copy-content { padding: 20px 26px 26px; border: 0; background: var(--ga-soft-a); border-radius: 4px 24px 0 0; mask: radial-gradient(circle 8px at 50% 0,#000 97%,#0000) 50% 100%/16px 9px repeat-x, linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat; }
 html body.page-guide .site-shell #guide#guide #guide-panel .copy-card.is-optional .copy-content { background: var(--ga-soft-b); }
@@ -234,9 +233,6 @@ html body.page-guide .site-shell #guide#guide #guide-panel > .guide-external-row
   html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu .guide-table tr { min-height: 36px; }
   html body.page-guide .site-shell #guide#guide #guide-panel .settings-metrics { gap: 10px; }
   .ga .hill { fill: color-mix(in srgb,var(--ga-a) 60%,var(--ga-w)); }
-  html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card { padding-left: 0; }
-  html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card:not(:last-child)::before { content: none; }
-  html body.page-guide .site-shell #guide#guide #guide-panel .guidance-code-grid .copy-card-badge { position: static; flex: none; scale: .82; margin: 0 -4px 0 -5px; }
   html body.page-guide .site-shell #guide#guide #guide-panel .copy-content { padding: 14px 16px 22px; }
   html body.page-guide .site-shell #guide#guide #guide-panel .copy-card:not(.guidance-code-grid *) .copy-content { padding: 26px 16px 24px 50px; background-position: 0 11px, 0 0, 0 26px, 0 0; background-size: 34px 60px, 34px 100%, 100% 30px, auto; }
   html body.page-guide .site-shell #guide#guide #guide-panel .copy-card .copy-button { padding: 5px 14px 5px 10px; }
