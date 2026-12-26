@@ -194,15 +194,16 @@ html.cr-frame-content .opening-detail{padding-top:16px}
 
 /* A fluid desktop type scale for the host and the inner route. Scope each
    role to the desktop viewport so that embedded and mobile text keeps its
-   original stylesheet. Isolde's 18.5px reading size is the upper measure. */
+   original stylesheet. Isolde's 18.5px reading size is the upper measure.
+   창 폭에 따른 크기 변화는 --big 하나가 맡으므로 여기서는 고정값만 둔다. */
 @media (min-width: 1200px) {
   :root {
-    --cr-wide-title: clamp(42px, calc(2px + 3.333333vw), 50px);
-    --cr-wide-section: clamp(1.5rem, calc(.875rem + .84vw), 1.875rem);
-    --cr-wide-subtitle: clamp(1.18rem, calc(.66rem + .7vw), 1.5rem);
-    --cr-wide-body: clamp(1rem, calc(.74rem + .35vw), 1.15625rem);
-    --cr-wide-control: clamp(.9375rem, calc(.625rem + .42vw), 1.125rem);
-    --cr-wide-note: clamp(.8125rem, calc(.605rem + .28vw), .9375rem);
+    --cr-wide-title: 50px;
+    --cr-wide-section: 27.5px;
+    --cr-wide-subtitle: 22px;
+    --cr-wide-body: 17.5px;
+    --cr-wide-control: 17px;
+    --cr-wide-note: 14.5px;
   }
 
   .site-shell > header .brand { font-size: var(--cr-wide-subtitle); }

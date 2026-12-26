@@ -76,7 +76,7 @@ html body.page-guide .site-shell #guide#guide #guide-panel .setting-metric stron
 
 /* 사칭 방지 / 사칭: 마주 보는 두 말풍선 */
 html body.page-guide .site-shell #guide#guide #guide-panel .guide-settings-overview { gap: 28px; }
-html body.page-guide .site-shell #guide#guide #guide-panel .guide-settings-overview > .guide-card { padding: 20px 28px 22px; background: var(--ga-soft-a); border-radius: 34px 34px 34px 4px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-settings-overview > .guide-card { padding: 28px 36px 30px; background: var(--ga-soft-a); border-radius: 34px 34px 34px 4px; }
 html body.page-guide .site-shell #guide#guide #guide-panel .guide-settings-overview > .guide-card:nth-child(2) { background: var(--ga-soft-b); border-radius: 34px 34px 4px 34px; }
 
 /* 출력 가이던스: 심박선 한 가닥에 번호가 꿰인 메모 */
@@ -93,7 +93,7 @@ html body.page-guide .site-shell #guide#guide #guide-panel .copy-card .copy-butt
 .ga-copy { width: 22px; height: 22px; }
 .ga-copy .cp { fill: var(--ga-w); stroke: var(--ga-mid); } .ga-copy.ga-copy .ok { stroke: var(--ga-ink); } .ga-copy .ok { display: none; stroke-width: 3.500; stroke-dasharray: 1; }
 .is-ok .ga-copy .cp { display: none; } .is-ok .ga-copy .ok { display: block; animation: ga-ink 356ms ease both; }
-html body.page-guide .site-shell #guide#guide #guide-panel .guide-instructions { padding: 24px 28px; border: 0; border-radius: 26px 26px 26px 4px; background: var(--ga-soft-b); width: fit-content; max-width: 100%; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-instructions { padding: 28px 36px 30px; border: 0; border-radius: 26px 26px 26px 4px; background: var(--ga-soft-b); width: fit-content; max-width: 100%; }
 html body.page-guide .site-shell #guide#guide #guide-panel .settings-path { border: 0; }
 html body.page-guide .site-shell #guide#guide #guide-panel .settings-path::before { padding: 3px 12px 3px 28px; border: 0; border-radius: 8px 14px 14px 2px; background: var(--ti-b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M1.5 13V3.5h4.5l1.5 2h7V13z'/%3E%3C/svg%3E") 9px 50%/14px 14px no-repeat; color: var(--ga-w); }
 
@@ -202,7 +202,7 @@ html body.page-npc .site-shell :is(#_#_,main) .npc-traits { border: 0; gap: 10px
 html body.page-npc .site-shell :is(#_#_,main) .npc-trait { padding-inline: 20px 12px; border: 0; border-radius: 0; background: var(--ga-a); clip-path: polygon(11px 0,100% 0,100% 100%,11px 100%,0 50%); }
 html body.page-npc .site-shell :is(#_#_,main) .npc-trait:nth-child(2) { background: var(--ga-soft-b); }
 html body.page-npc .site-shell :is(#_#_,main) .npc-notes { gap: 24px; margin-top: 14px; }
-html body.page-npc .site-shell :is(#_#_,main) .npc-note, html body.page-npc .site-shell :is(#_#_,main) .npc-note:nth-child(2) { padding: 22px 24px 24px; background: var(--ga-soft-a); border-radius: 28px 28px 28px 4px; box-shadow: none; }
+html body.page-npc .site-shell :is(#_#_,main) .npc-note, html body.page-npc .site-shell :is(#_#_,main) .npc-note:nth-child(2) { padding: 28px 32px 30px; background: var(--ga-soft-a); border-radius: 28px 28px 28px 4px; box-shadow: none; }
 html body.page-npc .site-shell :is(#_#_,main) .npc-note:nth-child(2) { background: var(--ga-soft-b); border-radius: 28px 28px 4px 28px; }
 html body.page-npc .site-shell :is(#_#_,main) .npc-note-label { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 8px; padding: 2px 16px 2px 8px; border-radius: 99px; background: var(--ga-w); box-shadow: none; color: var(--ga-ink); font-weight: 700; }
 html body.page-npc .site-shell :is(#_#_,main) .npc-note-label .ga-note * { stroke: var(--ga-out); }
@@ -494,3 +494,11 @@ html body.page-starts .site-shell :is(#_#_#_,main) .scene-picker .scene-choice:n
 @media (max-width: 700px) {
   html.cr-frame-shell body.page-guide .site-shell > .exe-taskbar { padding-block-end: 12px; }
 }
+
+/* 세계관: 색이 깔린 칸은 여백을 칸 한 곳에서만 주고(1440px 화면에서 실제 24px, 옆 32px), 첫 소제목은 윗글에서 떼고 사진에 붙인다. */
+html body.page-world .site-shell :is(#_#_#_,main) .world-file:not(:first-child,.st-story) { padding: 28px 36px 32px; }
+html body.page-world .site-shell :is(#_#_#_,main) .world-file:not(:first-child,.st-story) > :is(h3,.world-file-copy) { padding-inline: 0; }
+html body.page-world .site-shell :is(#_#_#_,main) .world-file:not(:first-child,.st-story) > h3 { padding-block: 0 10px; }
+html body.page-world .site-shell :is(#_#_#_,main) .world-file:not(:first-child,.st-story) > .world-file-copy { padding-bottom: 0; }
+html body.page-world .site-shell :is(#_#_#_,main) .world-file:first-child > h3 { margin-top: 22px; padding-block: 0 4px; }
+@media (max-width: 700px) { html body.page-world .site-shell :is(#_#_#_,main) .world-file:not(:first-child,.st-story) { padding: 18px 20px 20px; } html body.page-world .site-shell :is(#_#_#_,main) .world-file:first-child > h3 { margin-top: 12px; } }
