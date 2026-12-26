@@ -602,13 +602,13 @@ html .page-guide .site-shell #guide-panel .settings-path li + li::before {
 /* Subordinate headings keep the scale of their role in every route. */
 .site-shell { --detail-title: 19px; }
 @media (max-width: 700px) {
-  .site-shell { --detail-title: 16px; }
+  .site-shell { --detail-title: 16px; --mobile-reading: 13px; --mobile-reading-leading: 1.55; }
 }
 html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell { --detail-title: 22px; }
 html .page-npc .site-shell #npc-detail :is(.npc-original, .npc-note) p {
   font-size: var(--reading, 14px);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: var(--mobile-reading-leading, 1.65);
 }
 
 html .page-starts .site-shell :is(.scene-feature h3, #opening-name),
@@ -629,9 +629,9 @@ html .page-npc .site-shell #npc-detail .npc-name {
   html .page-npc .site-shell #npc-detail .npc-name { font-size: 32px; }
 }
 html .page-starts .site-shell :is(.scene-feature p, #opening-copy) {
-  font-size: var(--reading, 14px);
+  font-size: var(--mobile-reading, var(--reading, 14px));
   font-weight: 400;
-  line-height: 1.65;
+  line-height: var(--mobile-reading-leading, 1.65);
 }
 
 
@@ -1075,8 +1075,8 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: var(--reading);
-  line-height: 1.62;
+  font-size: var(--mobile-reading, var(--reading));
+  line-height: var(--mobile-reading-leading, 1.62);
   color: var(--ink);
   word-break: keep-all;
 }
@@ -1936,7 +1936,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   html.cr-responsive-route .page-starts .scene-picker .scene-picker-label { font-size: var(--cr-mobile-menu-size, 15px); }
 
   .cr-responsive-route .page-npc .npc-browser { padding: 12px; border: 2px solid var(--blue); border-radius: 6px; background: var(--bluepaper); box-shadow: 4px 4px var(--blue); }
-  html.cr-responsive-route .page-npc .site-shell #npc-detail { padding: 10px; --reading: 14px; }
+  html.cr-responsive-route .page-npc .site-shell #npc-detail { padding: 10px; --reading: var(--mobile-reading); }
   html.cr-responsive-route .page-npc .site-shell #npc-detail .npc-preview { padding-top: 0; border-top: 0; }
   html.cr-responsive-route .page-npc .site-shell #npc-detail .npc-original { padding: 8px; }
   html.cr-responsive-route .page-npc .site-shell #npc-detail .npc-note-label { padding: 4px 8px; font-size: 12px; }

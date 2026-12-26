@@ -327,7 +327,8 @@ html body.page-starts .site-shell :is(#_#_,main) :is(.scene-media,.scene-media-p
 /* 이결과 같은 글자 크기 */
 html body.page-world .site-shell :is(#_#_,main) .world-file-copy p { font-weight: 400; }
 @media (max-width: 767px) { html body.page-guide .site-shell :is(#_#_,main) #guide-tabs .guide-nav-items button, html body.page-index .site-shell :is(#_#_,main) #profile-tabs button, html body.page-npc .site-shell :is(#_#_,main) .npc-directory-choice .npc-tree-name, html body.page-starts .site-shell :is(#_#_,main) .scene-picker-label { font-size: 12px; } }
-@media (max-width: 900px) { html body.page-world .site-shell :is(#_#_,main) .world-file-copy p { font-size: 14px; } html body.page-world .site-shell :is(#_#_,main) .world-file > h3 { font-size: var(--subtitle,1.2em); } }
+@media (max-width: 900px) { html body.page-world .site-shell :is(#_#_,main) .world-file-copy p { font-size: var(--mobile-reading, 14px); } html body.page-world .site-shell :is(#_#_,main) .world-file > h3 { font-size: var(--subtitle,1.2em); } }
+@media (max-width: 700px) { html body.page-world .site-shell :is(#_#_,main) .world-file-copy p { line-height: var(--mobile-reading-leading, 1.55); } }
 @media (max-width: 1199px) { html body.page-world .site-shell :is(#_#_,main) .world-file:not(:first-child) > :is(h3,.world-file-copy) { padding-inline: 14px; } }
 @media (max-width: 1199px) { html body.page-world .site-shell :is(#_#_,main) .world-file:not(:first-child) > .world-file-copy { padding-bottom: 14px; } }
 @media (min-width: 701px) and (max-width: 1199px) { html body.page-world .site-shell :is(#_#_,main) .world-file:first-child .world-file-copy { display: grid; grid-template-columns: 300px minmax(0,1fr); column-gap: 18px; } html body.page-world .site-shell :is(#_#_,main) .world-file:first-child .world-file-copy > :not(.world-room-photo) { grid-column: 2; } }
