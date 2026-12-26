@@ -76,7 +76,7 @@
 .st-self { left: 38%; top: 9%; } .st-you { left: 62%; top: 9%; }
 .st-seat > i, .page-npc .st-table .st-face:not(#_#_#_) { position: relative; display: block; width: 74%; height: auto; aspect-ratio: 1; margin: 0; border: 4px solid var(--st-paper); border-radius: 42% 42% 50% 50%; image-rendering: auto; background: var(--ga-pa); overflow: hidden; box-shadow: 0 0 0 3px var(--ga-a); transition: box-shadow 217ms, scale 317ms cubic-bezier(.303,1.602,.503,1); }
 .page-npc .st-table .st-face:not(#_#_#_)::before, .page-npc .st-table .st-face:not(#_#_#_)::after { content: none; }
-.st-seat > i > img, .page-npc .st-table .st-face:not(#_#_#_) > img { position: absolute; left: -29%; top: -13%; width: 158%; max-width: none; height: auto; pointer-events: none; }
+.st-seat > i > img, .page-npc .st-table .st-face:not(#_#_#_) > img { position: absolute; left: 0; top: 0; width: 100%; max-width: none; height: auto; pointer-events: none; }
 .st-seat > i { box-shadow: 0 0 0 3px var(--ga-lo-b); }
 .st-you > i { background: none; border-color: transparent; box-shadow: none; outline: 3px dashed var(--ga-pt); outline-offset: -3px; animation: st-wait 2394ms ease-in-out infinite; }
 .st-seat > b, .page-npc .st-table .npc-tree-name:not(#_#_#_) { padding: 1px 9px 2px; border-radius: 4px; background: var(--st-paper); text-decoration: none; font-size: var(--reading); font-weight: 700; white-space: nowrap; transition: background-color 158ms, color 158ms; }
@@ -152,7 +152,7 @@
 .page-world .world-file.st-story > .world-file-copy:not(#_#_#_) { grid-area: 2/2; display: block; margin: 0; padding: 14px 0 0; border: 0; background: none; }
 .page-world .world-file.st-story .world-file-copy > p:not(#_#_#_) { padding: 0; border: 0; }
 .st-bondart { position: relative; } .st-bondart > span > svg { display: block; width: 100%; height: 100%; }
-.page-world .world-file.st-story .world-file-group + .world-file-group:not(#_#_#_) { margin-top: 18px; }
+.page-world .world-file.st-story .world-file-group + .world-file-group:not(#_#_#_) { margin-top: 32px; }
 .st-lease > svg { display: block; width: 100%; height: auto; overflow: visible; rotate: -2.03deg; }
 .st-lease .st-sheet { fill: var(--st-paper); stroke: var(--st-navy); stroke-width: 2.5; } .st-lease .st-head { fill: var(--ga-a); stroke: var(--st-navy); stroke-width: 2.5; }
 .st-lease .st-ring { fill: none; stroke: var(--st-navy); stroke-width: 4; stroke-linecap: round; }
@@ -172,7 +172,7 @@
 /* 위장 연애: 즉석 사진 띠 */
 .page-world .world-file.st-story:has(> .st-strip):not(#_#_#_) { grid-template-columns: 196px minmax(0,1fr); }
 .st-strip { display: grid; gap: 8px; width: 164px; margin-inline: auto; padding: 12px 12px 30px; box-sizing: border-box; background: #22305c; rotate: -3.02deg; }
-.st-strip > span { height: 112px; overflow: hidden; background: #fff; } .st-strip > span:last-of-type > svg { scale: 1.42; translate: 0 14%; }
+.st-strip > span { height: auto; aspect-ratio: 1; overflow: hidden; background: #fff; } 
 /* 소꿉친구: 옆 액자는 비워 두었다 */
 .page-world .world-file.st-story:has(> .st-pals):not(#_#_#_) { grid-template-columns: minmax(0,1fr) 330px; padding-top: 40px; border-top: 3px dashed var(--ga-lo-b); }
 .page-world .world-file.st-story:has(> .st-pals) > .st-bondart:not(#_#_#_) { grid-area: 1/2/3/3; }

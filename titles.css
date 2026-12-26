@@ -1,0 +1,9 @@
+/* 제목과 이름의 글자 꾸밈. 이결·채린이 같은 파일을 쓰고 색은 각자의 --ti-* 값(원래 팔레트에서 그대로 진해진 색)이다.
+   역할마다 꾸밈이 하나씩이다: 화면 제목 = 색 + 겹친 그림자, 구역 제목 = 기호와 선, 항목 이름 = 색.
+   주변 인물의 이름과 이름표는 여기서 건드리지 않는다. */
+.site-shell main:not(#_#_#_#_) {
+  & .page-masthead h1 { background: none; color: var(--ti-a); text-shadow: 2px 2px 0 var(--ga-w), 4px 4px 0 var(--ga-b); }
+  & .section-heading h2 { font-weight: 500; }
+  & :is(.titlebar span,.window-close,.platform-option strong,.record-front b,.scene-picker-label,.track-button b,.cr-night-note strong,.guide-nav-title,.scene-caption-copy > h3,.player h3,.ga-tabs > button) { font-weight: 500; }
+  & :is(.world-file > h3,.world-file-group > h4,.world-cue-title,.world-cue-table th) { color: var(--ti-b); font-weight: 500; }
+}

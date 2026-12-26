@@ -1,4 +1,9 @@
 /* 채린 사이트의 그림과 모양. 글자 크기 단계는 다른 파일이 정하고, 여기서는 칸 대신 그림과 모양으로 항목을 나눈다. */
+/* 제목과 이름의 글자색, 밑줄 무늬 */
+.site-shell {
+  --ti-a: #2a82bb; --ti-b: #2175ab; --ti-text: var(--ga-ink);
+  --ti-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12' viewBox='0 0 14 12'%3E%3Cpath d='M1 2l6 7 6-7' fill='none' stroke='%23edb72f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
 .site-shell { --ga-ink: #0b0a0d; --ga-a: #75bae6; --ga-b: #fad461; --ga-y: #ffe9a8; --ga-w: #fff; --ga-soft-a: #dceefb; --ga-soft-b: #fff1c9; --ga-line: #8ab6d6; --ga-lo-a: #559fd2; --ga-lo-b: #f3bd3c; --ga-out: #c6b28c; --ga-mid: color-mix(in srgb,var(--ga-line) 70%,var(--ga-ink)); --ga-pa: #b9dcf3; --ga-pb: #fde8a8; --ga-py: #fff3d3; --ga-pla: #a2cfec; --ga-plb: #fadc8a; --ga-pt: #4f97c6; }
 .ga { overflow: visible; }
 .ga :is(path,rect,circle,ellipse) { fill: none; stroke: var(--ga-out); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -38,7 +43,7 @@ html body.page-guide .site-shell #guide#guide #guide-panel > .guide-topic-headin
 html body.page-guide .site-shell #guide#guide #guide-panel > .guide-topic-heading::after { content: none; }
 .ga-shelf { flex: 0 1 330px; min-width: 0; height: 100px; margin-bottom: -2px; }
 .ga-shelf .go { cursor: pointer; }
-.typed text { fill: var(--ga-ink); font-size: 24px; font-weight: 700; }
+.typed text { fill: var(--ti-text); font-size: 24px; font-weight: 500; }
 
 /* 엘린·노디 스위치 */
 html body.page-guide .site-shell #guide#guide #guide-panel .settings-platforms { width: fit-content; gap: 0; padding: 4px; border-radius: 99px; background: var(--ga-soft-a); }
@@ -88,7 +93,7 @@ html body.page-guide .site-shell #guide#guide #guide-panel .copy-card .copy-butt
 .ga-copy { width: 22px; height: 22px; }
 .ga-copy .cp { fill: var(--ga-w); stroke: var(--ga-mid); } .ga-copy.ga-copy .ok { stroke: var(--ga-ink); } .ga-copy .ok { display: none; stroke-width: 3.500; stroke-dasharray: 1; }
 .is-ok .ga-copy .cp { display: none; } .is-ok .ga-copy .ok { display: block; animation: ga-ink 356ms ease both; }
-html body.page-guide .site-shell #guide#guide #guide-panel .guide-instructions { padding: 16px 26px; border: 0; border-radius: 26px 26px 26px 4px; background: var(--ga-soft-b); width: fit-content; max-width: 100%; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-instructions { padding: 24px 28px; border: 0; border-radius: 26px 26px 26px 4px; background: var(--ga-soft-b); width: fit-content; max-width: 100%; }
 html body.page-guide .site-shell #guide#guide #guide-panel .settings-path { border: 0; }
 html body.page-guide .site-shell #guide#guide #guide-panel .settings-path::before { padding: 3px 12px 3px 28px; border: 0; border-radius: 8px 14px 14px 2px; background: var(--ga-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M1.5 13V3.5h4.5l1.5 2h7V13z'/%3E%3C/svg%3E") 9px 50%/14px 14px no-repeat; color: var(--ga-w); }
 
@@ -197,7 +202,7 @@ html body.page-npc .site-shell :is(#_#_,main) .npc-traits { border: 0; gap: 10px
 html body.page-npc .site-shell :is(#_#_,main) .npc-trait { padding-inline: 20px 12px; border: 0; border-radius: 0; background: var(--ga-a); clip-path: polygon(11px 0,100% 0,100% 100%,11px 100%,0 50%); }
 html body.page-npc .site-shell :is(#_#_,main) .npc-trait:nth-child(2) { background: var(--ga-soft-b); }
 html body.page-npc .site-shell :is(#_#_,main) .npc-notes { gap: 24px; margin-top: 14px; }
-html body.page-npc .site-shell :is(#_#_,main) .npc-note, html body.page-npc .site-shell :is(#_#_,main) .npc-note:nth-child(2) { padding: 16px 24px 20px; background: var(--ga-soft-a); border-radius: 28px 28px 28px 4px; box-shadow: none; }
+html body.page-npc .site-shell :is(#_#_,main) .npc-note, html body.page-npc .site-shell :is(#_#_,main) .npc-note:nth-child(2) { padding: 22px 24px 24px; background: var(--ga-soft-a); border-radius: 28px 28px 28px 4px; box-shadow: none; }
 html body.page-npc .site-shell :is(#_#_,main) .npc-note:nth-child(2) { background: var(--ga-soft-b); border-radius: 28px 28px 4px 28px; }
 html body.page-npc .site-shell :is(#_#_,main) .npc-note-label { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 8px; padding: 2px 16px 2px 8px; border-radius: 99px; background: var(--ga-w); box-shadow: none; color: var(--ga-ink); font-weight: 700; }
 html body.page-npc .site-shell :is(#_#_,main) .npc-note-label .ga-note * { stroke: var(--ga-out); }
@@ -305,7 +310,7 @@ html body.page-world .site-shell :is(#_#_,main) :is(p,h3,h4,span) { word-break: 
 html body.page-world .site-shell :is(#_#_,main) .world-file-group { border: 0; background: none; }
 
 /* 밤 조명: 같은 파랑과 노랑을 어둡게 쓰고, 선과 글자는 밝게 뒤집는다 */
-:root[data-mode="honest"] .site-shell { --ga-lo-a: #28587d; --ga-lo-b: #75601f; --ga-ink: #dfeaf6; --ga-a: #2f6690; --ga-b: #8a7228; --ga-y: #6b5a24; --ga-w: #1d2640; --ga-soft-a: #24345a; --ga-soft-b: #4a4122; --ga-line: #4c81ab; --ga-out: #7f97b4; --ga-pa: #2f6690; --ga-pb: #8a7228; --ga-py: #6b5a24; --ga-pla: #28587d; --ga-plb: #75601f; --ga-pt: #f0c95a; }
+:root[data-mode="honest"] .site-shell { --ti-a: #75bae6; --ti-b: #b9dcf3; --ga-lo-a: #28587d; --ga-lo-b: #75601f; --ga-ink: #dfeaf6; --ga-a: #2f6690; --ga-b: #8a7228; --ga-y: #6b5a24; --ga-w: #1d2640; --ga-soft-a: #24345a; --ga-soft-b: #4a4122; --ga-line: #4c81ab; --ga-out: #7f97b4; --ga-pa: #2f6690; --ga-pb: #8a7228; --ga-py: #6b5a24; --ga-pla: #28587d; --ga-plb: #75601f; --ga-pt: #f0c95a; }
 :root[data-mode="honest"] body.page-index .site-shell :is(#_#_,main) :is(#profile-panel dd,#profile-panel .profile-relation-copy,#profile-panel .profile-detail-line) { color: var(--exe-ink); }
 :root[data-mode="honest"] body.page-starts .site-shell :is(#_#_,main) :is(.film,.scene-browser) { background-color: #070b16; }
 :root[data-mode="honest"] body.page-starts .site-shell :is(#_#_,main) .scene-picker-label { color: #fff; }

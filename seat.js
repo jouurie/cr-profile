@@ -58,7 +58,7 @@
       <path class="st-yarn" pathLength="1"/><circle class="st-knot" r="7"/>`, 'st-chart');
     const heads = document.createElement('div');
     heads.className = 'st-heads'; heads.setAttribute('aria-hidden', 'true');
-    heads.innerHTML = `<span class="st-seat st-self"><i><svg viewBox="190 60 520 520"><image href="${face()}" width="832" height="1216"/></svg></i><b>윤채린</b></span><span class="st-seat st-you"><i></i><b>당신</b></span>`;
+    heads.innerHTML = `<span class="st-seat st-self"><i><svg viewBox="0 0 832 832" preserveAspectRatio="xMidYMin slice"><image href="${face()}" width="832" height="1216"/></svg></i><b>윤채린</b></span><span class="st-seat st-you"><i></i><b>당신</b></span>`;
     list.prepend(chart, heads);
     choices.forEach(button => {
       const name = button.textContent.trim(), at = SEATS[name], who = people.find(p => p.name === name);
