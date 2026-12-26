@@ -241,7 +241,7 @@
   setTimeout(() => { ready.forEach(a => a.cancel()); ready.clear(); }, 2600);
 
   /* 내용 바뀜: 고른 것이 통통 튀고, 바뀐 내용이 고른 쪽에서 들어온다. */
-  const LEAF = ':is(.ga-item,.setting-metric,.play-tip-row,.play-ideas li,.command-explainer,.copy-card,.ga-picture,.ga-play,.guide-card,.guide-external-row,.world-file,.world-panorama,.world-lead,.world-cue-table tr,.npc-photo,.npc-intro > *,.scene-caption-copy > *,.profile-detail-title,.pf-id > *,.pf-tiles > *,.profile-detail li,.profile-detail p,.platform-option,.disclosure-line,.guide-topic-heading,.section-heading > h2,.settings-path)';
+  const LEAF = ':is(.ga-item,.setting-metric,.play-tip-row,.play-ideas li,.command-explainer,.copy-card,.ga-picture,.ga-play,.guide-card,.guide-external-row,.world-file,.world-panorama,.world-lead,.world-cue-table tr,.npc-photo,.npc-intro > *,.scene-caption-copy > *,.profile-detail-title,.profile-facts > *,.profile-detail li,.profile-detail p,.platform-option,.disclosure-line,.guide-topic-heading,.section-heading > h2,.settings-path)';
   function blocks(target) {
     let list = $$(LEAF, target); if (target.matches(LEAF)) list.unshift(target);
     list = list.filter(n => shown(n) && !(n.parentElement.closest(LEAF) && target.contains(n.parentElement.closest(LEAF))));

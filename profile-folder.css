@@ -1,79 +1,56 @@
 /* 프로필 폴더 안쪽. 이결·채린이 같은 파일을 쓰고, 색과 줄머리 모양(--pf-mark)과 키 그림만 각자 것이다.
-   처음 디자인의 '색 이름표에 붙은 옅은 값 칸'은 작은 항목에 남기고, 이름과 몸(나이·키)을 그 위 두 층으로 올렸다. */
+   글씨는 처음 디자인의 작은 크기를 지키고, 층은 크기가 아니라 색으로 가른다: 이름표(흐린 색) < 내용(기본 글자색) < 항목 이름(--ti-b).
+   한 탭에 면은 둘까지, 칸은 같은 폭으로 줄을 맞춘다. */
 .page-index .site-shell #profile #profile-panel:is(#profile-panel) {
-  --pf-round: 26px 26px 26px 4px;
-  height: auto; max-height: none; padding: 16px 20px 22px;
-  & .profile-detail { display: grid; gap: 16px; color: var(--ti-text); }
-  & .profile-detail-title { width: fit-content; margin: 0; padding: 0 2px 3px; border: 0; background: var(--ti-line) 0 100%/auto 11px repeat-x; padding-bottom: 12px; font-size: 22px; font-weight: 500; line-height: 1.4; color: var(--ga-ink); }
-  & :is(dl,dt,dd,h4,p) { margin: 0; color: inherit; word-break: keep-all; overflow-wrap: break-word; }
-
+  --pf-round: 20px 20px 20px 4px;
+  height: auto; max-height: none; padding: 14px 18px 20px;
+  & .profile-detail { display: grid; gap: 14px; color: var(--ti-text); }
+  & .profile-detail-title { width: fit-content; margin: 0; padding: 0 2px 10px; border: 0; background: var(--ti-line) 0 100%/auto 9px repeat-x; color: var(--ga-ink); font-size: 19px; font-weight: 500; line-height: 1.4; }
+  & :is(dl,dt,dd,h4,p) { margin: 0; color: inherit; font-size: 16px; font-weight: 500; line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; }
   & :is(dl > div) { display: block; min-width: 0; padding: 0; border: 0; background: none; }
 
   /* 기본 정보 */
-  & .pf-id { display: grid; grid-template-columns: minmax(0,1.28fr) minmax(0,1fr); gap: 16px; }
-  & .pf-who { display: flex; flex-wrap: wrap; align-content: start; gap: 10px; min-height: 252px; padding: 20px 26px 24px; border-radius: var(--pf-round); background: var(--ga-b); }
-  & .pf-name { flex: 1 0 100%; margin-bottom: 26px; }
-  & .pf-name dt { color: var(--ga-ink); font-size: 16px; font-weight: 500; line-height: 1.5; }
-  & .pf-name dd { color: var(--ti-a); font-size: 60px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; text-shadow: none; -webkit-text-stroke: 7px var(--ga-w); paint-order: stroke fill; }
-  & .pf-bit { display: flex; overflow: hidden; border-radius: 6px; background: var(--ga-w); font-size: 16px; line-height: 1.5; }
-  & .pf-bit dt { padding: 5px 10px; background: color-mix(in srgb,var(--ga-w) 55%,var(--ga-b)); color: var(--ga-ink); font-size: inherit; font-weight: 500; }
-  & .pf-bit dd { padding: 5px 14px 5px 10px; font-size: inherit; font-weight: 500; line-height: inherit; }
-  & .pf-break { flex: 1 0 100%; height: 0; margin-top: -10px; padding: 0; }
-  & .pf-body { position: relative; display: grid; grid-template-columns: minmax(0,1fr); align-content: start; gap: 14px; padding: 20px 26px 22px; border-radius: var(--pf-round); background: var(--ga-soft-a); overflow: hidden; }
-  & .pf-num dt { font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--ga-ink); }
-  & .pf-num dd { color: var(--ti-b); font-size: 38px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+  & .pf-id { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+  & :is(.pf-who,.pf-body) { min-height: 176px; padding: 16px 24px 20px; border-radius: var(--pf-round); box-sizing: border-box; }
+  & .pf-who { display: flex; flex-wrap: wrap; align-content: start; gap: 8px; background: var(--ga-soft-b); }
+  & :is(.pf-name,.pf-num) dt { color: var(--ti-sub); font-size: 14px; }
+  & .pf-name { flex: 1 0 100%; margin-bottom: 6px; }
+  & .pf-name dd { color: var(--ti-a); font-size: 25px; font-weight: 700; line-height: 1.35; }
+  & .pf-bit { display: flex; overflow: hidden; border-radius: 6px; background: var(--ga-w); }
+  & .pf-bit dt { padding: 3px 9px; background: var(--ga-b); font-size: 14.5px; }
+  & .pf-bit dd { padding: 3px 12px 3px 9px; font-size: 14.5px; }
+  & .pf-break { flex: 1 0 100%; height: 0; margin-top: -8px; padding: 0; }
+  & .pf-body { position: relative; display: grid; align-content: start; gap: 8px; background: var(--ga-soft-a); overflow: hidden; }
+  & .pf-num dd { font-size: 20px; line-height: 1.4; white-space: nowrap; }
 
-  /* 외형과 말투: 먼저 볼 하나가 넓고 크다. */
-  & .pf-tiles { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 14px; }
-  & .pf-tile { grid-column: span 5; min-width: 0; padding: 16px 22px 20px; border: 2px solid color-mix(in srgb,var(--ga-line) 58%,var(--ga-w)); border-radius: 18px 18px 18px 4px; background: var(--ga-w); }
-  & .pf-tile dt { width: auto; margin-bottom: 6px; color: var(--ti-b); font-size: 19px; font-weight: 500; line-height: 1.4; }
-  & .pf-tile dt::before { content: ""; display: inline-block; width: 15px; height: 15px; margin-right: 8px; background: var(--ga-lo-a); clip-path: var(--pf-mark); }
-  & .pf-tile dd { font-size: 17px; font-weight: 500; line-height: 1.6; }
-  & .pf-tile:nth-child(4) { grid-column: span 7; border-color: transparent; background: var(--ga-soft-a); }
-  & .pf-tile.is-lead { grid-column: span 7; border-color: transparent; border-radius: var(--pf-round); background: var(--ga-soft-b); }
-  & .pf-tile.is-lead dt { font-size: 17px; }
-  & .pf-tile.is-lead dt::before { background: var(--ga-lo-b); }
-  & .pf-tile.is-lead dd { color: var(--ga-ink); font-size: 26px; font-weight: 500; line-height: 1.5; text-wrap: balance; text-decoration: underline .4em var(--ga-b); text-underline-offset: -.22em; text-decoration-skip-ink: none; }
-  & .pf-talk .pf-tile:nth-child(even) { border-radius: 18px 18px 4px 18px; }
-  & .pf-talk .pf-tile.is-lead { border-radius: 26px 26px 4px 26px; }
+  /* 외형과 말투: 한 면 안에 같은 폭 두 줄 */
+  & .pf-tiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 32px; padding: 20px 24px 22px; border-radius: var(--pf-round); background: var(--ga-soft-b); }
+  & .pf-talk { border-radius: 20px 20px 4px 20px; background: var(--ga-soft-a); }
+  & .pf-tile { padding-left: 24px; }
+  & .pf-tile dt { width: auto; color: var(--ti-b); font-weight: 700; }
+  & .pf-tile dt::before { content: ""; display: inline-block; width: 14px; height: 14px; margin: 0 10px 0 -24px; background: var(--ga-pt); clip-path: var(--pf-mark); vertical-align: -1px; }
 
   /* 글로 적힌 탭 */
-  & .pf-groups { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,330px),1fr)); gap: 16px; }
+  & .pf-groups { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,330px),1fr)); gap: 14px; }
   & .pf-group { min-width: 0; padding: 18px 24px 22px; border-radius: var(--pf-round); background: var(--ga-soft-b); }
-  & .pf-group:nth-child(2) { border-radius: 26px 26px 4px 26px; background: var(--ga-soft-a); }
-  & .pf-group h4 { width: fit-content; margin: 0 0 18px -6px; padding: 3px 20px 5px 16px; border-radius: 14px 14px 14px 3px; background: var(--ga-w); font-size: 22px; font-weight: 500; line-height: 1.4; color: var(--ga-ink); }
-  & .pf-lines { display: grid; gap: 9px; }
-  & .pf-line { position: relative; padding-left: 28px; font-size: 16.5px; font-weight: 500; line-height: 1.55; text-wrap: pretty; }
-  & .pf-line::before { content: ""; position: absolute; left: 2px; top: .32em; width: 16px; height: 16px; background: var(--ga-pt); clip-path: var(--pf-mark); transition: rotate 239ms cubic-bezier(.303,1.602,.503,1), scale 239ms cubic-bezier(.303,1.602,.503,1); }
-  & .pf-group.is-loose { padding: 0; border-radius: 0; background: none; }
-  & .pf-group.is-loose .pf-lines { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 30px; }
-  & .pf-group.is-loose .pf-line:nth-child(n+2) { margin-left: 6px; }
-  & .pf-group.is-loose .pf-line:first-child { grid-column: 1 / -1; margin-bottom: 8px; padding: 18px 26px 20px; border-radius: var(--pf-round); background: var(--ga-soft-b); color: var(--ga-ink); font-size: 24px; font-weight: 500; line-height: 1.5; text-decoration: underline .4em var(--ga-b); text-underline-offset: -.22em; text-decoration-skip-ink: none; }
-  & .pf-group.is-loose .pf-line:first-child::before { content: none; }
-  & .pf-group.is-loose .pf-line:last-child:nth-child(even) { grid-column: 1 / -1; }
+  & .pf-group:nth-child(2) { border-radius: 20px 20px 4px 20px; background: var(--ga-soft-a); }
+  & .pf-group h4 { width: fit-content; margin: 0 0 12px; padding: 1px 14px 2px; border-radius: 10px 10px 10px 2px; background: var(--ga-w); }
+  & .pf-lines { display: grid; gap: 7px; }
+  & .pf-line { position: relative; padding-left: 24px; text-wrap: pretty; }
+  & .pf-line::before { content: ""; position: absolute; left: 1px; top: .4em; width: 14px; height: 14px; background: var(--ga-pt); clip-path: var(--pf-mark); transition: rotate 239ms cubic-bezier(.303,1.602,.503,1), scale 239ms cubic-bezier(.303,1.602,.503,1); }
+  & .pf-group.is-loose .pf-lines { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 32px; }
 
   @media (hover: hover) and (pointer: fine) { & .pf-line:hover::before { rotate: -14deg; scale: 1.24; } }
   @media (max-width: 700px) {
-    padding: 14px 14px 18px;
-    & .profile-detail { gap: 14px; }
-    & .profile-detail-title { font-size: 18px; }
-    & .pf-id { grid-template-columns: minmax(0,1fr); gap: 12px; }
-    & .pf-who { min-height: 0; gap: 8px; padding: 16px 18px 18px; }
-    & .pf-name { margin-bottom: 8px; }
-    & :is(.pf-name,.pf-num) dt { font-size: 14px; }
-    & .pf-name dd { font-size: 44px; }
-    & .pf-bit { font-size: 14px; } & .pf-bit dt { padding: 4px 8px; } & .pf-bit dd { padding: 4px 10px 4px 8px; }
-    & .pf-break { margin-top: -8px; }
-    & .pf-body { padding: 16px 18px 18px; }
-    & .pf-num dd { font-size: 30px; }
-    & .pf-tiles { gap: 10px; }
-    & .pf-tile:nth-child(n) { grid-column: 1 / -1; padding: 13px 18px 16px; }
-    & .pf-tile dt { font-size: 17px; } & .pf-tile dd { font-size: 15px; }
-    & .pf-tile.is-lead dt { font-size: 15px; } & .pf-tile.is-lead dd { font-size: 20px; }
-    & .pf-group { padding: 15px 18px 18px; }
-    & .pf-group h4 { margin-bottom: 14px; font-size: 19px; }
-    & .pf-line { padding-left: 24px; font-size: 15px; }
-    & .pf-group.is-loose .pf-lines { grid-template-columns: minmax(0,1fr); }
-    & .pf-group.is-loose .pf-line:first-child { padding: 15px 18px 17px; font-size: 19px; }
+    padding: 12px 14px 16px;
+    & .profile-detail-title { font-size: 17px; }
+    & :is(dl,dt,dd,h4,p) { font-size: 14.5px; }
+    & .pf-id, & .pf-tiles, & .pf-group.is-loose .pf-lines { grid-template-columns: minmax(0,1fr); }
+    & .pf-tiles { gap: 14px; }
+    & :is(.pf-who,.pf-body) { min-height: 0; }
+    & :is(.pf-who,.pf-body,.pf-tiles,.pf-group) { padding: 14px 18px 17px; }
+    & :is(.pf-name,.pf-num) dt, & .pf-bit :is(dt,dd) { font-size: 13.5px; }
+    & .pf-name dd { font-size: 22px; }
+    & .pf-num dd { font-size: 18px; }
   }
 }

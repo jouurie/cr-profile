@@ -34,24 +34,21 @@ tabs($('#profile-tabs'),[...d.profile,{name:'관계',lines:relationship}],$('#pr
     '외형':['체격','머리와 눈','옷차림','손톱'],
     '말투':['격식','당신에게','호의 표현','질투할 때']
   }[item.name];
-  const pair=(name,label,text)=>{const row=el('div',name);row.append(el('dt','',label),el('dd','',text));return row;};
-  if(i===0){
-    // 이름이 가장 크고, 몸(나이·키)이 그다음, 나머지는 이름 아래 작은 칸이다.
-    const fact=new Map([['이름','윤채린'],['나이','24세'],['성별','여성'],['국적','대한민국'],['키','171cm'],['소속','명문대 졸업'],['생활','집안 사업을 잇기 전 유예 기간']]);
-    const box=el('div','pf-id'),who=el('dl','pf-who'),body=el('dl','pf-body');
-    who.append(pair('pf-name','이름',fact.get('이름')),...['성별','국적'].map(name=>pair('pf-bit',name,fact.get(name))),el('div','pf-break'),...['소속','생활'].map(name=>pair('pf-bit',name,fact.get(name))));
-    who.querySelector('.pf-break').setAttribute('role','presentation');
-    body.append(...['나이','키'].map(name=>pair('pf-num',name,fact.get(name))));
-    box.append(who,body);detail.append(box);
-  }else if(labels){
-    const talk=item.name==='말투',list=el('dl','pf-tiles '+(talk?'pf-talk':'pf-look'));
-    item.lines.forEach((text,index)=>list.append(pair('pf-tile'+(index===(talk?1:0)?' is-lead':''),labels[index],text)));
+  if(i===0 || labels){
+    const list=el('dl',labels?'profile-facts profile-facts--expanded':'profile-facts');
+    const facts=labels?item.lines.map((text,index)=>[labels[index],text]):[['이름','윤채린'],['나이','24세'],['성별','여성'],['국적','대한민국'],['키','171cm'],['소속','명문대 졸업'],['생활','집안 사업을 잇기 전 유예 기간']];
+    facts.forEach(([label,text])=>{
+      const row=el('div',labels?'profile-fact profile-fact--expanded':'profile-fact');
+      row.append(el('dt','',label),el('dd','',text));
+      list.append(row);
+    });
     detail.append(list);
   }else{
-    const groups=el('div','pf-groups');
+    const groups=el('div','profile-detail-groups');
     const addGroup=title=>{
-      const group=el(title?'section':'div',title?'pf-group':'pf-group is-loose'),body=el('div','pf-lines');
-      if(title)group.append(el('h4','',title));
+      const group=el(title?'section':'div','profile-detail-group');
+      if(title)group.append(el('h4','profile-group-title',title));
+      const body=el('div','profile-detail-lines');
       group.append(body);groups.append(group);
       return body;
     };
@@ -59,7 +56,7 @@ tabs($('#profile-tabs'),[...d.profile,{name:'관계',lines:relationship}],$('#pr
     item.lines.forEach(text=>{
       if(['성격','버릇','선호','불호'].includes(text)){body=addGroup(text);return;}
       if(!body)body=addGroup();
-      body.append(el('p','pf-line',text));
+      body.append(el('p','profile-detail-line',text));
     });
     detail.append(groups);
   }
