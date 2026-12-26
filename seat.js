@@ -1,8 +1,7 @@
-/* 채린의 예약석. 거실에 앉은 채린, 줄자, 좌석표, 실타래 선반을 그린다. 글은 바꾸지 않는다. */
+/* 채린의 예약석. 줄자, 좌석표, 실타래 선반을 그린다. 글은 바꾸지 않는다. */
 (() => {
   'use strict';
   if (window.CR_FRAME_SHELL) return;
-  const HOST = 'M712 0Q729 112 729 196Q730 280 732 308Q735 336 733 350Q732 364 735 413Q738 462 745 476Q753 490 763 518Q774 546 775 553Q777 560 787 574Q797 588 804 595Q812 602 821 616Q834 690 827 780Q816 940 742 1215L0 1215Q0 910 3 903Q6 896 24 868Q42 840 49 819Q56 798 60 791Q65 784 65 777Q65 770 68 763Q72 756 73 749Q74 742 86 707Q99 672 109 658Q119 644 124 630Q129 616 140 574Q152 532 150 518Q149 504 155 483Q162 462 161 455Q161 448 166 427Q171 406 167 392Q163 378 153 357Q144 336 142 322Q140 308 140 266Q140 224 141 217Q142 210 141 203Q140 196 151 133Q163 70 170 49Q177 28 183 14L190 0z';
   const NS = 'http://www.w3.org/2000/svg';
   const $ = (s, h = document) => h.querySelector(s), $$ = (s, h = document) => [...h.querySelectorAll(s)];
   const draw = (box, inner, cls) => {
@@ -13,24 +12,6 @@
   const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
   const replay = (node, cls) => { node.classList.remove(cls); void node.getBoundingClientRect(); node.classList.add(cls); };
   const face = () => $('.page-index #portrait')?.src || 'https://cdn.imgchest.com/files/95e47198d43b.png';
-
-  /* 거실: 채린이 먼저 와서 앉아 있다. 조명을 심야로 바꾸면 자리만 남는다. */
-  function host() {
-    const scene = $('.page-index .scene');
-    if (!scene) return;
-    const art = draw('0 0 832 1216', `<defs><clipPath id="st-cut"><path d="${HOST}"/></clipPath></defs>
-      <path class="st-host-shade" d="${HOST}"/><path class="st-host-edge" d="${HOST}"/>
-      <image href="${face()}" width="832" height="1216" clip-path="url(#st-cut)"/>`, 'st-host');
-    scene.append(art);
-    const loops = draw('0 0 420 34', `<path pathLength="1" d="M4 20${range(16, () => 'c11 0 18-14 9-14s-5 14 13 14')}c14 0 22 6 44 2"/>`, 'st-loops');
-    $('.hero-copy h1', scene).after(loops);
-    scene.addEventListener('pointermove', event => {
-      if (event.pointerType === 'touch') return;
-      const r = scene.getBoundingClientRect();
-      art.style.setProperty('--lean', ((event.clientX - r.left) / r.width - .5).toFixed(3));
-    }, { passive: true });
-    scene.addEventListener('pointerleave', () => art.style.removeProperty('--lean'));
-  }
 
   /* INTRO: 결제가 먼저 끝난 영수증 */
   function receipt() {
@@ -156,6 +137,6 @@
     });
   }
 
-  const start = () => { host(); receipt(); tape(); seating(); shelf(); bonds(); };
+  const start = () => { receipt(); tape(); seating(); shelf(); bonds(); };
   if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 })();
