@@ -222,6 +222,7 @@ main .guide-table-disclosure>summary{font-size:14px}
 .page-guide #guide-panel>.settings-platforms+.settings-path{margin-top:var(--guide-section-gap)}
 .page-guide #guide-panel :is(.guide-card-grid,.play-tip-grid,.command-guide-grid,.guidance-code-grid,.settings-table-grid){gap:var(--guide-section-gap);margin-block:0}
 .page-guide #guide-panel>:is(.guide-card-grid,.play-tip-grid,.command-guide-grid,.guidance-code-grid,.settings-table-grid){margin-top:var(--guide-section-gap)}
+.page-guide #guide-panel > .play-tip-grid { row-gap: max(20px, var(--guide-section-gap)); }
 .page-guide #guide-panel>.settings-path+:is(.guide-card-grid,.settings-table-grid){margin-top:0}
 .page-guide #guide-panel .guide-models{display:flex;flex-direction:column;gap:var(--guide-section-gap)}
 .page-guide #guide-panel :is(.guide-models,.guide-card-grid,.settings-table-unit)>.guide-model-section{margin:0}

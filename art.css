@@ -58,10 +58,10 @@ html body.page-guide .site-shell #guide#guide #guide-panel .guide-table :is(th,t
 html body.page-guide .site-shell #guide#guide #guide-panel .guide-table .guide-table-label { inline-size: auto; max-inline-size: none; }
 
 /* 메뉴판: 이름과 값 사이를 점선이 잇는다. */
-html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu .guide-table tr { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu .guide-table tr { display: flex; align-items: center; gap: 10px; min-height: 40px; padding-inline: 12px; background: var(--ga-soft-a); }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu .guide-table th { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu .guide-table th::after { content: ""; flex: 1; min-width: 18px; height: 6px; background: radial-gradient(circle,var(--ga-line) 1.6px,#0000 2px) 0 50%/10px 6px repeat-x; }
-html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu .guide-table td { display: flex; align-items: center; gap: 10px; text-align: right; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu .guide-table td { display: flex; align-items: center; gap: 10px; text-align: right; padding-inline: 10px; background: var(--ga-w); }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-menu.guide-reasoning-pairs .guide-table tbody { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,430px),1fr)); gap: 0 56px; }
 html body.page-guide .site-shell #guide#guide #guide-panel .guide-reasoning-pairs .guide-table tr:nth-child(even) > th { border: 0; }
 .ga-toggle { flex: none; width: 42px; height: 24px; }
@@ -70,13 +70,13 @@ html body.page-guide .site-shell #guide#guide #guide-panel .guide-reasoning-pair
 
 /* 그림이 붙은 항목 */
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tbody { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,440px),1fr)); gap: 22px 44px; }
-html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tr { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 2px 14px; align-content: start; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tr { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 2px 14px; align-content: start; padding: 12px; background: var(--ga-soft-a); }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tr.ga-wide { grid-column: 1 / -1; }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-row { grid-row: 1 / span 2; width: 64px; height: 64px; padding: 5px; border-radius: 58% 42% 48% 52%/50% 56% 44% 50%; background: var(--ga-soft-a); transition: border-radius 397ms ease, rotate 397ms cubic-bezier(.303,1.602,.503,1); }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tr:nth-child(3n+2) .ga-row { background: var(--ga-soft-b); border-radius: 44% 56% 60% 40%/56% 44% 56% 44%; }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table tr:nth-child(3n) .ga-row { background: color-mix(in srgb,var(--ga-y) 45%,var(--ga-w)); border-radius: 50% 50% 40% 60%/42% 58% 42% 58%; }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table :is(th,td) { grid-column: 2; }
-html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table th { align-self: end; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-items .guide-table th { align-self: end; padding-inline: 8px; background: var(--ga-w); }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-lanes .guide-table tbody { grid-template-columns: minmax(0,1fr); gap: 18px; }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-lanes .guide-table tr { grid-template-columns: 64px 5.500em minmax(0,1fr); align-items: center; }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-lanes .ga-row { grid-row: 1; }
@@ -93,9 +93,9 @@ html body.page-guide .site-shell #guide#guide #guide-panel .guide-model-referenc
 
 /* 진행 안내: 세 장면이 길로 이어진다. */
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tbody { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 36px; padding-top: 12px; }
-html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr { grid-template-columns: minmax(0,1fr); gap: 6px; justify-items: center; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr { grid-template-columns: minmax(0,1fr); gap: 6px; justify-items: stretch; }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr:nth-child(2) { margin-top: 52px; }
-html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .ga-row { grid-row: auto; width: min(100%,200px); height: 176px; padding: 18px; }
+html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .ga-row { justify-self: center; grid-row: auto; width: min(100%,200px); height: 176px; padding: 18px; }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table :is(th,td) { grid-column: 1; text-align: center; }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr:not(:last-child) { position: relative; }
 html body.page-guide .site-shell #guide#guide #guide-panel .ga-steps .guide-table tr:not(:last-child)::after { content: ""; position: absolute; left: calc(50% + 100px); top: 60px; width: calc(100% - 164px); height: 60px; border-top: 4px dotted var(--ga-line); border-radius: 50%; rotate: 14deg; }
@@ -559,3 +559,21 @@ html body .site-shell :is(#_#_#_,.npc-tree-icon,.live-file path:not(.lv-accent))
 /* 도입부 목록은 고른 항목 하나만 진하게 두고, 나머지는 사진 위에 옅은 종이를 덮는다. */
 html body.page-starts .site-shell :is(#_#_#_,main) .scene-picker .scene-choice:not([aria-pressed="true"])::after { background-image: linear-gradient(90deg,color-mix(in srgb,var(--ga-w) 95%,transparent) 0%,color-mix(in srgb,var(--ga-w) 86%,transparent) 62%,color-mix(in srgb,var(--ga-w) 22%,transparent) 100%),var(--scene-picker-image); }
 html body.page-starts .site-shell :is(#_#_#_,main) .scene-picker .scene-choice:not([aria-pressed="true"]) .scene-picker-label { color: var(--ga-ink); text-shadow: none; }
+
+@media (max-width: 700px) {
+  html.cr-frame-content .page-guide #guide #guide-tabs.guide-topic-tabs { row-gap: 12px; }
+  html.cr-frame-content .page-guide #guide-tabs .guide-nav-title {
+    align-self: stretch;
+    align-items: flex-start;
+    padding-block-start: 14px;
+  }
+  html.cr-frame-content .page-guide #guide-tabs .guide-nav-items { row-gap: 4px; }
+}
+
+@media (min-width: 701px) {
+  html.cr-frame-content .page-guide .site-shell main > .page-masthead { padding-block-start: 16px; }
+}
+
+@media (max-width: 700px) {
+  html.cr-frame-shell body.page-guide .site-shell > .exe-taskbar { padding-block-end: 12px; }
+}

@@ -264,7 +264,7 @@
       const pick = $('.guide-nav-items [aria-selected="true"]', menu);
       if (!pick) return;
       const m = { left: 0, top: 0, width: menu.offsetWidth }, p = flat(pick, menu), rail = getComputedStyle(menu).borderRightWidth !== '0px';
-      heart.style.translate = rail ? `${m.width - 13}px ${p.top - m.top + p.height / 2 - 12}px` : `${p.right - m.left - 13}px ${p.top - m.top - 9}px`;
+      heart.style.translate = rail ? `${m.width - 13}px ${p.top - m.top + p.height / 2 - 12}px` : `${p.left - m.left + p.width / 2 - 12}px ${p.top - m.top - 9}px`;
       if (at && at !== pick) { turn += p.top >= flat(at, menu).top ? 360 : -360; heart.style.setProperty('--turn', turn + 'deg'); }
       at = pick;
     };
