@@ -120,8 +120,8 @@ html body.page-guide .site-shell #guide#guide #status .section-heading, html bod
 html body.page-guide .site-shell #guide#guide #status :is(.section-heading,.status-reference > summary) { padding-inline: 0; }
 html body.page-guide .site-shell #guide#guide #status .status-reference > summary::after { content: none; }
 html body.page-guide .site-shell #guide#guide #status .status-field-table, html body.page-guide .site-shell #guide#guide #status .status-field-table :is(thead,tbody,tr,th,td) { border-inline: 0; background: none; }
-html body.page-guide .site-shell #guide#guide #status .status-field-table tr { border-bottom: 2px dotted var(--ga-line); }
-html body.page-guide .site-shell #guide#guide #status .status-field-table :is(th,td) { border: 0; }
+html body.page-guide .site-shell #guide#guide #status .status-field-table tr { border: 0; }
+html body.page-guide .site-shell #guide#guide #status .status-field-table :is(th,td) { border: 0; border-bottom: 2px dotted var(--ga-line); }
 html body.page-guide .site-shell #guide#guide #status .status-field-table tbody th code { display: inline-block; padding: 3px 14px 3px 22px; background: var(--ga-soft-a); clip-path: polygon(11px 0,100% 0,100% 100%,11px 100%,0 50%); }
 html body.page-guide .site-shell #guide#guide #status .status-field-table tbody tr:nth-child(even) th code { background: var(--ga-soft-b); }
 
@@ -502,3 +502,5 @@ html body.page-world .site-shell :is(#_#_#_,main) .world-file:not(:first-child,.
 html body.page-world .site-shell :is(#_#_#_,main) .world-file:not(:first-child,.st-story) > .world-file-copy { padding-bottom: 0; }
 html body.page-world .site-shell :is(#_#_#_,main) .world-file:first-child > h3 { margin-top: 22px; padding-block: 0 4px; }
 @media (max-width: 700px) { html body.page-world .site-shell :is(#_#_#_,main) .world-file:not(:first-child,.st-story) { padding: 18px 20px 20px; } html body.page-world .site-shell :is(#_#_#_,main) .world-file:first-child > h3 { margin-top: 12px; } }
+html body.page-guide .site-shell #guide#guide #status .status-value-kind { padding: 2px 9px 3px; border-radius: 7px 7px 7px 2px; background: var(--ga-pa); font-weight: 500; }
+@media (max-width: 700px) { html body.page-guide .site-shell #guide#guide #status .status-field-table tbody :is(th,td:nth-child(2)) { border: 0; } }

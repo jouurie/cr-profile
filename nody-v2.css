@@ -2980,10 +2980,11 @@ div:where(.nd-html) div:where(.nd-body) .site-shell .page-index #profile#profile
   & .pf-num dd { font-size: 18px; line-height: 1.4; white-space: nowrap; }
 
   /* 외형과 말투: 한 면 안에서 첫 항목과 끝 항목은 온 폭, 가운데 둘은 나란히 */
-  & .pf-tiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 40px; padding: var(--pf-pad); border-radius: var(--pf-round); background: var(--ga-soft-b); }
+  & .pf-tiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 40px; padding: var(--pf-pad); border-radius: var(--pf-round); background: var(--ga-soft-b); }
   & .pf-tile:is(:first-child,:nth-child(4):last-child) { grid-column: 1 / -1; }
   & .pf-talk { border-radius: 20px 20px 4px 20px; background: var(--ga-soft-a); }
   & .pf-tile { padding-left: 24px; }
+  & .pf-tile + .pf-tile { padding-top: 16px; border-top: 2px dotted var(--ga-line); }
   & .pf-tile dt { width: auto; color: var(--ti-b); font-weight: 700; }
   & .pf-tile dt::before { content: ""; display: inline-block; width: 14px; height: 14px; margin: 0 10px 0 -24px; background: var(--ga-pt); clip-path: var(--pf-mark); vertical-align: -1px; }
 
@@ -3005,6 +3006,7 @@ div:where(.nd-html) div:where(.nd-body) .site-shell .page-index #profile#profile
     & :is(dl,dt,dd,h4,p) { font-size: 14.5px; }
     & .pf-id, & .pf-tiles, & .pf-group.is-loose .pf-lines { grid-template-columns: minmax(0,1fr); }
     & .pf-tiles { gap: 14px; }
+    & .pf-tile + .pf-tile { padding-top: 14px; }
     & :is(.pf-who,.pf-body) { min-height: 0; }
     & :is(.pf-name,.pf-num) dt, & .pf-bit :is(dt,dd) { font-size: 13.5px; }
     & .pf-who { display: flex; flex-wrap: wrap; }
@@ -3015,13 +3017,15 @@ div:where(.nd-html) div:where(.nd-body) .site-shell .page-index #profile#profile
 }
 /* 이용 가이드의 묶음과 조각. 이결·채린이 같은 파일을 쓰고, 색과 그림만 각자의 --ga-*, --ti-* 값과 art.js에서 온다.
    글씨는 처음 디자인의 작은 크기를 지키고, 층은 크기가 아니라 색과 표시로 가른다.
-   화면 제목(--ti-a) > 묶음 제목(그림이 붙은 색 띠) > 항목 이름(--ti-b) > 내용(기본 글자색) > 이름표와 덧붙임(--ti-sub). 형광펜은 추천 모델에만 쓴다. */
+   화면 제목(--ti-a) > 묶음 제목(그림이 붙은 색 띠) > 항목 이름(--ti-b) > 내용(기본 글자색) > 이름표와 덧붙임(--ti-sub). 형광펜은 추천 모델에만 쓴다.
+   줄여 봐도 항목이 갈라져 보이게, 항목마다 표시(그림·이름표·자판)와 점선(--gp-rule)을 함께 준다. */
 div:where(.nd-html) div:where(.nd-body) .site-shell .page-guide #guide#guide#guide #guide-panel {
   --gp-round: 20px 20px 20px 4px;
   --gp-name: 15.5px;
   --gp-text: 14.5px;
   --gp-small: 13.5px;
   --gp-icon: 52px;
+  --gp-rule: 2px dotted var(--ga-line);
   --gp-pad: 28px 36px 30px;
 
   & > .topic > .guide-topic-heading { color: var(--ti-a); font-size: 23px; font-weight: 700; line-height: 1.4; }
@@ -3053,8 +3057,9 @@ div:where(.nd-html) div:where(.nd-body) .site-shell .page-guide #guide#guide#gui
   & .command-guide-grid + .guide-note { margin: 24px 0 0; }
 
   /* 그림과 이름과 설명이 한 조각이다. 상황별 조합·모델별 특징·참고가 같은 두 줄에 맞춰 선다. */
-  & .ga-items:not(.ga-steps) tbody { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 40px; }
+  & .ga-items:not(.ga-steps) tbody { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 40px; }
   & .ga-items:not(.ga-steps) tr { display: grid; grid-template-columns: var(--gp-icon) minmax(0,1fr); grid-template-rows: auto 1fr; gap: 2px 18px; align-content: start; }
+  & .ga-items:not(.ga-steps) tr:not(.ga-wide), & .play-tip-row { padding-top: 18px; border-top: var(--gp-rule); }
   & .ga-items:not(.ga-steps) .ga-row { grid-column: 1; grid-row: 1 / span 2; }
   & .ga-items:not(.ga-steps) :is(th,td) { grid-column: 2; }
   & .ga-row { width: var(--gp-icon); height: var(--gp-icon); padding: 6px; border-radius: 58% 42% 48% 52%/50% 56% 44% 50%; background: var(--ga-soft-a); transition: border-radius 396ms ease, rotate 396ms cubic-bezier(.304,1.602,.504,1); }
@@ -3077,40 +3082,42 @@ div:where(.nd-html) div:where(.nd-body) .site-shell .page-guide #guide#guide#gui
 
   /* 명령어: 네 묶음이 같은 폭 두 줄에 서고, 가장 많이 쓰는 첫 묶음에만 면이 있다. */
   & .command-guide-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-top: 22px; }
-  & .command-guide-grid > .guide-card { grid-column: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: start; gap: 18px 28px; padding: var(--gp-pad); border-radius: var(--gp-round); }
+  & .command-guide-grid > .guide-card { grid-column: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: start; gap: 14px 28px; padding: var(--gp-pad); border-radius: var(--gp-round); }
   & .command-guide-grid > .guide-card:nth-child(1) { background: var(--ga-soft-b); }
   & .command-guide-grid > .guide-card > h3 { grid-column: 1 / -1; margin: 0; }
   & .command-guide-grid > .guide-card:nth-child(1) > h3 { background: var(--ga-w); }
   & .command-guide-grid > .guide-card:nth-child(1) .ga-head { background: var(--ga-soft-b); }
-  & .command-explainer { grid-column: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; }
-  & .command-explainer > code { width: fit-content; min-height: 0; margin: 0; padding: 0 4px 0 0; border: 0; border-radius: 0; background: linear-gradient(var(--ga-b),var(--ga-b)) 0 90%/0 34% no-repeat; box-shadow: none; color: var(--ti-b); font-family: inherit; font-size: var(--gp-name); font-weight: 700; line-height: 1.5; transition: background-size 260ms cubic-bezier(.22,.72,.22,1); }
-  & .command-explainer:is(:hover,:active,.is-pop) > code { background-size: 100% 34%; }
+  & .command-explainer { grid-column: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; margin: 0; padding: 14px 0 0; border: 0; border-top: var(--gp-rule); border-radius: 0; background: none; box-shadow: none; cursor: pointer; }
+  & .command-explainer > code { width: fit-content; min-height: 0; margin: 0; padding: 0 11px; border: 1.5px solid var(--ga-line); border-bottom-width: 4px; border-radius: 8px; background: linear-gradient(var(--ga-pb),var(--ga-pb)) 0 100%/0 100% no-repeat var(--ga-w); box-shadow: none; color: var(--ti-b); font-family: inherit; font-size: var(--gp-name); font-weight: 700; line-height: 1.5; transition: background-size 260ms cubic-bezier(.22,.72,.22,1); }
+  & .command-explainer:is(:hover,:active,.is-pop) > code { background-size: 100% 100%; }
   & .command-explainer .command-description { margin: 0; color: var(--ti-text); font-size: var(--gp-text); font-weight: 500; line-height: 1.6; text-align: left; word-break: keep-all; }
 
   /* 설정값: 색이 있는 이름표 옆에 값이 붙고, 두 줄 모두 같은 자리에서 시작한다. */
-  & .ga-menu tbody { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px 32px; }
+  & .ga-menu tbody { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 40px; }
   & .settings-table-grid .ga-menu tbody { grid-template-columns: minmax(0,1fr); }
-  & .ga-menu tr { display: grid; grid-template-columns: 11.6em minmax(0,1fr); align-items: center; gap: 14px; font-size: 14.5px; }
+  & .ga-menu tr { display: grid; grid-template-columns: 11.6em minmax(0,1fr); align-items: center; gap: 14px; padding: 7px 0; border-bottom: var(--gp-rule); font-size: 14.5px; }
   & .ga-menu :is(th,td) { font-size: 14.5px; line-height: 1.5; }
-  & .ga-menu th { padding: 4px 12px; border-radius: 8px 8px 8px 2px; background: var(--ga-soft-a); color: var(--ti-sub); font-weight: 500; }
+  & .ga-menu th { padding: 4px 12px; border-radius: 8px 8px 8px 2px; background: var(--ga-pa); color: var(--ti-sub); font-weight: 500; }
   & .ga-menu th::after { content: none; }
   & .ga-menu td { display: flex; align-items: center; gap: 10px; }
-  & .ga-menu tr:has(th .model-recommended) th { background: var(--ga-soft-b); }
+  & .ga-menu tr:has(th .model-recommended) th { background: color-mix(in srgb,var(--ga-pb) 74%,var(--ga-w)); }
   & .ga-menu th .model-recommended { background: none; }
   & .settings-table-grid { gap: 40px; }
   & .settings-table-column { gap: 58px; }
 
   /* 공통 설정의 계기판 값 */
+  & .setting-metric + .setting-metric { border-left: var(--gp-rule); }
   & .setting-metric > span { color: var(--ti-sub); font-size: 15px; }
   & .setting-metric > strong { color: var(--ti-text); font-size: 18px; font-weight: 500; line-height: 1.4; }
 
   /* 추론 조절: 한 화면에 이어진 심박 기록 네 칸 */
   & .ga-beats tbody { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; padding: 28px 0 30px; border: 2px solid var(--ga-pa); border-radius: var(--gp-round); background: var(--ga-w); }
   & .ga-beats tr.ga-beat { display: block; }
+  & .ga-beats tr.ga-beat + .ga-beat { border-left: var(--gp-rule); }
   & .ga-beats tr.ga-beat th { padding-inline: 28px 14px; }
   & .ga-beats tr.ga-beat td { display: block; text-wrap: balance; }
   & .ga-beats tr.ga-beat td > :not(.ga-pulse) { padding-inline: 28px 14px; }
-  & .ga-pulse { display: block; width: 100%; min-width: 0; height: auto; margin: 4px 0 6px; }
+  & .ga-pulse { display: block; width: 100%; min-width: 0; height: auto; margin: 0 0 6px; }
   & .ga-beats tr:not(.ga-beat) { grid-column: 1 / -1; margin: 20px 28px 0; }
   & .ga-beats .guide-model-notes { width: fit-content; max-width: 100%; margin: 22px 0 0; padding: var(--gp-pad); border: 0; border-radius: 4px 20px 20px 20px; background: var(--ga-soft-b); }
   & .ga-beats .guide-model-notes h4 { margin: 0 0 2px; color: var(--ti-b); font-size: var(--gp-name); font-weight: 700; line-height: 1.5; }
@@ -3123,12 +3130,12 @@ div:where(.nd-html) div:where(.nd-body) .site-shell .page-guide #guide#guide#gui
   & .ga-steps tr:nth-child(2) .ga-row { border-radius: 44% 56% 60% 40%/56% 44% 56% 44%; background: var(--ga-soft-b); }
   & .ga-steps tr:nth-child(3) .ga-row { border-radius: 50% 50% 40% 60%/42% 58% 42% 58%; background: color-mix(in srgb,var(--ga-y) 45%,var(--ga-w)); }
   & .ga-steps :is(th,td) { text-align: center; }
-  & .ga-steps th { margin-top: 12px; }
+  & .ga-steps th { width: fit-content; margin: 12px auto 4px; padding: 0 6px 4px; border-bottom: var(--gp-rule); }
   & .ga-steps td { max-width: 20em; margin-inline: auto; }
   & .ga-steps tr:not(:last-child)::after { content: ""; position: absolute; left: calc(50% + 116px); top: 76px; width: calc(100% - 192px); height: 46px; border-top: 4px dotted var(--ga-line); border-radius: 50%; rotate: 14deg; }
   & .ga-steps tr:nth-child(2)::after { top: 26px; rotate: -14deg; }
 
-  & .play-tip-list { gap: 28px 40px; }
+  & .play-tip-list { gap: 20px 40px; }
   & .play-tip-title { width: auto; margin: 0; padding: 0; background: none; color: var(--ti-b); font-size: var(--gp-name); font-weight: 700; line-height: 1.5; }
   & .play-tip-text { margin: 0; color: var(--ti-text); font-size: var(--gp-text); line-height: 1.6; }
 
@@ -3144,7 +3151,9 @@ div:where(.nd-html) div:where(.nd-body) .site-shell .page-guide #guide#guide#gui
     & .ga-head { width: 30px; height: 30px; }
     & .copy-card-name h3 { font-size: 16px; }
     & .ga-items:not(.ga-steps) tbody, & .command-guide-grid, & .guide-model-features tr.ga-wide td:nth-child(n) { grid-template-columns: minmax(0,1fr); }
-    & .ga-items:not(.ga-steps) tbody { gap: 22px; }
+    & .ga-items:not(.ga-steps) tbody { gap: 16px; }
+    & .ga-items:not(.ga-steps) tr:not(.ga-wide), & .play-tip-row { padding-top: 16px; }
+    & .guide-model-features .ga-wide td > * + * { padding-top: 8px; border-top: var(--gp-rule); }
     & .ga-items:not(.ga-steps) tr { column-gap: 14px; }
     & .ga-items:not(.ga-steps) tr:nth-child(even):not(.ga-wide) .ga-row { background: var(--ga-soft-b); }
     & .ga-items:not(.ga-steps) tr:nth-child(odd):not(.ga-wide) .ga-row { background: var(--ga-soft-a); }
@@ -3157,14 +3166,15 @@ div:where(.nd-html) div:where(.nd-body) .site-shell .page-guide #guide#guide#gui
     & .setting-metric > span { font-size: 13.5px; }
     & .setting-metric > strong { font-size: 14.5px; }
     & .ga-beats tbody { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 0; padding-block: 18px 20px; }
+    & .ga-beats tr.ga-beat:nth-child(3) { border-left: 0; }
     & .ga-beats tr.ga-beat th, & .ga-beats tr.ga-beat td > :not(.ga-pulse) { padding-inline: 18px 10px; }
     & .ga-steps tbody { grid-template-columns: minmax(0,1fr); gap: 26px; padding-top: 8px; }
     & .ga-steps tr:nth-child(n) { grid-template-columns: 92px minmax(0,1fr); gap: 0 16px; margin: 0; }
     & .ga-steps .ga-row { grid-row: 1 / span 2; width: 92px; height: 92px; padding: 11px; }
     & .ga-steps :is(th,td) { grid-column: 2; margin: 0; text-align: left; }
-    & .ga-steps th { align-self: end; }
+    & .ga-steps th { align-self: end; margin: 0 0 4px; padding-inline: 0 6px; }
     & .ga-steps tr:not(:last-child)::after, & .ga-steps tr:nth-child(2)::after { left: 44px; top: 94px; width: 0; height: 24px; border: 0; border-left: 4px dotted var(--ga-line); border-radius: 0; rotate: 0deg; }
-    & .play-tip-list { row-gap: 20px; }
+    & .play-tip-list { row-gap: 16px; }
   }
 }
 /* 제목과 이름의 글자 꾸밈. 이결·채린이 같은 파일을 쓰고 색은 각자의 --ti-* 값(원래 팔레트에서 그대로 진해진 색)이다.
@@ -3220,3 +3230,5 @@ div:where(.nd-html) div:where(.nd-body) .site-shell .page-index #profile#profile
 .site-shell .page-npc .npc-note:not(#_#_#_#_) { padding: 24px 28px 26px; }
 .site-shell .page-index .record-toggle > summary:not(#_#_#_) { padding-bottom: 20px; }
 @media (max-width: 700px) { .site-shell .page-npc .npc-note:not(#_#_#_#_) { padding: 18px 20px 20px; } }
+/* 고른 장면은 큰 그림으로 보이므로 목록 칸에 같은 그림을 또 넣지 않는다. 그림이 인라인으로 적혀 있어 !important가 필요하다. */
+.site-shell .scene-picker details[open] > summary.scene-choice { background-image: linear-gradient(90deg,var(--wash),color-mix(in srgb,var(--wash) 86%,var(--ga-w))) !important; }

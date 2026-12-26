@@ -27,10 +27,11 @@
   & .pf-num dd { font-size: 20px; line-height: 1.4; white-space: nowrap; }
 
   /* 외형과 말투: 한 면 안에서 첫 항목과 끝 항목은 온 폭, 가운데 둘은 나란히 */
-  & .pf-tiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 40px; padding: var(--pf-pad); border-radius: var(--pf-round); background: var(--ga-soft-b); }
+  & .pf-tiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 40px; padding: var(--pf-pad); border-radius: var(--pf-round); background: var(--ga-soft-b); }
   & .pf-tile:is(:first-child,:nth-child(4):last-child) { grid-column: 1 / -1; }
   & .pf-talk { border-radius: 20px 20px 4px 20px; background: var(--ga-soft-a); }
   & .pf-tile { padding-left: 24px; }
+  & .pf-tile + .pf-tile { padding-top: 16px; border-top: 2px dotted var(--ga-line); }
   & .pf-tile dt { width: auto; color: var(--ti-b); font-weight: 700; }
   & .pf-tile dt::before { content: ""; display: inline-block; width: 14px; height: 14px; margin: 0 10px 0 -24px; background: var(--ga-pt); clip-path: var(--pf-mark); vertical-align: -1px; }
 
@@ -52,6 +53,7 @@
     & :is(dl,dt,dd,h4,p) { font-size: 14.5px; }
     & .pf-id, & .pf-tiles, & .pf-group.is-loose .pf-lines { grid-template-columns: minmax(0,1fr); }
     & .pf-tiles { gap: 14px; }
+    & .pf-tile + .pf-tile { padding-top: 14px; }
     & :is(.pf-who,.pf-body) { min-height: 0; }
     & :is(.pf-name,.pf-num) dt, & .pf-bit :is(dt,dd) { font-size: 13.5px; }
     & .pf-who { display: flex; flex-wrap: wrap; }
