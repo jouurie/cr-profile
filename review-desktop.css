@@ -600,11 +600,11 @@ html .page-guide .site-shell #guide-panel .settings-path li + li::before {
 }
 
 /* Subordinate headings keep the scale of their role in every route. */
-.site-shell { --detail-title: 19px; }
+.site-shell { --detail-title: 17px; }
 @media (max-width: 700px) {
-  .site-shell { --detail-title: 16px; --mobile-reading: 13px; --mobile-reading-leading: 1.55; }
+  .site-shell { --detail-title: 14.25px; --mobile-reading: 12px; --mobile-reading-leading: 1.55; }
 }
-html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell { --detail-title: 22px; }
+html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .site-shell { --detail-title: 19.5px; }
 html .page-npc .site-shell #npc-detail :is(.npc-original, .npc-note) p {
   font-size: var(--reading, 14px);
   font-weight: 400;
@@ -1931,7 +1931,7 @@ html:is(.cr-wide-route,:where(:has(>body>.site-shell>.cr-content-scroll))) .page
   html.cr-responsive-route .page-starts .scene-feature .scene-caption {
     grid-template-columns: minmax(0,1fr); grid-template-rows: auto; padding: 10px 13px 13px;
   }
-  html.cr-responsive-route .page-starts #start .scene-caption-copy h3 { font-size: 17px; }
+  html.cr-responsive-route .page-starts #start .scene-caption-copy h3 { font-size: 15px; }
   html.cr-responsive-route .page-starts .scene-picker .scene-choice { min-height: 40px; grid-template-columns: 34px minmax(0,1fr); }
   html.cr-responsive-route .page-starts .scene-picker .scene-picker-label { font-size: var(--cr-mobile-menu-size, 15px); }
 
@@ -2325,7 +2325,7 @@ html:is(.cr-wide-route,.cr-responsive-route,:where(:has(>body>.site-shell>.cr-co
     width: 90px;
     margin: 0 12px 5px 0;
   }
-  html.cr-responsive-route .page-npc .site-shell #npc-detail.npc-dossier .npc-name {font-size: 22px;}
+  html.cr-responsive-route .page-npc .site-shell #npc-detail.npc-dossier .npc-name {font-size: 19.5px;}
   html.cr-responsive-route .page-npc .site-shell #npc-detail.npc-dossier .npc-notes {clear:both;}
 }
 

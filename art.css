@@ -509,3 +509,7 @@ html body.page-guide .site-shell #guide#guide #status .status-value-kind { paddi
   html body.page-guide .site-shell #guide#guide #status .status-field-table tbody tr { grid-template-columns: minmax(0,42%) minmax(0,1fr); gap: 3px 10px; padding: 9px 0 10px; border-bottom: 2px dotted var(--ga-line); }
   html body.page-guide .site-shell #guide#guide #status .status-field-table tbody :is(th,td) { border: 0; }
 }
+
+@media (max-width: 700px) {
+  html body.page-world .site-shell :is(#_#_,main) .world-file > h3 { font-size: 14.5px; }
+}
