@@ -1,0 +1,305 @@
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
+/* 한 장의 대표 사진과 다섯 장의 인화 목록 */
+.cr-frame-content .page-starts #start {
+  --album-gap: clamp(18px,1.55vw,26px);
+  --album-pad: clamp(20px,1.75vw,28px);
+  --album-line: light-dark(#2a4463,#6c89ab);
+  --album-shadow: 2px 2px 0 var(--album-line);
+  --album-stripe: repeating-linear-gradient(135deg,light-dark(#fff2d3,#6c5736) 0 6px,light-dark(#fff9ec,#6a583a) 6px 12px);
+  margin: 0;
+  border: 1px solid var(--album-line);
+  border-radius: 12px;
+  background: light-dark(#fcfdff,#1e263b);
+  box-shadow: 2px 3px light-dark(#364769,#080e21), 5px 6px light-dark(#b9d1f482,#0e152882);
+}
+.page-starts .album-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 22px;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--album-line);
+  border-radius: 11px 11px 0 0;
+}
+.page-starts .album-bar h2 {
+  margin: 0;
+  font: 700 clamp(17px,.9rem + .3vw,20px)/1.4 Consolas,monospace;
+  letter-spacing: .045em;
+}
+.page-starts .album-bar span {
+  border: 1px solid var(--album-line);
+  border-radius: 18px;
+  background: light-dark(white,#1e263b);
+  padding: 3px 11px;
+  font-size: var(--small);
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.page-starts .album-bar i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--album-line);
+  border-radius: 50%;
+  background: light-dark(white,#1e263b);
+  margin-left: auto;
+  box-shadow: -16px 0 0 -1px var(--gold), -16px 0 var(--album-line),
+              -32px 0 0 -1px var(--sky), -32px 0 var(--album-line);
+}
+.page-starts .album-body {
+  padding: var(--album-pad);
+  background: linear-gradient(light-dark(#a7c9dc38,#08437038) 1px,transparent 1px) 0 0/20px 20px,
+              linear-gradient(90deg,light-dark(#a7c9dc38,#08437038) 1px,transparent 1px) 0 0/20px 20px;
+  border-radius: 0 0 11px 11px;
+}
+.page-starts .scene-feature {
+  display: grid;
+  grid-template-columns: minmax(0,1.48fr) minmax(0,1fr);
+  gap: var(--album-gap);
+}
+.page-starts :is(.scene-print,.scene-caption) {
+  border: 1px solid var(--album-line);
+  background: light-dark(white,#1e263b);
+  border-radius: 9px;
+  box-shadow: 0 6px 16px light-dark(#36476c10,#080e2110);
+}
+.page-starts .scene-print {
+  position: relative;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+}
+.page-starts .scene-print::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 4%;
+  top: -11px;
+  width: clamp(62px,16%,109px);
+  height: 24px;
+  background: var(--tape);
+  clip-path: var(--cut);
+  rotate: -5deg;
+  pointer-events: none;
+}
+.page-starts .scene-picture {
+  position: relative;
+  overflow: clip;
+  width: 100%;
+  aspect-ratio: 16/10;
+  min-height: 100%;
+  border: 1px solid light-dark(#c8d5ed,#455d76);
+  border-radius: 5px;
+  background: var(--ice);
+}
+.page-starts .scene-image {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-starts .scene-image:focus-visible {outline: 3px solid var(--pen);outline-offset: -4px}
+.page-starts .scene-caption {display: flex;flex-direction: column;overflow: hidden}
+.page-starts .scene-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--album-stripe);
+  padding: 11px 20px;
+  border-bottom: 1px solid var(--album-line);
+  font: 700 16px/1.35 Consolas,monospace;
+  color: light-dark(var(--edge),#f6ead0);
+  letter-spacing: .06em;
+}
+.page-starts .scene-band b {
+  border-radius: 16px;
+  background: var(--ink);
+  color: light-dark(white,#17203a);
+  padding: 2px 11px;
+}
+.page-starts .scene-notes {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: clamp(22px,2.15vw,37px);
+  padding: clamp(22px,2.2vw,36px);
+}
+.page-starts .scene-summary {display: grid;min-width: 0}
+.page-starts .scene-caption-copy {grid-area: 1 / 1;min-width: 0;align-self: center}
+.page-starts .scene-caption-copy[aria-hidden="true"] {visibility: hidden;pointer-events: none}
+.page-starts .scene-caption h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: clamp(21px,1.77vw,28px);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -.035em;
+}
+.page-starts .scene-caption h3::after {
+  content: "";
+  width: 76px;
+  height: 18px;
+  background:var(--stitches);
+}
+.page-starts .scene-caption p {
+  margin: 0;
+  font-size: var(--text);
+  color: var(--edge);
+  line-height: 1.75;
+  word-break: keep-all;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.page-starts .scene-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px dashed var(--rule);
+}
+.page-starts .scene-actions::after {
+  content: "";
+  width: 76px;
+  height: 17px;
+  background: var(--barcode);
+  opacity: .78;
+}
+.page-starts .read-scene {
+  padding: 9px 22px;
+  min-height: 46px;
+  border: 1px solid var(--album-line);
+  border-radius: 7px;
+  background: var(--gold);[data-mode=honest] &{--ink:#172941;color:#172941};
+  color: var(--ink);
+  box-shadow: var(--album-shadow);
+  font-size: var(--small);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.page-starts .read-scene:is(:hover,:focus-visible) {background: var(--cream);[data-mode=honest] &{--ink:#eef4fb;color:#eef4fb}}
+.page-starts .scene-picker {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 14px;
+  margin-top: var(--album-pad);
+  padding-top: var(--album-gap);
+  border-top: 1px dashed var(--rule);
+}
+.page-starts .scene-tile {min-width: 0}
+.page-starts .scene-choice {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  text-align: left;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  background: light-dark(white,#1e263b);
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.page-starts .scene-thumb {
+  width: 100%;
+  aspect-ratio: 16/9.5;
+  object-fit: cover;
+  border-bottom: 1px solid light-dark(#d4ddeb,#455d76);
+}
+.page-starts .scene-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  font-size: var(--small);
+  font-weight: 800;
+  line-height: 1.4;
+}
+.page-starts .scene-label b {
+  flex: none;
+  padding: 1px 7px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font: 700 14px/1.35 Consolas,monospace;
+  background: light-dark(#eff9ff,#163550);
+}
+@media (hover:hover) {
+  .page-starts .scene-choice:hover {border-color: var(--edge);box-shadow: 2px 3px light-dark(#37486a38,#080e2138)}
+}
+.page-starts .scene-choice[aria-pressed="true"] {
+  background: light-dark(#fff9eb,#3f331d);
+  border-color: var(--ink);
+  box-shadow: var(--album-shadow);
+}
+.page-starts .scene-choice[aria-pressed="true"] .scene-label {background: light-dark(#fff9eb,#3f331d)}
+.page-starts .scene-tile .scene-choice[aria-pressed="true"] b {background: var(--ink);color: light-dark(white,#17203a);border-color: var(--ink)}
+.page-starts .scene-choice[aria-pressed="true"] .scene-thumb {border-color: var(--ink)}
+.page-starts :is(.read-scene,.scene-choice):active {background: var(--cream);[data-mode=honest] &{--ink:#eef4fb;color:#eef4fb};box-shadow: 1px 1px var(--edge)}
+@media (max-width:920px) {
+  .page-starts .scene-feature {grid-template-columns: minmax(0,1fr)}
+  .page-starts .scene-picker {grid-template-columns: repeat(2,minmax(0,1fr))}
+  .page-starts .scene-notes {gap: 18px}
+.page-starts .scene-tile:last-child {grid-column: span 2}
+.page-starts .scene-tile:last-child .scene-choice {
+  --share: 63%;
+  flex-direction: row;
+  min-height: 145px;
+}
+.page-starts .scene-tile:last-child .scene-thumb {
+  flex: none;
+  width: var(--share);
+  height: 0;
+  min-height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-right: 1px solid light-dark(#d4ddeb,#455d76);
+}
+.page-starts .scene-tile:last-child .scene-label {
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  font-size: var(--text);
+  background: linear-gradient(transparent,light-dark(#f8fbff,#1e263b) 33% 67%,transparent),var(--ruling),light-dark(#f8fbff,#1e263b);
+}
+.page-starts .scene-tile:last-child .scene-choice:not([aria-pressed="true"]) .scene-label b {background: var(--cream);border-color: var(--edge)}
+.page-starts .scene-tile:last-child .scene-label::after {width: 68px;height: 16px}
+}
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+@media (max-width:700px) {
+  .cr-frame-content .page-starts #start {--album-gap: 18px;--album-pad: 12px}
+  .page-starts .album-bar {gap: 8px;padding: 8px 12px}
+  .page-starts .album-bar h2 {font-size: 15px}
+  .page-starts .album-bar span {padding: 2px 7px;font-size: 11px}
+  .page-starts .album-bar i {height: 8px;width: 8px}
+  .page-starts .album-body {padding-block: 15px 16px}
+  .page-starts .scene-print {padding: 6px}
+  .page-starts .scene-print::before {height: 17px;top: -8px;left: 6%}
+  .page-starts .scene-band {font-size: 14px;padding: 8px 14px}
+  .page-starts .scene-band b {padding-inline: 9px}
+  .page-starts .scene-notes {padding: 16px;gap: 14px}
+  .page-starts .scene-caption h3 {font-size: 19px;margin-bottom: 8px}
+  .page-starts .scene-caption p {font-size: 14px;line-height: 1.65}
+  .page-starts .scene-actions {padding-top: 13px}
+  .page-starts .scene-actions::after {width: 56px;height: 14px}
+  .page-starts .read-scene {min-height: 44px;padding: 8px 17px}
+  .page-starts .scene-picker {gap: 9px;margin-top: 18px}
+  .page-starts .scene-label {font-size: clamp(11px,3.12vw,13px);padding: 8px 6px;gap: 5px;letter-spacing: -.035em}
+  .page-starts .scene-label b {font-size: 11px;padding-inline: 5px;letter-spacing: 0}
+  .page-starts .scene-tile:last-child .scene-choice {--share: 59%;min-height: 105px}
+  .page-starts .scene-tile:last-child .scene-label {gap: 6px;font-size: 14px}
+}
+@media (max-width:375px) {
+  .page-starts .album-bar {gap: 6px;padding-inline: 9px}
+  .page-starts .album-bar h2 {font-size: 14px;letter-spacing: 0}
+  .page-starts .album-bar span {padding-inline: 5px}
+  .page-starts .album-bar i {box-shadow: -12px 0 0 -1px var(--gold), -12px 0 var(--album-line), -24px 0 0 -1px var(--sky), -24px 0 var(--album-line)}
+}
+

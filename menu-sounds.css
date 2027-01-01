@@ -1,0 +1,7 @@
+/*! © rie.nz. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다.
+    This site contains modified versions of purchased, licensed assets. Unauthorized copying, modification, redistribution or imitation of its design is prohibited. */
+.cr-sound-toggle{order:1;flex:0 0 26px;display:grid;place-items:center;width:26px;height:26px;min-height:26px;padding:4px;border:1px solid var(--blue);border-radius:3px;background:var(--bluepaper);color:var(--ink);box-shadow:none}
+.cr-sound-toggle svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.cr-sound-toggle .cr-sound-off,.cr-sound-toggle[aria-pressed=false] .cr-sound-waves{display:none}
+.cr-sound-toggle[aria-pressed=false]{background:var(--pinkpaper);color:var(--muted)}
+.cr-sound-toggle[aria-pressed=false] .cr-sound-off{display:block}

@@ -1,0 +1,135 @@
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
+/* The outer page keeps the existing persistent navigation. */
+/* The original navigation stays on top. Only its document area is capped.
+   Reserve equal gutters on both sides in the independently scrolling frame. */
+html.cr-frame-shell .site-shell > .cr-delight-ribbon {
+  position: fixed; z-index: 110; inset: 0 0 auto; width: auto;
+}
+html.cr-frame-shell .site-shell > .cr-delight-ribbon + header {margin-top: 8px;}
+
+.cr-frame-content .site-shell>.exe-taskbar {display:none}
+html.cr-frame-shell .site-shell>.exe-taskbar {
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px;
+  border:0;border-bottom:1px dashed light-dark(#78b2d6,#335e89);padding:5px 14px;gap:6px;color:light-dark(#274869,#c8e1fb);
+}
+html.cr-frame-shell .exe-taskbar .exe-tray-status {justify-self:end}
+html.cr-frame-shell .exe-taskbar .exe-mode-toggle {padding:5px 16px;min-height:34px;border:1px solid light-dark(#50708b,#6e89a8);border-radius:6px;box-shadow:1px 2px light-dark(#476382,#080e21);background:light-dark(#e2f3ff,#123b5d);color:light-dark(#193553,#d0e8ff);font-size:14px}
+html.cr-frame-shell .exe-taskbar .exe-mode-toggle:is(:hover,[aria-pressed=true]) {background:#ffdf80;[data-mode=honest] &{--ink:#172941;color:#172941}}
+@media(max-width:700px){
+  html.cr-frame-shell .site-shell>.exe-taskbar {grid-template-columns:minmax(0,1fr);gap:5px;padding:4px 0 6px;background:transparent}
+  html.cr-frame-shell .exe-taskbar .exe-system {display:none}
+  html.cr-frame-shell body.exe-desktop-stage .site-shell .exe-taskbar .exe-mode-toggle {min-height:40px;font-size:14px;padding:4px 7px}
+  html.cr-frame-shell body.exe-desktop-stage .site-shell .exe-tray-status {justify-self:center;justify-content:center;gap:3px 13px;font-size:12px;line-height:1.4;text-align:center;word-break:keep-all}
+}
+html.cr-frame-shell .site-shell > header > nav[aria-label] > a[aria-current="page"] {
+  position: relative;
+  box-shadow: none;
+}
+html.cr-frame-shell .site-shell > header > nav[aria-label] > a[aria-current="page"]::after {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  block-size: 2px;
+  border-radius: 0 0 2px 2px;
+  background: var(--ink);
+  pointer-events: none;
+  content: "";
+}
+@media (min-width: 1200px) {
+  html.cr-frame-shell body {padding-inline: 0;}
+  html.cr-frame-shell .site-shell {
+    box-sizing: border-box;
+    width: min(calc(100vw / var(--big,1) - 64px), 1360px);
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+  html.cr-frame-shell .site-shell > header > nav[aria-label] {display:flex;flex-flow:row nowrap;}
+  html.cr-frame-shell .site-shell > header > nav[aria-label] > a {font-size:18px;}
+  html.cr-frame-shell .site-shell > header .brand {font-size:24px;}
+}
+html.cr-wide-route { scrollbar-gutter:stable both-edges }
+@media (min-width:1200px) {
+  html.cr-wide-route .site-shell {width:min(calc(100vw / var(--big,1) - 64px),1360px);max-width:none;margin-inline:auto;padding-inline:0}
+}
+/* Matched paper, typography and embroidery across the six routes. */
+.cr-frame-content body:is(.page-index,.page-world,.page-starts,.page-guide,.page-npc,.page-music) {
+  --ink:light-dark(#172941,#d7ecff);
+  --muted: light-dark(#505e7a,#c6d5f3);
+  --paper: light-dark(#fffefd,#1e263b);
+  --sky: light-dark(#a2d8f4,#1c5e95);
+  --ice: light-dark(#e6f5ff,#133959);
+  --rule: light-dark(#a7c9dc,#415d7b);
+  --gold: #fad461;
+  --cream: light-dark(#fff1c5,#574112);
+  --pen: light-dark(#215880,#c0ddf5);
+  --tape:repeating-linear-gradient(0deg,#fff7 0 5px,transparent 5px 10px),repeating-linear-gradient(90deg,#fff7 0 5px,transparent 5px 10px),#edbb35dc;
+  --blue-tape: repeating-linear-gradient(130deg,light-dark(#fafcff99,#1e263b99) 0 4px,transparent 4px 9px), light-dark(#79bfe9bd,#1c5e95bd);
+  --dots: radial-gradient(light-dark(#6689c884,#1c5e9584) 1.15px,transparent 1.35px) 0 0 / 6px 6px;
+  --ruling: repeating-linear-gradient(0deg,transparent 0 31px,light-dark(#d4e8f3,#113c5f) 31px 32px);
+  --cut: polygon(0 3%,2% 14%,0 26%,2% 39%,0 52%,2% 66%,0 78%,2% 92%,0 100%,100% 98%,98% 82%,100% 70%,98% 58%,100% 47%,98% 33%,100% 21%,98% 10%,100% 0);
+  --stitches:
+    linear-gradient(45deg,transparent 43%,light-dark(#497898,#91b4de) 44% 56%,transparent 57%) calc(50% - 13px) 50%/9px 9px no-repeat,
+    linear-gradient(-45deg,transparent 43%,light-dark(#497898,#91b4de) 44% 56%,transparent 57%) calc(50% - 13px) 50%/9px 9px no-repeat,
+    linear-gradient(45deg,transparent 43%,light-dark(#d69815,#daa750) 44% 56%,transparent 57%) center/11px 11px no-repeat,
+    linear-gradient(-45deg,transparent 43%,light-dark(#d69815,#daa750) 44% 56%,transparent 57%) center/11px 11px no-repeat,
+    linear-gradient(45deg,transparent 43%,light-dark(#497898,#91b4de) 44% 56%,transparent 57%) calc(50% + 13px) 50%/9px 9px no-repeat,
+    linear-gradient(-45deg,transparent 43%,light-dark(#497898,#91b4de) 44% 56%,transparent 57%) calc(50% + 13px) 50%/9px 9px no-repeat;
+  color: var(--ink);
+  --edge:light-dark(#2a4463,#a8c0de);
+  --sheet:linear-gradient(103deg,light-dark(#ceecfe,#084370) 0%,light-dark(#eaf6fc,#153652) 47%,light-dark(#fff0bf,#5b430e) 100%);
+  --grid: linear-gradient(light-dark(#9ccae642,#355e8742) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,light-dark(#9ccae642,#355e8742) 1px,transparent 1px) 0 0/26px 26px;
+  --seam:linear-gradient(90deg,light-dark(#76badd,#8ab5e6),light-dark(#83b6d4,#92b4dc) calc(50% - 25px),transparent calc(50% - 25px) calc(50% + 25px),light-dark(#e7b843,#d3ab4e) calc(50% + 25px),light-dark(#f5d673,#ccaf4e));
+  --spine:light-dark(#a0bfd2,#425d79);
+  background:var(--grid),radial-gradient(ellipse 60% 70% at 5% 10%,light-dark(#fff1c48f,#5841118f),transparent),radial-gradient(ellipse 60% 85% at 97% 72%,light-dark(#d6eeffad,#0d4069ad),transparent),light-dark(#fffbf5,#1e263b);
+  --text:clamp(15px,.75rem + .4vw,18px);
+  --small:clamp(13px,.63rem + .36vw,16px);
+  --head:clamp(18px,.9rem + .5vw,23px);
+  --pink:var(--gold);--blue:var(--sky);--bluepaper:var(--ice);--pinkpaper:light-dark(#fff6da,#17203a);
+  --depth:2px 3px 0 var(--edge),5px 6px light-dark(#b9d1f482,#0e152882);
+  --code:700 15px/1.4 Consolas,monospace;
+  --dash:repeating-linear-gradient(123deg,transparent 0 4px,light-dark(#fff,#1e263b) 4px 8px);
+  --punch:radial-gradient(circle,light-dark(#88a2c8,#1c5e95) 2px,light-dark(#d9e7fa,#0f3e64) 3px,transparent 4px) 0 0/14px 26px repeat-y;
+  --barcode:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 7px,var(--ink) 7px 11px,transparent 11px 14px,var(--ink) 14px 15px,transparent 15px 19px);
+  & .site-shell main {color:var(--ink);padding-top:12px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+  & .site-shell main [hidden] {display:none}
+  & .site-shell .ga-tabs button {cursor:pointer}
+  & .page-masthead { padding-block:16px 24px; margin:0 0 30px; border:0; position:relative; }
+  & .page-masthead>span:first-child {color:var(--pen);font:bold 14px/1.4 Consolas,monospace;letter-spacing:.12em}
+  & .page-masthead h1 {width:fit-content;margin:7px 0 10px;color:var(--ink);font-size:clamp(30px,1.4rem + 1.5vw,45px);font-weight:800;line-height:1.17;letter-spacing:-.045em;background:linear-gradient(transparent 69%,light-dark(var(--gold),#8a6414) 69% 94%,transparent 94%)}
+  & .page-masthead p {font-size:var(--text);color:light-dark(#384361,#d2defd);margin:0;line-height:1.58;text-wrap:pretty}
+  & .page-masthead::after {content:"";display:block;position:absolute;inset:auto 0 -11px;width:100%;height:23px;pointer-events:none;background:var(--stitches),var(--seam) center 53%/100% 1px no-repeat}
+  & .site-shell main :is(#profile,#world) .section-heading {display:flex;align-items:center;gap:13px;min-height:0;padding:0;margin:0 0 18px;border:0;background:none;box-shadow:none;color:var(--ink)}
+  & .site-shell main :is(#profile,#world) .section-heading h2 {font:bold clamp(17px,.9rem + .3vw,20px)/1.4 Consolas,monospace;letter-spacing:.045em;margin:0;color:var(--ink)}
+  & .site-shell main :is(#profile,#world) .section-heading>span {font-size:var(--small);color:var(--pen);line-height:1.45}
+  & .site-shell main :is(#profile,#world) .section-heading::after {content:"";flex:1;min-width:15px;height:8px;border:0;background:repeating-linear-gradient(125deg,light-dark(#95b6e9,#1c5e95) 0 2px,transparent 2px 6px)}
+  & main :is(button,summary,a):focus-visible { outline:3px solid light-dark(#355690,#6389b6);outline-offset:3px }
+  & main :is(button,a,summary) {touch-action:manipulation}
+  & main :is(button,a,summary):active {translate:0 1px}
+  & footer {margin-top:52px;font-size:14px;padding:22px 0 28px;border-color:var(--rule);color:var(--edge)}
+  & footer a {color:var(--edge)}
+  @media(max-width:700px) {
+    & .site-shell {width:calc(100% - 36px)}
+    & .site-shell main {padding-top:0}
+    & .page-masthead {padding-block:13px 17px;margin-bottom:25px}
+    & .page-masthead>span:first-child {font-size:12px}
+    & .page-masthead h1 {font-size:29px;margin:5px 0 8px}
+    & .page-masthead p {font-size:13px;word-break:keep-all;overflow-wrap:anywhere}
+    & .site-shell main :is(#profile,#world) .section-heading {gap:9px;margin-bottom:13px}
+    & .site-shell main :is(#profile,#world) .section-heading>span {font-size:12px}
+    & footer {font-size:12px;margin-top:38px}
+  }
+  @media(max-width:355px){& .site-shell {width:calc(100% - 28px)}}
+}
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+/* 심야 식탁: 책상만 어두워지고 종이는 불빛 아래 밝게 남는다. */
+html.cr-frame-shell[data-mode=honest] .exe-taskbar {color:var(--exe-ink)}
+.cr-frame-content[data-mode=honest] body:is(.page-index,.page-world,.page-starts,.page-guide,.page-npc,.page-music) {
+  --grid:linear-gradient(#86a8d61c 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,#86a8d61c 1px,transparent 1px) 0 0/26px 26px;
+  --depth:2px 3px 0 #0b1122,5px 6px #3c5a8a70;
+  background:var(--grid),radial-gradient(ellipse 60% 70% at 5% 10%,#ffcf7a24,transparent),radial-gradient(ellipse 60% 85% at 97% 72%,#5a94d024,transparent),var(--exe-bg);
+  & :is(.page-masthead,#profile>.section-heading,.records-heading,.exe-surface-note,footer) {--ink:var(--exe-ink);--pen:#a8d2f0;--edge:var(--exe-muted);--muted:var(--exe-muted);--gold:#7d5a11}
+  & .page-masthead p {color:var(--exe-muted)}
+  & .exe-surface-note {color:var(--exe-muted)}
+}

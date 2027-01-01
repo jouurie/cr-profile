@@ -1,0 +1,66 @@
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+.live-stage { position: absolute; z-index: 1; overflow: visible; pointer-events: none; }
+.live-stage > * { position: absolute; }
+.live-air { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.page-index .scene { overflow: hidden; }
+
+/* 만질 수 있는 물건 */
+.live-spot { min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; pointer-events: auto; }
+.site-shell .live-spot[data-cr-hover] { background: none; }
+.live-spot > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.live-spot:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; box-shadow: 0 0 0 5px var(--ink); }
+.live-spot[hidden] { visibility: hidden; }
+
+/* 만질 수 있는 물건의 표시 */
+.live-mark { transform: scale(var(--mark,1)); }
+.site-shell .live-spot > .live-mark { position: absolute; inset: 50% auto auto 50%; width: 40px; height: 40px; translate: -50% -50%; }
+.lv-ring { fill: none; stroke: var(--white); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: lv-ring 2.600s ease-out infinite; }
+.lv-dot { fill: var(--pink); stroke: var(--ink); stroke-width: 1; transform-box: fill-box; transform-origin: center; transition: transform 176ms cubic-bezier(.303,1.602,.503,1); }
+.live-spot:is(:hover,:focus-visible) .lv-dot { transform: scale(1.9); }
+.live-spot:nth-of-type(2) .lv-ring { animation-delay: .5s; } .live-cups .lv-ring { animation-delay: 1s; } .live-bag .lv-ring { animation-delay: 1.5s; }
+
+/* 거실 */
+.lv-beam { fill: #ffe2a3; opacity: 0; transition: opacity 499ms ease; }
+.lv-glow { opacity: 0; transition: opacity 397ms ease; }
+.live-stage:is(.is-warm,.is-open) .lv-beam { opacity: .341; }
+.live-stage:is(.is-warm,.is-open) .lv-glow { opacity: .804; }
+[data-mode=honest] .lv-glow { opacity: 1; animation: lv-lamp 4.200s ease-in-out infinite; }
+[data-mode=honest] .lv-beam { opacity: .302; }
+.lv-city path { fill: light-dark(#ffe6a6,#17203a); animation: lv-window 5.600s steps(1) calc(var(--i) * -830ms) infinite; }
+.lv-plane { fill: none; stroke: light-dark(#fff,#455d76); stroke-width: 5; stroke-linecap: round; stroke-dasharray: .6 200; animation: lv-plane 16s linear infinite; }
+.lv-steam path { fill: none; stroke: light-dark(#fff,#455d76); stroke-width: 7; stroke-linecap: round; opacity: 0; animation: lv-steam 3.800s ease-in-out calc(var(--i) * -900ms) infinite; }
+.is-brewing .lv-steam path { animation-duration: 1.096s; stroke-width: 10; }
+.lv-wool { fill: none; stroke: light-dark(#6f97d8,#528ac3); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.is-rolling .lv-wool { animation: lv-unwind 4199ms linear both; }
+/* 사진 기울기 */
+.live-tilt { transition: transform 196ms ease-out; }
+.live-tilt:hover { transform: perspective(700px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) scale(1.045); animation-play-state: paused; }
+
+/* 세계관 */
+#track-list .track-button { position: relative; }
+.live-wave { position: absolute; inset: 50% 10px auto auto; width: 28px; height: 18px; translate: 0 -50%; }
+.live-wave path { stroke: var(--exe-accent); stroke-width: 2.500; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 100%; animation: lv-wave 900ms ease-in-out calc(var(--i) * -170ms) infinite alternate; }
+@keyframes lv-ring { 0% { transform: scale(.6); opacity: .951; } 70%,100% { transform: scale(2.100); opacity: 0; } }
+@keyframes lv-lamp { 0%,100% { opacity: .552; } 50% { opacity: 1; } }
+@keyframes lv-flash { 0% { opacity: 1; transform: translateX(-60%); } 100% { opacity: 0; transform: translateX(60%); } }
+@keyframes lv-wave { from { transform: scaleY(.25); } to { transform: scaleY(1.150); } }
+@keyframes lv-window { 0%,64%,100% { opacity: .951; } 65%,88% { opacity: 0; } }
+@keyframes lv-plane { from { stroke-dashoffset: 1; } 55%,to { stroke-dashoffset: -101; } }
+@keyframes lv-steam { 0% { opacity: 0; transform: translateY(18px); } 40% { opacity: .804; } 100% { opacity: 0; transform: translateY(-34px); } }
+@keyframes lv-unwind { 0% { opacity: 1; stroke-dashoffset: 1; } 58%,86% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+.scene-picture.live-roll .scene-image { animation: lv-roll 618ms cubic-bezier(.202,.802,.301,1) both; }
+.scene-picture::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(100deg,transparent 30%,light-dark(#fff8,#1e263b88) 48%,transparent 62%); }
+.scene-picture.live-roll::after { animation: lv-flash 618ms ease both; }
+.live-tape.is-winding .lv-reel { animation: lv-turn 896ms cubic-bezier(.203,.703,.303,1); }
+.live-tape.is-playing .lv-reel { animation: lv-turn 2.400s linear infinite; }
+@keyframes lv-roll { from { transform: translateX(var(--from,34px)) scale(1.100); } to { transform: none; } }
+@keyframes lv-flash { 0% { opacity: 1; transform: translateX(-60%); } 100% { opacity: 0; transform: translateX(60%); } }
+@keyframes lv-turn { to { transform: rotate(360deg); } }
+
+.live-stage.is-booking .live-bag {animation:lv-book .86s ease}
+@keyframes lv-book {20% {translate:0 -7px} 42% {translate:0 2px} 64% {translate:0 -3px}}
+.live-spot::before {content:"";position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:max(100%,40px);height:max(100%,40px)}
+.live-enter.live-in {animation:cr-appear .36s ease-out var(--live-wait) backwards}
+@keyframes cr-appear {from{opacity:.6;translate:0 5px}}
