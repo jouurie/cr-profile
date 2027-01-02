@@ -8,14 +8,12 @@
   }
   & #intro, & .profile-window {margin:0;min-width:0;padding:0;border:1.5px solid var(--edge);border-radius:13px;background:var(--paper);box-shadow:var(--depth);overflow:hidden}
   & .window>.titlebar {display:flex;align-items:center;justify-content:space-between;height:auto;min-height:47px;padding:0 7px 0 19px;color:var(--ink);background:var(--sheet);border:0;border-bottom:1px solid var(--edge);font-size:16px;font-weight:700}
-  & .window-controls {flex:none;letter-spacing:0;gap:1px}
-  & .window-controls>span:first-child {display:grid;grid-template-columns:10px 10px;column-gap:18px;align-items:center;font-size:0;line-height:0}
-  & .window-controls>span:first-child::before,  & .window-controls>span:first-child::after {content:"";grid-row:1;box-sizing:border-box;width:10px}
-  & .window-controls>span:first-child::before {grid-column:1;height:2px;background:currentColor}
-  & .window-controls>span:first-child::after {grid-column:2;height:10px;border:1.5px solid currentColor}
-  & .window-close>span::before,  & .window-close>span::after {content:"";position:absolute;inset:0;margin:auto;width:12px;height:2px;background:currentColor;transform:rotate(45deg)}
-  & .window-close>span::after {transform:rotate(-45deg)}
-  & .window-close>span {position:relative;box-sizing:border-box;height:26px;font-size:0;background:light-dark(#fff,#1e263b);border:1px solid var(--edge);border-radius:5px;box-shadow:1px 1px var(--edge);width:26px;line-height:0}
+  & .window-controls {flex:none;gap:1px;font:700 16px/1 Consolas,monospace;letter-spacing:0}
+  & .window-controls>span:first-child {position:relative;width:38px;height:16px;visibility:hidden}
+  & .window-controls>span:first-child::before,  & .window-controls>span:first-child::after {position:absolute;top:0;width:10px;display:grid;place-content:center;visibility:visible}
+  & .window-controls>span:first-child::before {content:"_";left:0;top:-3px}
+  & .window-controls>span:first-child::after {content:"□";right:0}
+  & .window-close>span {box-sizing:border-box;height:26px;text-align:center;letter-spacing:0;padding-top:2px;background:light-dark(#fff,#1e263b);border:1px solid var(--edge);border-radius:5px;box-shadow:1px 1px var(--edge);width:26px;line-height:22px}
   & .window-close:is(:hover,:focus-visible)>span {background:var(--gold);[data-mode=honest] &{--ink:#172941;color:#172941}}
   & .window-close.window-close:is(:hover,:active) {background:none;border-color:transparent;box-shadow:none}
   & #intro .scene {display:block;aspect-ratio:auto;height:auto;max-height:none;min-height:0;border:0;background:light-dark(#fff,#1e263b);overflow:hidden}
